@@ -47,3 +47,7 @@ export function setupMeasurements(form, { lang = 'en', onEdit = () => {} } = {})
   };
   return { read, invalid, syncUnits };
 }
+
+export function formatMeasurementRatio(numerator, denominator) {
+  return Number((numerator / denominator).toFixed(4)).toString();
+}

@@ -41,14 +41,14 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
 </div>
 
 <script>
-  import { setupMeasurements } from '../lib/measurement-form.js';
+  import { setupMeasurements, formatMeasurementRatio } from '../lib/measurement-form.js';
   import { classifyFemale, flipDistance, percentileOf, isFallback, NEEDS_HIGH_HIP, IN } from '../lib/body-shape.js';
   import { SHAPES, GROUPS, SHAPES_ZH, AKA_ZH, GROUPS_ZH } from '../lib/shapes.js';
   import { barsSvg, outlineSvg, gaugeSvg, encodeShare, decodeShare, copyText, downloadCard, privateCardData } from '../lib/result-card.js';
   import pct from '../data/whr_percentiles.json';
   import { SHAPE_ADVICE, affiliateLinks } from '../lib/shape-advice.js';
   import { SHAPE_AFFILIATES } from '../data/shape-affiliates.js';
-  import { EVENTS, track, resultParams } from '../lib/analytics.js';
+  import { EVENTS, track, resultParams, createToolTracker } from '../lib/analytics.js';
 
   const fmt = (n: number) => (Math.round(n * 10) / 10).toString();
   const inch = (cm: number) => fmt(cm * IN);
@@ -150,6 +150,7 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
     const form = root.querySelector('form')!, out = root.querySelector<HTMLElement>('.bsc-out')!;
     // 绑定成功才放行提交按钮（见上方注释）
     form.querySelector<HTMLButtonElement>('button[type=submit]')!.disabled = false;
+    const funnel = createToolTracker('female');
     const err = root.querySelector<HTMLElement>('.bsc-err')!, hh = root.querySelector<HTMLElement>('.bsc-hh')!, hhNote = root.querySelector<HTMLElement>('.bsc-hh-note')!;
     const L = (root.dataset.lang === 'zh' ? 'zh' : 'en') as 'en' | 'zh';
     const S = STR[L];
@@ -168,13 +169,14 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
     function run() {
       err.hidden = true; out.hidden = true;
       const bust = read('bust'), waist = read('waist'), hips = read('hips'), highHip = hh.hidden ? null : read('highHip');
-      if (bust === null || waist === null || hips === null) { err.textContent = S.fillIn; err.hidden = false; invalid(bust === null ? 'bust' : waist === null ? 'waist' : 'hips'); return; }
-      if (!hh.hidden && field('highHip').value !== '' && highHip === null) { err.textContent = S.fillIn + (L === 'zh' ? ' 高臀圍請填正數。' : ' Enter a positive high hip.'); err.hidden = false; invalid('highHip'); return; }
-      for (const [k, v] of Object.entries({ bust, waist, hips, ...(highHip !== null ? { highHip } : {}) })) if (v < 45 || v > 220) { err.textContent = S.outOfRange(({ bust: S.bust, waist: S.waist, hips: S.hips, highHip: S.highHip })[k] ?? k, fmt(unit() === 'in' ? v * IN : v), unit()); err.hidden = false; invalid(k); return; }
+      if (bust === null || waist === null || hips === null) { funnel.invalid('missing_input'); err.textContent = S.fillIn; err.hidden = false; invalid(bust === null ? 'bust' : waist === null ? 'waist' : 'hips'); return; }
+      if (!hh.hidden && field('highHip').value !== '' && highHip === null) { funnel.invalid('missing_input'); err.textContent = S.fillIn + (L === 'zh' ? ' 高臀圍請填正數。' : ' Enter a positive high hip.'); err.hidden = false; invalid('highHip'); return; }
+      for (const [k, v] of Object.entries({ bust, waist, hips, ...(highHip !== null ? { highHip } : {}) })) if (v < 45 || v > 220) { funnel.invalid('out_of_range'); err.textContent = S.outOfRange(({ bust: S.bust, waist: S.waist, hips: S.hips, highHip: S.highHip })[k] ?? k, fmt(unit() === 'in' ? v * IN : v), unit()); err.hidden = false; invalid(k); return; }
       const input = { bust, waist, hips, highHip };
       const shape = classifyFemale(input);
       if (shape === NEEDS_HIGH_HIP) {
         track(EVENTS.needsHighHip);
+        funnel.invalid('needs_high_hip');
         hh.hidden = false; hhNote.hidden = false;
         hhNote.textContent = S.needHH;
         hh.querySelector('input')!.focus(); return;
@@ -215,7 +217,7 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
           </div>
           <div class="formula">
             <h4>${S.numbersHead}</h4>
-            <code>${S.bust} − ${S.hips} = ${dIn(bust, hips)}<br>${S.bust} − ${S.waist} = ${dIn(bust, waist)}<br>${S.hips} − ${S.waist} = ${dIn(hips, waist)}${highHip ? `<br>${S.highHip} ÷ ${S.waist} = ${Number(fmt(highHip / waist * 1000)) / 1000}` : ''}</code>
+            <code>${S.bust} − ${S.hips} = ${dIn(bust, hips)}<br>${S.bust} − ${S.waist} = ${dIn(bust, waist)}<br>${S.hips} − ${S.waist} = ${dIn(hips, waist)}${highHip ? `<br>${S.highHip} ÷ ${S.waist} = ${formatMeasurementRatio(highHip, waist)}` : ''}</code>
             <p class="muted">${fallback ? S.fellBack : S.ruleFired(RT[shape])} ${S.rulesTail} <a href="${P}/methodology/">${S.methodLink}</a>.</p>
           </div>
           <h4>${S.whrHead}</h4>
@@ -232,6 +234,7 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
         </div>`;
       out.hidden = false;
       track(EVENTS.resultShown, resultParams(shape, flip, p));
+      funnel.result();
       out.focus({ preventScroll: true }); out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
       const privateButton = out.querySelector<HTMLButtonElement>('.rc-dl-private')!;
       const privateStatus = out.querySelector<HTMLElement>('.rc-private-status')!;
@@ -264,6 +267,7 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
     }
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      funnel.submit();
       track(EVENTS.findShape, { has_high_hip: !hh.hidden && read('highHip') !== null });
       run();
     });
@@ -272,7 +276,7 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
     if (shared && shared.bust && !root.dataset.compact?.startsWith('1')) {
       setUnit(shared.unit); write('bust', shared.bust); write('waist', shared.waist); write('hips', shared.hips);
       if (shared.highHip) { hh.hidden = false; write('highHip', shared.highHip); }
-      syncUnits(); run();
+      syncUnits(); funnel.submit('shared_link'); run();
     }
   }
 </script>

@@ -31,6 +31,20 @@ Custom GA events and allowed parameters are centralized in `src/lib/analytics.js
   Neither sends a link, filename or measurement, and a download is not a receipt
   confirming that the user saved the file.
 
+The historical `find_shape` / `result_shown` events above remain female-only.
+For cross-tool reporting, use the common events introduced on 2026-11-08:
+
+- `tool_submit`: each attempt; `tool_result`: after its result is made visible.
+- `tool_validation_error`: `missing_input`, `out_of_range`, or `needs_high_hip`.
+- Only `tool` (`female`, `men`, `whr`, `kibbe`) and `source` (`manual`,
+  `shared_link`) are allowed, plus the bounded error reason. No measurements,
+  ratios, quiz answers, shape labels or arbitrary URLs are included.
+- Restored share URLs count as `shared_link` attempts/results; manual resubmits
+  count as `manual`. Keep those separate when comparing manual completion.
+- Event/user totals are not an ordered session funnel. Check custom-dimension
+  registration before using the new parameters in GA reports; page-path and
+  event-name reports remain usable without that registration.
+
 Unknown events/parameters are dropped, invalid enum values are rejected, and
 missing or throwing gtag is ignored. The existing gtag loader/queue is reused;
 no dependency, cookie or storage mechanism is added. `Analytics.astro` strips

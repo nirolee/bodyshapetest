@@ -59,6 +59,7 @@ const T = {
   </section>
 </div>
 <script>
+  import { createToolTracker } from '../lib/analytics.js';
   import { scoreQuiz, QUESTIONS, OPTIONS, DIMENSIONS, KIBBE, KIBBE_ZH, RULES } from '../lib/kibbe.js';
   const STR = {
     en: {
@@ -111,15 +112,18 @@ const T = {
     // Keep a non-JavaScript form from sending answers through a native GET submission.
     form.reset();
     form.querySelector<HTMLButtonElement>('button[type=submit]')!.disabled = false;
+    const funnel = createToolTracker('kibbe');
     const nameOf = (key: string) => KIBBE[key].name;
     const clearResult = () => { out.hidden = true; out.replaceChildren(); err.hidden = true; };
     form.addEventListener('change', clearResult);
     form.addEventListener('reset', clearResult);
     form.addEventListener('submit', (event) => {
       event.preventDefault(); clearResult();
+      funnel.submit();
       const data = new FormData(form);
       const missing = QUESTIONS.findIndex((_, i) => !data.has(`q${i}`));
       if (missing !== -1) {
+        funnel.invalid('missing_input');
         err.textContent = S.fill; err.hidden = false;
         form.querySelector<HTMLInputElement>(`input[name="q${missing}"]`)!.focus(); return;
       }
@@ -144,7 +148,7 @@ const T = {
         ${!result.flips.length ? `<p>${S.none}</p>` : ''}
         <details><summary>${S.ranking}</summary><ol>${result.ranking.map((r) => `<li>${nameOf(r.key)}: ${fmt(r.distance)} / ${RULES.scale}</li>`).join('')}</ol></details>
       </div>`;
-      out.hidden = false; out.focus({ preventScroll: true });
+      out.hidden = false; funnel.result(); out.focus({ preventScroll: true });
       out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     });
   }
