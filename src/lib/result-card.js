@@ -64,18 +64,29 @@ export function gaugeSvg(flip) {
 /** 把輸入編進 URL，讓「複製結果連結」能還原。連結會帶量測值——介面上要講明。 */
 export function encodeShare(input, unit, sex) {
   const q = new URLSearchParams();
-  for (const k of ['bust', 'chest', 'waist', 'hips', 'highHip']) if (input[k] != null) q.set(k, String(Math.round(input[k] * 10) / 10));
+  // 男版在 3.6 / 9 吋边界不能先换算成一位小数的厘米。只在主动复制时写入片段，
+  // 片段不会随 HTTP 请求发给服务器。旧查询字符串仍可被 decodeShare 读取。
+  const men = input.chest != null;
+  for (const k of ['bust', 'chest', 'waist', 'hips', 'highHip']) {
+    if (input[k] != null) q.set(k, String(men ? +input[k].toFixed(10) : Math.round(input[k] * 10) / 10));
+  }
   q.set('u', unit); if (sex) q.set('sex', sex);
-  return `${location.origin}${location.pathname}?${q.toString()}`;
+  return `${location.origin}${location.pathname}${men ? '#measure:' : '?'}${q.toString()}`;
 }
 export function decodeShare(search) {
-  const q = new URLSearchParams(search); const num = (k) => { const v = parseFloat(q.get(k)); return isFinite(v) && v > 0 ? v : null; };
+  const q = new URLSearchParams(search.replace(/^#measure:/, '')); const num = (k) => { const v = parseFloat(q.get(k)); return isFinite(v) && v > 0 ? v : null; };
   const out = { bust: num('bust'), chest: num('chest'), waist: num('waist'), hips: num('hips'), highHip: num('highHip'), unit: q.get('u') === 'in' ? 'in' : 'cm', sex: q.get('sex') || null };
   return out.waist && out.hips ? out : null; // bust/chest 由各自的計算器決定要不要
 }
 export async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; }
-  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; }
+  catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta);
+    try { ta.select(); return document.execCommand('copy'); }
+    catch { return false; }
+    finally { ta.remove(); }
+  }
 }
 
 /** Canvas result image. Optional hero reuses the on-page stability text.

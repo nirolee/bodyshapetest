@@ -6,6 +6,7 @@ export const EVENTS = Object.freeze({
   toolSubmit: 'tool_submit', toolResult: 'tool_result', toolValidationError: 'tool_validation_error',
   shareCopy: 'share_copy', shareDownload: 'share_download', needsHighHip: 'needs_high_hip',
   sharePrivateDownload: 'share_private_download',
+  recheckStart: 'men_recheck_start', recheckComplete: 'men_recheck_complete',
 });
 const TOOL_CONTEXT = {
   tool: (v) => ['female', 'men', 'whr', 'kibbe'].includes(v),
@@ -23,6 +24,7 @@ const SCHEMA = {
   },
   [EVENTS.shareCopy]: {}, [EVENTS.shareDownload]: {}, [EVENTS.needsHighHip]: {},
   [EVENTS.sharePrivateDownload]: {},
+  [EVENTS.recheckStart]: {}, [EVENTS.recheckComplete]: {},
 };
 export function resultParams(shape, flip, percentile) {
   return {

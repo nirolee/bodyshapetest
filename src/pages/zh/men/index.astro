@@ -20,7 +20,7 @@ const slugs = ['trapezoid', 'inverted-triangle', 'rectangle', 'triangle', 'oval'
     <p set:html={localizeLinks(c.men_order, "zh")} />
     <h2>{c.men_h2b}</h2>
     <ul>{c.men_list.map(([n, d]: [string, string], i: number) => <li><a href={`/zh/men/${slugs[i]}/`}>{n}</a> — {d}</li>)}</ul>
-    <p><a href="/zh/how-to-measure/">{c.men_links[0]}</a> · <a href="/zh/">{c.men_links[1]}</a></p>
+    <p><a href="/zh/how-to-measure/" target="_blank" rel="noopener">{c.men_links[0]}（新分頁）</a> · <a href="/zh/">{c.men_links[1]}</a></p>
   </div></section>
   <section class="band"><div class="wrap prose"><span class="eyebrow">常見問題</span><h2>大家會問的</h2><div class="faq" style="margin-top:22px">{c.men_faq.map(([q, a]: [string, string]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
 </BaseLayout>

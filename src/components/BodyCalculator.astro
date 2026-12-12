@@ -1,4 +1,5 @@
 ---
+import '../styles/measurements.css';
 /**
  * 女性體型計算器。規則在 src/lib/body-shape.js（FFIT 2020），視覺/分享在 src/lib/result-card.js。
  * 結果卡三個差異點：公開觸發的規則與差值、標籤穩定性（最小翻型改動）、NHANES 腰臀比百分位。
@@ -282,18 +283,6 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
 </script>
 
 <style is:global>
-  .bsc-units { display: flex; gap: 18px; margin-bottom: 14px; font-size: 14px; }
-  .bsc-units label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
-  .bsc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px 18px; }
-  .bsc-grid label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; }
-  .bsc-grid label .muted { font-weight: 400; font-size: 12.5px; }
-  .bsc-grid input { font: inherit; font-size: 17px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); width: 100%; }
-  .bsc-grid input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .bsc .btn-row { margin-top: 16px; align-items: center; flex-wrap: wrap; gap: 12px; }
-  .bsc-err { color: #b3261e; margin-top: 10px; font-size: 14px; }
-  .bsc-hh-note { margin-top: 12px; max-width: 64ch; }
-  .bsc-out { margin-top: 22px; }
-  .bsc-out h4 { margin-top: 18px; }
   .rc-stability-hero { margin: 14px 0 22px; padding: 18px 20px; border-left: 4px solid var(--accent); border-radius: 0 var(--r) var(--r) 0; background: var(--accent-wash); }
   .rc-stability-hero .rc-stability-text { margin: 0; font-size: clamp(18px, 2.2vw, 23px); line-height: 1.55; color: var(--ink); }
   .rc-stability-hero strong { color: var(--accent); }
@@ -301,5 +290,4 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
   .rc-advice { margin-top: 22px; }
   .rc-advice li { margin: 8px 0; }
   .rc-affiliates { padding-top: 12px; border-top: 1px solid var(--line); }
-  .bsc-out .formula code { display: block; white-space: pre-wrap; line-height: 1.7; }
 </style>

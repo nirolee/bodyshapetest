@@ -7,9 +7,9 @@ import { MALE } from '../../lib/shapes.js';
 const title = 'Men’s Body Type Calculator — Chest, Waist and Hips, Rules Shown';
 const description = 'Enter chest, waist and hips and get one of five men’s body types — trapezoid, inverted triangle, rectangle, triangle, oval — with the cut-offs printed, how close you sit to the next type, and your waist-to-hip percentile among 5,229 measured men.';
 const faq: [string, string][] = [
-  ['Which measurements do I need?', 'Chest at the fullest point with arms down, waist at the narrowest point (or at the navel if there is no narrowest point), and hips at the fullest point. Tape level, snug not tight, over thin clothing or none.'],
-  ['Where do the men’s rules come from?', 'There is no published men’s equivalent of the women’s FFIT system. This site uses the five shapes most styling guides use and borrows FFIT’s cut-offs — 3.6 inches for a clear difference between chest and hips, 9 inches for a defined waist — so that the rules are explicit and consistent. They are this site’s convention, not a standard.'],
-  ['What is a trapezoid body type?', 'Chest wider than the hips with a defined waist: chest minus waist of 9 inches or more, or chest at least 3.6 inches over hips together with a defined waist. It is the shape most men’s tailoring is cut for.'],
+  ['Which measurements do I need?', 'Use chest circumference with arms down, waist at the narrowest point and hips at the fullest point. Keep the tape level. Shoulder width and shoulder circumference cannot replace chest circumference.'],
+  ['Where do the men’s rules come from?', 'This site uses five styling categories and borrows two cut-offs from FFIT. The chest–hip threshold is 3.6 inches and the chest–waist threshold is 9 inches. The men’s classification is a convention used on this site.'],
+  ['What is a trapezoid body type?', 'Your waist must be smaller than both chest and hips. Chest minus waist must be at least 9 inches, and hips minus chest must be less than 3.6 inches. For example, 39 / 30 / 40 inches (chest / waist / hips) gives trapezoid even though the hips are slightly larger.'],
   ['Is oval the same as overweight?', 'No. Oval means the waist measures at least as much as the chest or the hips. It is a relationship between three circumferences and says nothing about weight or health.'],
   ['Why does the result mention a boundary?', 'Because every rule is a cut-off, and if one of your measurements sits within 2 cm of one, a tape pulled slightly differently would give another label. The note tells you which measurement to re-take.'],
 ];
@@ -22,16 +22,13 @@ const rows = Object.values(MALE).map((m) => tableRow([m.name, m.def, '']));
   <section class="band warm"><div class="wrap prose">
     <h2>The five types and the rule for each</h2>
     <GuideTable head="Men’s body types (this site’s rules, inches)" cols={['Type', 'Rule', '']} rows={rows} />
-    <p>Rules are checked in this order: oval first (waist at or above chest or hips), then chest-leads-hips by 3.6 inches (trapezoid if the waist is 9 inches under the chest, otherwise inverted triangle), then hips-lead-chest by 3.6 inches (triangle), then the rest (trapezoid with a defined waist, rectangle without). There is no published men’s standard behind these; the cut-offs are borrowed from the women’s FFIT rules so that they are explicit and consistent, and the <a href="/methodology/">methodology page</a> says so.</p>
+    <p>Check oval first. A waist equal to or larger than either chest or hips takes priority. Otherwise, when the chest is at least 3.6 inches larger than the hips, a chest-to-waist difference of at least 9 inches gives trapezoid. A smaller difference gives inverted triangle. If the hips exceed the chest by at least 3.6 inches, the result is triangle. For closer chest and hip measurements, a difference of at least 9 inches between chest and waist gives trapezoid, otherwise rectangle.</p>
+    <p>For example, 39 / 30 / 40 inches gives trapezoid. The one-inch difference between hips and chest is below 3.6, and the chest-to-waist difference is exactly 9. See <a href="/methodology/">how this site defines its styling categories</a>.</p>
     <h2>The five types</h2>
     <ul>
-      <li><a href="/men/trapezoid/">Trapezoid</a> — a 9-inch chest-to-waist drop, with the chest leading the hips or level with them.</li>
-      <li><a href="/men/inverted-triangle/">Inverted triangle</a> — chest at least 3.6 inches over the hips, waist not defined.</li>
-      <li><a href="/men/rectangle/">Rectangle</a> — chest, waist and hips close together; the most common result.</li>
-      <li><a href="/men/triangle/">Triangle</a> — hips at least 3.6 inches over the chest.</li>
-      <li><a href="/men/oval/">Oval</a> — the waist reaching the chest or the hips; checked first.</li>
+      {Object.entries(MALE).map(([key, m]) => <li><a href={`/men/${key.replace('_', '-')}/`}>{m.name}</a> — {m.def}</li>)}
     </ul>
-    <p><a href="/how-to-measure/">Where each measurement is taken</a> · <a href="/">Women’s body shape calculator</a></p>
+    <p><a href="/how-to-measure/" target="_blank" rel="noopener">Measurement guide (opens in a new tab)</a> · <a href="/">Women’s body shape calculator</a></p>
   </div></section>
   <section class="band"><div class="wrap prose"><span class="eyebrow">FAQ</span><h2>Questions people ask</h2><div class="faq" style="margin-top:22px">{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
 </BaseLayout>

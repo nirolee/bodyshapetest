@@ -72,7 +72,7 @@ export default {
    },
    {
     "t": "p",
-    "s": "Oval is checked before everything, so a waist that measures at least as much as the chest or the hips returns oval regardless of the other numbers — chest 50, waist 40, hips 39 inches is oval, not trapezoid."
+    "s": "A chest, waist and hips of 39 / 30 / 40 inches give trapezoid. Hips exceed chest by just one inch and chest exceeds waist by exactly nine. A waist that reaches either chest or hips takes priority, so 40 / 36 / 36 inches give oval."
    },
    {
     "t": "h2",
@@ -129,7 +129,7 @@ export default {
   "faq": [
    [
     "What measurements make a trapezoid body type?",
-    "On this site: the waist smaller than both chest and hips, chest − waist of at least 9 inches, and hips not 3.6 inches or more over the chest. The chest may lead the hips by 3.6 inches or more, or chest and hips may differ by less than 3.6 inches."
+    "Your waist is smaller than both chest and hips, chest minus waist is at least 9 inches, and hips minus chest is below 3.6 inches. The hips can be slightly larger than the chest, as in 39 / 30 / 40 inches."
    ],
    [
     "What is the difference between trapezoid and inverted triangle?",
@@ -222,7 +222,7 @@ export default {
    },
    {
     "t": "p",
-    "s": "Oval 在所有其他類別之前判定，因此無論其他數字如何，只要腰圍至少等於胸圍或臀圍，結果就是 Oval——胸圍 50、腰圍 40、臀圍 39 吋屬於 Oval，不是梯形。"
+    "s": "以胸、腰、臀 39 / 30 / 40 吋為例，臀圍只比胸圍多 1 吋，胸腰差是 9 吋，因此判為梯形。若為 40 / 36 / 36 吋，腰圍等於臀圍，優先判為橢圓形。"
    },
    {
     "t": "h2",
@@ -279,7 +279,7 @@ export default {
   "faq": [
    [
     "哪些尺寸會形成梯形身材？",
-    "在本站：腰圍小於胸圍和臀圍、胸圍 − 腰圍至少為 9 吋，且臀圍不可比胸圍多出 3.6 吋或以上。胸圍可以比臀圍大 3.6 吋或以上，或胸圍與臀圍相差小於 3.6 吋。"
+    "腰圍小於胸圍和臀圍，胸圍減腰圍至少 9 吋，且臀圍減胸圍小於 3.6 吋。例如 39 / 30 / 40 吋仍屬梯形。"
    ],
    [
     "梯形與 Inverted Triangle 有何差異？",

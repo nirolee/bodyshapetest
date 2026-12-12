@@ -29,10 +29,10 @@ export const GROUPS = {
   apple:               { name: 'Apple',             members: ['oval', 'diamond'] },
 };
 export const MALE = {
-  trapezoid:         { name: 'Trapezoid',         def: 'Chest at least 3.6 inches wider than hips or clearly defined waist: shoulders and chest carry the width, the waist is at least 9 inches smaller than the chest.' },
-  inverted_triangle: { name: 'Inverted triangle', def: 'Chest at least 3.6 inches larger than hips, with less than 9 inches between chest and waist.' },
-  rectangle:         { name: 'Rectangle',         def: 'Chest and hips within 3.6 inches, waist less than 9 inches smaller than the chest.' },
-  triangle:          { name: 'Triangle',          def: 'Hips at least 3.6 inches larger than the chest.' },
+  trapezoid:         { name: 'Trapezoid', def: 'Waist smaller than both chest and hips. Chest minus waist is at least 9 in. Hips minus chest is below 3.6 in, so slightly larger hips can qualify.' },
+  inverted_triangle: { name: 'Inverted triangle', def: 'Waist smaller than both chest and hips. Chest exceeds hips by at least 3.6 in and waist by less than 9 in.' },
+  rectangle:         { name: 'Rectangle', def: 'Waist smaller than both chest and hips. Chest and hips differ by less than 3.6 in. Chest exceeds waist by less than 9 in.' },
+  triangle:          { name: 'Triangle', def: 'Waist smaller than both chest and hips. Hips exceed chest by at least 3.6 in.' },
   oval:              { name: 'Oval',              def: 'Waist at least as large as the chest, or at least as large as the hips — either one on its own is enough.' },
 };
 
@@ -70,9 +70,9 @@ export const GROUPS_ZH = {
  *  男版是**本站自訂的約定**（頁面自己寫明「沒有已發表的男性版 FFIT」），
  *  既然不是文獻術語，就用繁中名——而且「倒三角身材」本來就是台港在搜的說法。 */
 export const MALE_ZH = {
-  trapezoid:         { name: '梯形',  def: '胸圍比臀圍寬至少 3.6 吋，或腰線明顯：肩與胸撐起寬度，腰圍比胸圍小至少 9 吋。' },
-  inverted_triangle: { name: '倒三角', def: '胸圍比臀圍大至少 3.6 吋，胸腰差不到 9 吋。' },
-  rectangle:         { name: '矩形',  def: '胸圍與臀圍相差在 3.6 吋以內，腰圍比胸圍小不到 9 吋。' },
-  triangle:          { name: '三角形', def: '臀圍比胸圍大至少 3.6 吋。' },
+  trapezoid:         { name: '梯形', def: '腰圍小於胸圍和臀圍，胸圍比腰圍大至少 9 吋，且臀圍減胸圍小於 3.6 吋。臀圍可以略大於胸圍。' },
+  inverted_triangle: { name: '倒三角', def: '腰圍小於胸圍和臀圍，胸圍比臀圍大至少 3.6 吋，胸腰差不到 9 吋。' },
+  rectangle:         { name: '矩形', def: '腰圍小於胸圍和臀圍，胸臀圍相差不到 3.6 吋，胸腰差不到 9 吋。' },
+  triangle:          { name: '三角形', def: '腰圍小於胸圍和臀圍，臀圍比胸圍大至少 3.6 吋。' },
   oval:              { name: '橢圓形', def: '腰圍達到胸圍，或達到臀圍——兩者有其一即可。' },
 };

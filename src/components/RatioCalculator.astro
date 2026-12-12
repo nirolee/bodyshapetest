@@ -1,4 +1,6 @@
 ---
+import '../styles/measurements.css';
+import MeasureMarker from './MeasureMarker.astro';
 /** mode="men"：男性五型（本站規則，見 body-shape.js classifyMale）。mode="whr"：腰臀比 + NHANES 百分位（男女）。 */
 export interface Props { mode: 'men' | 'whr'; lang?: 'en' | 'zh' }
 const { mode, lang = 'en' } = Astro.props;
@@ -12,19 +14,34 @@ const T = {
 }[lang];
 ---
 <div class="bsc rc" data-mode={mode} data-lang={lang}>
-  <form class="bsc-form" novalidate>
+  <form class="bsc-form" novalidate autocomplete="off">
     <div class="bsc-units" role="radiogroup" aria-label={T.units}><label><input type="radio" name="unit" value="cm" checked /> {lang === 'zh' ? '公分（cm）' : 'cm'}</label><label><input type="radio" name="unit" value="in" /> {lang === 'zh' ? '英吋（in）' : 'inches'}</label></div>
     {mode === 'whr' && <div class="bsc-units" role="radiogroup" aria-label={T.sex}><label><input type="radio" name="sex" value="female" checked /> {T.cmpW}</label><label><input type="radio" name="sex" value="male" /> {T.cmpM}</label></div>}
+    {mode === 'men' && <p class="measure-intro">
+      {lang === 'zh' ? '依標線水平繞一圈。請用胸圍，不需肩寬或肩圍。' : 'Keep the tape level. Use chest circumference. Shoulder measurements are not needed.'}
+      {' '}<a href={lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/'} target="_blank" rel="noopener">{lang === 'zh' ? '測量教學（新分頁）' : 'Measuring guide (new tab)'}</a>
+    </p>}
     <div class="bsc-grid">
-      {mode === 'men' && <label>{T.chest} <span class="muted">{T.chestHint} · <span data-measure-unit>cm</span></span><input name="chest" type="number" inputmode="decimal" step="any" min="0" required /></label>}
-      <label>{T.waist} <span class="muted">{T.waistHint} · <span data-measure-unit>cm</span></span><input name="waist" type="number" inputmode="decimal" step="any" min="0" required /></label>
-      <label>{T.hips} <span class="muted">{T.hipsHint} · <span data-measure-unit>cm</span></span><input name="hips" type="number" inputmode="decimal" step="any" min="0" required /></label>
+      {(['chest', 'waist', 'hips'] as const).map(field => (mode === 'men' || field !== 'chest') && (
+        <label>
+          <span class="measure-key">
+            {mode === 'men' && <MeasureMarker field={field} />}
+            <span>{T[field]} <span class="muted" data-measure-unit>cm</span>
+            <span class="muted hint">{T[`${field}Hint` as const]}</span></span>
+          </span>
+          <input name={field} type="number" inputmode="decimal" step="any" min="0" required />
+        </label>
+      ))}
     </div>
   <!-- 2026-09-23：按钮初始 disabled，脚本绑定好才启用。没有这一步时，JS 没跑起来
        （被禁用、模块加载失败、绑定前抢先点）按钮仍可点，浏览器按 HTML 默认以 GET 提交，
        胸腰臀就进了当前页 URL 上到托管端——和按钮旁边「不會上傳任何資料」直接冲突。
        Kibbe 组件从一开始就是这么写的，这里把两个老计算器补齐。 -->
-    <div class="btn-row"><button class="btn" type="submit" disabled>{mode === 'men' ? T.submitMen : T.submitWhr}</button><span class="muted">{T.privacy}</span></div>
+    <div class="btn-row">
+      <button class="btn" type="submit" disabled>{mode === 'men' ? T.submitMen : T.submitWhr}</button>
+      {mode === 'men' && <button class="btn plain clear-measurements" type="button" disabled>{lang === 'zh' ? '清空尺寸' : 'Clear measurements'}</button>}
+      <span class="muted">{mode === 'men' ? (lang === 'zh' ? '尺寸只在本頁計算。' : 'Measurements stay in this page.') : T.privacy}</span>
+    </div>
     <p class="bsc-err" role="alert" hidden></p>
   </form>
   <div class="bsc-out" role="region" aria-label={lang === 'zh' ? '計算結果' : 'Calculation result'} tabindex="-1" hidden></div>
@@ -32,22 +49,23 @@ const T = {
 <script>
   import { createToolTracker } from '../lib/analytics.js';
   import { setupMeasurements } from '../lib/measurement-form.js';
+  import { mountRecheck } from '../lib/men-recheck';
   import { classifyMale, flipDistance, percentileOf, IN } from '../lib/body-shape.js';
   import { MALE, MALE_ZH } from '../lib/shapes.js';
-  import { barsSvg, outlineSvg, gaugeSvg, encodeShare, decodeShare, copyText, downloadCard } from '../lib/result-card.js';
+  import { barsSvg, outlineSvg, gaugeSvg, encodeShare, decodeShare, copyText, downloadCard, privateCardData } from '../lib/result-card.js';
   import pct from '../data/whr_percentiles.json';
-  const fmt = (n: number) => (Math.round(n * 10) / 10).toString(), inch = (cm: number) => fmt(cm * IN);
+  const fmt = (n: number) => (Math.round(n * 10) / 10).toString();
+  const precise = (n: number) => String(+n.toFixed(9));
+  const inch = (cm: number) => precise(cm * IN);
   for (const root of document.querySelectorAll<HTMLElement>('.rc')) {
     const L = (root.dataset.lang === 'zh' ? 'zh' : 'en') as 'en' | 'zh';
-    // 绑定成功才放行提交按钮（见组件上方注释）
-    root.querySelector<HTMLButtonElement>('button[type=submit]')!.disabled = false;
     const P = L === 'zh' ? '/zh' : '';
     const S = {
       en: { fillAll: 'Please fill in every field.', oor: 'Enter 45–220 cm (about 17.72–86.61 inches), this calculator’s input range. Check the number and unit.',
         eyebrowMen: 'Your body type under this site’s rules', barsNote: 'Bars are proportional to the circumferences you entered.',
         outlineNote: 'Schematic: widths drawn proportional to circumference. Not a body outline.',
         numbers: 'The numbers', chest: 'chest', waist: 'waist', hips: 'hips',
-        cutoffs: 'Cut-offs: 3.6 in for a clear chest–hip difference, 9 in for a defined waist, borrowed from FFIT. These are this site’s rules, not a published standard — see',
+        cutoffs: 'This site uses 3.6 in (9.144 cm) and 9 in (22.86 cm) as styling cut-offs. The calculation uses the unrounded measurements. See',
         methodology: 'methodology', stableHead: 'How stable is this label?',
         near: (m: string, cm: string, d: string, to: string) => `<strong>Near a boundary.</strong> If your ${m} were ${cm} cm ${d} the result would read <em>${to}</em> — within this site’s 2 cm display threshold, so re-measure the ${m}.`,
         stable: (to: string, cm: string, m: string) => `<strong>Stable.</strong> The nearest other result is <em>${to}</em>, ${cm} cm away on the ${m}.`,
@@ -56,7 +74,7 @@ const T = {
         whrMen: (v: string, p: number, n: string) => `${v} — higher than about ${p}% of ${n} adult men measured in NHANES. NHANES measures the waist just above the hip bone, so this is a rough placement. A proportion, not a health score.`,
         whatMeans: (n: string) => `What ${n.toLowerCase()} means`,
         copy: 'Copy result link', copied: 'Link copied', copyFail: 'Copy failed', download: 'Download result image',
-        shareNote: 'The link contains the measurements you entered; nothing is stored on this site.',
+        shareNote: 'The full image and the link contain your first measurements. Anyone with the link can read them.',
         cardTitle: 'Men’s body type result', cardRule: 'Rule', cardStability: 'Stability', cardStable: 'Stable within 15 cm',
         cardFlip: (cm: string, m: string, to: string) => `${cm} cm on the ${m} to ${to}`,
         cardWhr: (v: string, p: number) => `${v} — above about ${p}% of NHANES men`,
@@ -69,7 +87,7 @@ const T = {
         eyebrowMen: '依本站規則判出的體型', barsNote: '長條與你輸入的圍度成比例。',
         outlineNote: '示意圖：寬度按圍度等比例畫。這不是身體外形。',
         numbers: '用到的數字', chest: '胸圍', waist: '腰圍', hips: '臀圍',
-        cutoffs: '判準：胸臀差 3.6 吋算明顯、腰線 9 吋算清楚，兩個門檻借自 FFIT。這是本站自訂的規則，不是已發表的標準——見',
+        cutoffs: '本站穿搭分類的兩個門檻為 3.6 吋（9.144 公分）和 9 吋（22.86 公分）。以未取整的數值判斷。詳見',
         methodology: '方法說明', stableHead: '這個標籤有多穩？',
         near: (m: string, cm: string, d: string, to: string) => `<strong>接近分界。</strong>你的${m}只要${d} ${cm} 公分，結果就會變成 <em>${to}</em>——這在本站 2 公分的顯示門檻之內，建議把${m}再量一次。`,
         stable: (to: string, cm: string, m: string) => `<strong>穩定。</strong>最接近的另一個結果是 <em>${to}</em>，你的${m}要差 ${cm} 公分才會走到那裡。`,
@@ -78,7 +96,7 @@ const T = {
         whrMen: (v: string, p: number, n: string) => `${v}——高於 NHANES 受測的 ${n} 位成年男性中約 ${p}% 的人。NHANES 是在髖骨上緣量腰圍，所以這只是粗略定位。它是一個比例，不是健康評分。`,
         whatMeans: (n: string) => `${n} 是什麼意思`,
         copy: '複製結果連結', copied: '已複製', copyFail: '複製失敗', download: '下載結果圖',
-        shareNote: '連結裡帶著你輸入的量測值；本站不會留存任何資料。',
+        shareNote: '完整圖片與連結包含第一次的尺寸，取得連結的人可以讀取這些數字。',
         cardTitle: '男性體型結果', cardRule: '規則', cardStability: '穩定度', cardStable: '15 公分內都穩定',
         cardFlip: (cm: string, m: string, to: string) => `${m}差 ${cm} 公分就變 ${to}`,
         cardWhr: (v: string, p: number) => `${v}——高於約 ${p}% 的 NHANES 男性`,
@@ -92,8 +110,27 @@ const T = {
     const funnel = createToolTracker(mode);
     let submitSource = 'manual';
     const unit = () => form.querySelector<HTMLInputElement>('input[name=unit]:checked')!.value;
-    const { read, invalid, syncUnits } = setupMeasurements(form, { lang: L, onEdit: () => { out.hidden = true; err.hidden = true; } });
-    const shared = decodeShare(location.search);
+    function invalidate() {
+      out.hidden = true;
+      out.replaceChildren();
+      err.hidden = true;
+    }
+    const { read, invalid, syncUnits } = setupMeasurements(form, { lang: L, onEdit: invalidate });
+    const shared = decodeShare(mode === 'men' && location.hash.startsWith('#measure:') ? location.hash : location.search);
+    function clearAll() {
+      for (const field of form.querySelectorAll<HTMLInputElement>('input[type=number]')) {
+        field.value = '';
+        field.dispatchEvent(new Event('input'));
+      }
+      invalidate();
+      const url = new URL(location.href);
+      if (url.hash.startsWith('#measure:')) url.hash = '';
+      for (const name of ['chest', 'waist', 'hips', 'u']) url.searchParams.delete(name);
+      if (url.href !== location.href) history.replaceState(history.state, '', url.href);
+      form.querySelector<HTMLInputElement>('[name=chest]')?.focus();
+    }
+    const clear = form.querySelector<HTMLButtonElement>('.clear-measurements');
+    if (clear) { clear.disabled = false; clear.onclick = clearAll; }
     form.addEventListener('submit', (e) => {
       e.preventDefault(); err.hidden = true; out.hidden = true;
       funnel.submit(submitSource); submitSource = 'manual';
@@ -114,12 +151,35 @@ const T = {
         const defOf = L === 'zh' ? MALE_ZH[shape].def : meta.def;
         const bars: [string, number][] = [[S.chest, chest!], [S.waist, waist], [S.hips, hips]];
         out.innerHTML = `<div class="card"><span class="eyebrow">${S.eyebrowMen}</span><h3 style="margin-top:6px">${shapeName}</h3><p>${defOf}</p>
+          ${flip && flip.cm <= 2 ? `<div class="recheck"><p>${stable}</p><div class="recheck-body"></div></div>` : ''}
           <div class="rc-visual"><div>${barsSvg(bars, unit())}<p class="rc-schematic">${S.barsNote}</p></div><div>${outlineSvg(chest!, waist, hips, null, { top: S.chest, waist: S.waist, highHip: S.hips, hips: S.hips })}<p class="rc-schematic" style="max-width:220px">${S.outlineNote}</p></div></div>
-          <div class="formula"><h4>${S.numbers}</h4><code>${S.chest} − ${S.hips} = ${inch(chest! - hips)} ${S.unitIn} (${fmt(chest! - hips)} ${S.unitCm})<br>${S.chest} − ${S.waist} = ${inch(chest! - waist)} ${S.unitIn} (${fmt(chest! - waist)} ${S.unitCm})<br>${S.waist} ÷ ${S.hips} = ${whr.toFixed(2)}</code><p class="muted">${S.cutoffs} <a href="${P}/methodology/">${S.methodology}</a>.</p></div>
-          <h4>${S.stableHead}</h4>${gaugeSvg(flip)}<p>${stable}</p>
+          <div class="formula"><h4>${S.numbers}</h4><code>${S.chest} − ${S.hips} = ${inch(chest! - hips)} ${S.unitIn} (${precise(chest! - hips)} ${S.unitCm})<br>${S.chest} − ${S.waist} = ${inch(chest! - waist)} ${S.unitIn} (${precise(chest! - waist)} ${S.unitCm})<br>${S.waist} ÷ ${S.hips} = ${whr.toFixed(2)}</code><p class="muted">${S.cutoffs} <a href="${P}/methodology/">${S.methodology}</a>.</p></div>
+          <h4>${S.stableHead}</h4>${gaugeSvg(flip)}${!flip || flip.cm > 2 ? `<p>${stable}</p>` : ''}
           <h4>${S.whrHead}</h4><p>${S.whrMen(whr.toFixed(2), p, pct.n.male.toLocaleString())}</p>
           <p class="btn-row"><a class="btn" href="${P}/men/${shape.replace('_', '-')}/">${S.whatMeans(shapeName)}</a></p>
-          <div class="rc-share"><button type="button" class="btn plain rc-copy">${S.copy}</button><button type="button" class="btn plain rc-dl">${S.download}</button><span class="muted">${S.shareNote}</span></div></div>`;
+          <div class="rc-share">
+            <button type="button" class="btn plain rc-dl-private">${L === 'zh' ? '下載無尺寸分享卡' : 'Save a card without measurements'}</button>
+            <span role="status" class="muted rc-private-status"></span>
+          </div>
+          <details class="rc-detailed"><summary>${L === 'zh' ? '連結與完整圖片（含尺寸）' : 'Link and full image (include measurements)'}</summary>
+            <p class="muted">${S.shareNote}</p>
+            <div class="rc-share"><button type="button" class="btn plain rc-copy">${S.copy}</button><button type="button" class="btn plain rc-dl">${S.download}</button></div>
+          </details></div>`;
+        const recheck = out.querySelector<HTMLElement>('.recheck-body');
+        if (recheck && flip) mountRecheck(recheck, input, flip.measure, unit() === 'in', L, clearAll);
+        const privateBtn = out.querySelector<HTMLButtonElement>('.rc-dl-private')!;
+        privateBtn.onclick = async () => {
+          privateBtn.disabled = true;
+          const status = out.querySelector<HTMLElement>('.rc-private-status')!;
+          try {
+            const ok = await downloadCard(privateCardData({ title: S.cardTitle, shape: shapeName,
+              note: L === 'zh' ? '穿搭比例參考' : 'Styling reference', file: 'body-type-share.png' }));
+            if (!ok) throw new Error('download');
+            status.textContent = L === 'zh' ? '已產生無尺寸卡片。' : 'Card created without measurements.';
+          } catch {
+            status.textContent = L === 'zh' ? '未能產生卡片，請再試一次。' : 'Card could not be created. Please try again.';
+          } finally { privateBtn.disabled = false; }
+        };
         out.querySelector<HTMLButtonElement>('.rc-copy')!.onclick = async (e) => { const b = e.currentTarget as HTMLButtonElement; const ok = await copyText(encodeShare(input, unit())); b.textContent = ok ? S.copied : S.copyFail; setTimeout(() => (b.textContent = S.copy), 2000); };
         out.querySelector<HTMLButtonElement>('.rc-dl')!.onclick = () => downloadCard({ title: S.cardTitle, shape: shapeName, sub: defOf, bars, lines: [[S.cardRule, defOf], [S.cardStability, flip ? S.cardFlip(String(flip.cm), measName, flipName) : S.cardStable], [S.whrHead, S.cardWhr(whr.toFixed(2), p)]], note: S.cardNote, file: `body-type-${shape}.png` });
       } else {
@@ -131,8 +191,9 @@ const T = {
       }
       out.hidden = false; funnel.result(); out.focus({ preventScroll: true }); out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
     });
+    form.querySelector<HTMLButtonElement>('button[type=submit]')!.disabled = false;
     if (shared && ((mode === 'men' && shared.chest) || mode === 'whr')) {
-      const w = (n: string, cm: number | null) => { const el = form.elements.namedItem(n) as HTMLInputElement | null; if (el && cm != null) el.value = fmt(shared.unit === 'in' ? cm * IN : cm); };
+      const w = (n: string, cm: number | null) => { const el = form.elements.namedItem(n) as HTMLInputElement | null; if (el && cm != null) el.value = precise(shared.unit === 'in' ? cm * IN : cm); };
       const r = form.querySelector<HTMLInputElement>(`input[name=unit][value=${shared.unit}]`); if (r) r.checked = true;
       w('chest', shared.chest); w('waist', shared.waist); w('hips', shared.hips);
       if (mode === 'whr' && shared.sex) { const sr = form.querySelector<HTMLInputElement>(`input[name=sex][value=${shared.sex}]`); if (sr) sr.checked = true; }
