@@ -10,11 +10,11 @@ test('high-hip ratio has bounded decimals without binary floating-point tails', 
 test('all calculators submit, validate and report only after making result visible', () => {
  for(const file of ['BodyCalculator','RatioCalculator','KibbeQuiz']) {
   const s=readFileSync(new URL('../src/components/'+file+'.astro', import.meta.url),'utf8');
-  assert.match(s,/funnel.submit\(/); assert.match(s,/funnel.invalid\('missing_input'\)/);
+  assert.match(s,/funnel.submit\(/); assert.match(s,/funnel.invalid\('missing_input'(?:, [^)]*)?\)/);
   assert.ok(s.indexOf('funnel.result()') > s.indexOf('out.hidden = false'));
  }
  const female=readFileSync(new URL('../src/components/BodyCalculator.astro',import.meta.url),'utf8');
- assert.match(female,/funnel.invalid\('needs_high_hip'\)/);
+ assert.match(female,/funnel.invalid\('needs_high_hip', 'highHip'\)/);
  assert.match(female,/funnel.submit\('shared_link'\)/);
  const ratio=readFileSync(new URL('../src/components/RatioCalculator.astro',import.meta.url),'utf8');
  assert.match(ratio,/submitSource = 'shared_link'; form.requestSubmit\(\)/);

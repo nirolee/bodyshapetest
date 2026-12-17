@@ -135,8 +135,8 @@ const T = {
       e.preventDefault(); err.hidden = true; out.hidden = true;
       funnel.submit(submitSource); submitSource = 'manual';
       const waist = read('waist'), hips = read('hips'), chest = read('chest');
-      if (waist === null || hips === null || (mode === 'men' && chest === null)) { funnel.invalid('missing_input'); err.textContent = S.fillAll; err.hidden = false; invalid(waist === null ? 'waist' : hips === null ? 'hips' : 'chest'); return; }
-      for (const [key, value] of Object.entries({ waist, hips, ...(chest !== null ? { chest } : {}) })) if (value < 45 || value > 220) { funnel.invalid('out_of_range'); err.textContent = ({ waist: S.waist, hips: S.hips, chest: S.chest })[key] + ': ' + S.oor; err.hidden = false; invalid(key); return; }
+      if (waist === null || hips === null || (mode === 'men' && chest === null)) { funnel.invalid('missing_input', waist === null ? 'waist' : hips === null ? 'hips' : 'chest'); err.textContent = S.fillAll; err.hidden = false; invalid(waist === null ? 'waist' : hips === null ? 'hips' : 'chest'); return; }
+      for (const [key, value] of Object.entries({ waist, hips, ...(chest !== null ? { chest } : {}) })) if (value < 45 || value > 220) { funnel.invalid('out_of_range', key); err.textContent = ({ waist: S.waist, hips: S.hips, chest: S.chest })[key] + ': ' + S.oor; err.hidden = false; invalid(key); return; }
       const whr = waist / hips;
       if (mode === 'men') {
         const input = { chest: chest!, waist, hips }, shape = classifyMale(input), meta = MALE[shape], flip = flipDistance(input, classifyMale as any);

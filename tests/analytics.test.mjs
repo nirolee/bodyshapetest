@@ -63,3 +63,15 @@ test('all four tools emit distinct attempts, validation failures and visible res
     assert.equal(calls.length,0);
   } finally { delete globalThis.window; }
 });
+
+test('validation field is a name, never a measurement', () => {
+  const calls = [];
+  globalThis.window = { gtag: (_, __, params) => calls.push(params) };
+  try {
+    const tracker = createToolTracker('female');
+    tracker.invalid('missing_input', 'waist');
+    tracker.invalid('out_of_range', 'waist=66');
+    assert.equal(calls[0].field, 'waist');
+    assert.equal('field' in calls[1], false);
+  } finally { delete globalThis.window; }
+});

@@ -167,17 +167,36 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
     const { read, invalid, syncUnits } = setupMeasurements(form, { lang: L, onEdit: () => { out.hidden = true; err.hidden = true; } });
     const write = (name: string, cm: number | null) => { if (cm != null) field(name).value = fmt(unit() === 'in' ? cm * IN : cm); };
 
+    // Validate after leaving a field so partial numbers are never flagged while typing.
+    for (const key of ['bust','waist','hips','highHip']) {
+      const el = field(key);
+      const hint = document.createElement('small');
+      hint.setAttribute('role','status');
+      hint.style.color = '#963725';
+      el.after(hint);
+      const clear = () => { hint.textContent = ''; };
+      el.addEventListener('input', clear);
+      form.querySelectorAll('[name=unit]').forEach(r => r.addEventListener('change', clear));
+      el.addEventListener('blur', () => {
+        const cm = read(key);
+        if (!el.validity.badInput && (!el.value || (cm !== null && cm >= 45 && cm <= 220))) return;
+        el.setAttribute('aria-invalid','true');
+        const range = unit() === 'cm' ? '45–220 cm' : '17.72–86.61 in';
+        hint.textContent = L === 'zh' ? '請確認單位，輸入範圍為 ' + range : 'Check units. Enter ' + range;
+      });
+    }
+
     function run() {
       err.hidden = true; out.hidden = true;
       const bust = read('bust'), waist = read('waist'), hips = read('hips'), highHip = hh.hidden ? null : read('highHip');
-      if (bust === null || waist === null || hips === null) { funnel.invalid('missing_input'); err.textContent = S.fillIn; err.hidden = false; invalid(bust === null ? 'bust' : waist === null ? 'waist' : 'hips'); return; }
-      if (!hh.hidden && field('highHip').value !== '' && highHip === null) { funnel.invalid('missing_input'); err.textContent = S.fillIn + (L === 'zh' ? ' 高臀圍請填正數。' : ' Enter a positive high hip.'); err.hidden = false; invalid('highHip'); return; }
-      for (const [k, v] of Object.entries({ bust, waist, hips, ...(highHip !== null ? { highHip } : {}) })) if (v < 45 || v > 220) { funnel.invalid('out_of_range'); err.textContent = S.outOfRange(({ bust: S.bust, waist: S.waist, hips: S.hips, highHip: S.highHip })[k] ?? k, fmt(unit() === 'in' ? v * IN : v), unit()); err.hidden = false; invalid(k); return; }
+      if (bust === null || waist === null || hips === null) { funnel.invalid('missing_input', bust === null ? 'bust' : waist === null ? 'waist' : 'hips'); err.textContent = S.fillIn; err.hidden = false; invalid(bust === null ? 'bust' : waist === null ? 'waist' : 'hips'); return; }
+      if (!hh.hidden && field('highHip').value !== '' && highHip === null) { funnel.invalid('missing_input', 'highHip'); err.textContent = S.fillIn + (L === 'zh' ? ' 高臀圍請填正數。' : ' Enter a positive high hip.'); err.hidden = false; invalid('highHip'); return; }
+      for (const [k, v] of Object.entries({ bust, waist, hips, ...(highHip !== null ? { highHip } : {}) })) if (v < 45 || v > 220) { funnel.invalid('out_of_range', k); err.textContent = S.outOfRange(({ bust: S.bust, waist: S.waist, hips: S.hips, highHip: S.highHip })[k] ?? k, fmt(unit() === 'in' ? v * IN : v), unit()); err.hidden = false; invalid(k); return; }
       const input = { bust, waist, hips, highHip };
       const shape = classifyFemale(input);
       if (shape === NEEDS_HIGH_HIP) {
         track(EVENTS.needsHighHip);
-        funnel.invalid('needs_high_hip');
+        funnel.invalid('needs_high_hip', 'highHip');
         hh.hidden = false; hhNote.hidden = false;
         hhNote.textContent = S.needHH;
         hh.querySelector('input')!.focus(); return;

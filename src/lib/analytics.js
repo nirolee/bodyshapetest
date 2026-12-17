@@ -42,6 +42,7 @@ export function track(event, values = {}) {
       if (!valid(values[key])) return;
       params[key] = values[key];
     }
+    if (event === EVENTS.toolValidationError && ['bust','waist','hips','highHip','chest'].includes(values.field)) params.field = values.field;
     window.gtag('event', event, params);
   } catch { /* Analytics must never interrupt calculation or sharing. */ }
 }
@@ -52,6 +53,7 @@ export function createToolTracker(tool) {
   return {
     submit(nextSource = 'manual') { source = nextSource; track(EVENTS.toolSubmit, { tool, source }); },
     result() { track(EVENTS.toolResult, { tool, source }); },
-    invalid(reason) { track(EVENTS.toolValidationError, { tool, source, reason }); },
+    /** @param {string} reason @param {string} [field] */
+    invalid(reason, field) { track(EVENTS.toolValidationError, { tool, source, reason, field }); },
   };
 }
