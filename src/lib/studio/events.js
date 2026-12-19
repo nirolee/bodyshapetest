@@ -1,0 +1,30 @@
+// 只收集流程階段，不允許參數物件、圖片、衣物顏色、數值、自由輸入和檔名。
+const actions = new Set([
+  'style_measure_open',
+  'style_photo_open',
+  'style_photo_selected',
+  'style_pose_ready',
+  'style_pose_manual',
+  'style_pose_group',
+  'style_pose_error',
+  'style_photo_invalid',
+  'style_sample_open',
+  'style_compare',
+  'style_piece_change',
+  'style_color_pick',
+  'style_photo_result',
+  'style_sample_result',
+  'style_from_result',
+]);
+export function studioEvent(action) {
+  if (!actions.has(action)) return;
+  try {
+    if (typeof window?.gtag !== 'function') return;
+    window.gtag('event', action, {
+      studio_version: 'style_1',
+      language: document.documentElement.lang.startsWith('zh') ? 'zh' : 'en',
+    });
+  } catch {
+    /* 停用分析時工具照常運作。 */
+  }
+}

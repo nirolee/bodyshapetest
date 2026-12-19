@@ -1,5 +1,6 @@
 ---
 import { tableRow } from '../lib/table-row.js';
+import StyleStudio from '../components/StyleStudio.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BodyCalculator from '../components/BodyCalculator.astro';
 import GuideTable from '../components/GuideTable.astro';
@@ -32,15 +33,15 @@ const rules = { head: 'The revised FFIT-based rules used on this site, checked i
 ].map(tableRow) };
 ---
 <BaseLayout langs={['en', 'zh']} title={title} description={description} jsonLd={jsonLd} lang="en" bleed>
-  <section class="band dark tight">
-    <div class="wrap prose">
-      <span class="eyebrow">Free · Nothing uploaded · Rules in the open</span>
-      <h1>Body shape calculator</h1>
-      <p class="lead" style="margin-top:14px">Three measurements (four when needed), the FFIT rules as revised in 2020, and two things many calculators do not show: how far one measurement is from changing your result, and where your waist-to-hip ratio falls among 11,119 adults measured in a national health survey.</p>
+  <StyleStudio lang="en" title="Body shape calculator" />
+  <section class="band" id="measure" tabindex="-1">
+    <div class="wrap">
+      <div class="bs-form-head">
+        <h2>Enter bust, waist and hips</h2>
+        <p>Get your FFIT shape, styling tips and distance to the next type. You may need your high hip to distinguish close results.</p>
+      </div>
+      <BodyCalculator />
     </div>
-  </section>
-  <section class="band">
-    <div class="wrap"><BodyCalculator /></div>
   </section>
   <section class="band warm">
     <div class="wrap prose">

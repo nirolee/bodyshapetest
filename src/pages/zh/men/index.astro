@@ -1,5 +1,6 @@
 ---
 import { tableRow } from '../../../lib/table-row.js';
+import StyleStudio from '../../../components/StyleStudio.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import MeasurementHelp from '../../../components/MeasurementHelp.astro';
 import { localizeLinks } from '../../../lib/localize-links.js';
@@ -12,8 +13,17 @@ const rows = Object.keys(MALE).map((k) => tableRow([MALE_ZH[k].name, MALE_ZH[k].
 const slugs = ['trapezoid', 'inverted-triangle', 'rectangle', 'triangle', 'oval'];
 ---
 <BaseLayout langs={['en', 'zh']} title={c.men_title} description={c.men_desc} jsonLd={jsonLd} lang="zh" bleed>
-  <section class="band dark tight"><div class="wrap prose"><span class="eyebrow">{c.men_eyebrow}</span><h1>{c.men_h1}</h1><p class="lead" style="margin-top:14px">{c.men_lead}</p></div></section>
-  <section class="band"><div class="wrap"><MeasurementHelp men /><RatioCalculator mode="men" lang="zh" /></div></section>
+  <StyleStudio lang="zh" men title={c.men_h1} />
+  <section class="band" id="measure" tabindex="-1">
+    <div class="wrap">
+      <div class="bs-form-head">
+        <h2>輸入男生三圍</h2>
+        <p>量胸圍、腰圍、臀圍，無需肩圍。測量方法和判定規則在表格下方。</p>
+      </div>
+      <RatioCalculator mode="men" lang="zh" />
+      <MeasurementHelp men />
+    </div>
+  </section>
   <section class="band warm"><div class="wrap prose">
     <h2>{c.men_h2a}</h2>
     <GuideTable head={c.men_tablehead} cols={tableRow(c.men_tablecols)} rows={rows} />

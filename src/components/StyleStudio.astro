@@ -1,0 +1,109 @@
+---
+import { fashion } from '../lib/studio/figure.js';
+import { wardrobeWords, swatches } from '../lib/studio/looks.js';
+import '../styles/studio.css';
+
+interface Props { lang: 'en'|'zh'; men?:boolean; title:string }
+const { lang,men=false,title } = Astro.props;
+const zh=lang==='zh';
+const t=(cn:string,en:string)=>zh?cn:en;
+const words=wardrobeWords(zh,men);
+const root=zh?'/zh/':'/';
+---
+<section id="studio" class="bst" data-lang={lang} data-mode={men?'men':'women'} aria-labelledby="bs-title">
+  <div class="bs-grid">
+    <div class="bs-start">
+      <div class="bs-tag">{t('免費 · 照片留在裝置上','FREE · PHOTOS STAY ON THIS DEVICE')}</div>
+      <h1 id="bs-title">{title}</h1>
+      <p>{men?t('量胸圍、腰圍和臀圍，或用照片比較上衣長度。','Use chest, waist and hips to find your shape, or check your shirt length in a photo.')
+         :t('用三圍看身形，也能直接試試同一件衣服的兩種穿法。','Use your measurements to find your shape, or compare two ways to wear the same shirt.')}</p>
+      <div class="bs-actions">
+        <a href="#measure" class="bs-btn bs-quiet" id="bs-measure">{t('量三圍看身形','Measurements')}</a>
+        <button type="button" class="bs-btn" id="bs-open" disabled>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3.5 6.5h3L8.4 4h7.2l1.9 2.5h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>{t('用照片看穿法','Try a photo')}</span>
+        </button>
+      </div>
+      <div class="bs-nav">
+        <a href={men?root:root+'men/'}>{men?t('女裝體型計算器','Women’s calculator'):t('男生三圍計算器','Men’s calculator')}</a>
+        <button id="bs-demo" type="button" class="bs-link">{t('先用插圖試試','Use a sample')}</button>
+      </div>
+    </div>
+    <div class="bs-stage" id="bs-stage">
+      <div class="bs-duo">
+        <figure><div class="bs-figure" id="bs-a" set:html={fashion(0,'loose',{id:'figurea',guide:true,mens:men})}></div><figcaption><i>A</i>{t('自然放下','Untucked')}</figcaption></figure>
+        <figure><div class="bs-figure" id="bs-b" set:html={fashion(0,'half',{id:'figureb',guide:true,mens:men})}></div><figcaption><i>B</i><span id="bs-caption">{words.captions[1]}</span></figcaption></figure>
+      </div>
+      <div class="bs-bar">
+        <span>{t('下襬位置示意','Hem guide')}</span>
+        <button type="button" class="bs-link" id="bs-mode">{men?t('看女裝示意','Women’s looks'):t('看男裝示意','Men’s looks')}</button>
+        <button type="button" class="bs-link" id="bs-lines" aria-pressed="true">{t('隱藏參考線','Hide lines')}</button>
+      </div>
+    </div>
+    <div class="bs-controls">
+      <aside class="bs-answer" id="bs-answer" tabindex="-1" hidden>
+        <strong id="bs-answer-title"></strong><p id="bs-verdict" aria-live="polite"></p>
+        <button class="bs-link" id="bs-edit" type="button">{t('重看參考線','View guides')}</button>
+        <button class="bs-link" id="bs-clear" type="button">{t('清除照片','Clear photo')}</button>
+      </aside>
+      <div class="bs-advice" aria-live="polite">
+        <strong id="bs-tip">{words.titles[1]}</strong><p id="bs-step">{words.moves[1]} {words.cues[0]}</p>
+      </div>
+      <div class="bs-item">
+        <h2 id="bs-choice">{t('想搭哪一件？','Which piece?')}</h2>
+        <div class="bs-color">
+          <button class="bs-link" id="bs-original" type="button" hidden>{t('還原','Reset')}</button>
+          <label for="bs-fabric"><i id="bs-dot"></i>{t('換顏色','Color')}<input id="bs-fabric" type="color" value={swatches[0]} /></label>
+        </div>
+      </div>
+      <div class="bs-pills" role="group" aria-labelledby="bs-choice" id="bs-pieces">{words.labels.map((label:string,i:number)=><button type="button" aria-pressed={i===0}><i style={'background:'+swatches[i]}></i><span>{label}</span></button>)}</div>
+      <h2 id="bs-goal">{t('今天想怎麼穿？','How do you like to wear it?')}</h2>
+      <div class="bs-pills" role="group" aria-labelledby="bs-goal" id="bs-aims">{words.goals.map((label:string,i:number)=><button type="button" aria-pressed={i===1}>{label}</button>)}</div>
+      <p class="bs-note">{t('插圖只示範穿法。照片可標示下襬位置，實際圍度請用皮尺測量。','Illustrations show styling options. Check hem placement with a photo. Use a tape for actual measurements.')}</p>
+    </div>
+  </div>
+  <dialog id="bs-camera" aria-labelledby="bs-photo-title">
+    <div class="bs-sheet">
+      <div class="bs-head"><h2 id="bs-photo-title">{t('看看下襬落在哪裡','Check your hemline')}</h2><button type="button" id="bs-close" aria-label={t('關閉','Close')}>×</button></div>
+      <p id="bs-help">{t('選一張自己的正面穿搭照。站直，拍到兩邊肩膀和大腿，可以不露臉。照片不會上傳。','Choose your own clothed, front-facing photo. Stand straight with shoulders through thighs in view. No face required. Photos stay on this device.')}</p>
+      <div class="bs-source">
+        <button type="button" class="bs-btn bs-quiet" id="bs-choose">{t('選照片','Choose photo')}</button>
+        <button type="button" class="bs-btn bs-quiet" id="bs-snap">{t('拍一張','Camera')}</button>
+        <button type="button" class="bs-link" id="bs-sample">{t('用插圖','Sample')}</button>
+      </div>
+      <input id="bs-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" hidden />
+      <input id="bs-take" type="file" accept="image/*" capture="environment" hidden />
+      <p id="bs-status" role="status"></p>
+      <div id="bs-editor" hidden>
+        <div class="bs-canvas-box">
+          <div id="bs-art">
+            <canvas width="1" height="1" id="bs-photo" hidden></canvas>
+            <div id="bs-drawing" hidden></div>
+            <div id="bs-points" aria-hidden="true"></div>
+            <div id="bs-belt-line" class="bs-line"><b>{t('腰頭','Waistband')}</b></div>
+            <div id="bs-hem-line" class="bs-line"><b>{t('下襬','Hem')}</b></div>
+            <div id="bs-guide" class="bs-line" hidden><b></b></div>
+          </div>
+        </div>
+        <div class="bs-adjust">
+          <div id="bs-sampling" hidden>
+            <button type="button" id="bs-swatch" class="bs-link" aria-pressed="false"><i></i><span>{t('從照片取下身顏色','Pick a color from the photo')}</span></button>
+            <button type="button" class="bs-link" id="bs-undo" hidden>{t('還原','Undo')}</button>
+            <p id="bs-color-hint" aria-live="polite"></p>
+          </div>
+          <label for="bs-band">{t('對準褲頭或裙頭','Align with your waistband')}</label><input id="bs-band" type="range" min="3" max="96" step="0.2" value="43" />
+          <label for="bs-hem">{t('對準正前方的上衣下襬','Align with the front hem')}</label><input id="bs-hem" type="range" min="3" max="97" step="0.2" value="54" />
+          <p id="bs-direction" aria-live="polite"></p>
+          <button type="button" id="bs-apply" class="bs-btn">{t('看建議位置','Show suggested hem')}</button>
+          <button type="button" id="bs-remove" class="bs-link">{t('清除這張圖','Clear image')}</button>
+        </div>
+      </div>
+      <p class="bs-note">{t('AI 只協助找肩髖，腰頭和衣襬請手動對準。','AI locates shoulders and hips. Set both clothing guides by hand.')}</p>
+    </div>
+  </dialog>
+  <noscript>{t('請開啟 JavaScript，再使用本機照片和試算功能。','Enable JavaScript for local photo checks and calculations.')}</noscript>
+</section>
+<script>
+  import { initStudio } from '../lib/studio/studio.js';
+  initStudio();
+</script>

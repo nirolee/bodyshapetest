@@ -5,6 +5,7 @@ import { tableRow } from '../../lib/table-row.js';
  * 標題與 h1 對準真實搜尋詞而不是直譯：Google TW 補全裡「身形計算」0 條、
  * 「身材比例計算」4 條（含計算機女/男）、「身材類型計算」2 條，所以全站一律用「身材」。
  */
+import StyleStudio from '../../components/StyleStudio.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { localizeLinks } from '../../lib/localize-links.js';
 import MeasurementHelp from '../../components/MeasurementHelp.astro';
@@ -19,15 +20,16 @@ const jsonLd = [
 ];
 ---
 <BaseLayout langs={['en', 'zh']} title={c.title} description={c.description} jsonLd={jsonLd} lang="zh" bleed>
-  <section class="band dark tight">
-    <div class="wrap prose">
-      <span class="eyebrow">{c.eyebrow}</span>
-      <h1>{c.h1}</h1>
-      <p class="lead" style="margin-top:14px">{c.lead}</p>
+  <StyleStudio lang="zh" title={c.h1} />
+  <section class="band" id="measure" tabindex="-1">
+    <div class="wrap">
+      <div class="bs-form-head">
+        <h2>輸入胸圍、腰圍和臀圍</h2>
+        <p>依 FFIT 規則分類，部分體型會再用到高臀圍。結果包含穿搭建議、分類界線和腰臀比。</p>
+      </div>
+      <BodyCalculator lang="zh" />
+      <MeasurementHelp />
     </div>
-  </section>
-  <section class="band">
-    <div class="wrap"><MeasurementHelp /><BodyCalculator lang="zh" /></div>
   </section>
   <section class="band warm">
     <div class="wrap prose">

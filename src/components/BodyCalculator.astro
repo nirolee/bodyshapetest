@@ -49,6 +49,7 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
   import pct from '../data/whr_percentiles.json';
   import { SHAPE_ADVICE, affiliateLinks } from '../lib/shape-advice.js';
   import { SHAPE_AFFILIATES } from '../data/shape-affiliates.js';
+  import { resultTip } from '../lib/studio/result-tip.js';
   import { EVENTS, track, resultParams, createToolTracker } from '../lib/analytics.js';
 
   const fmt = (n: number) => (Math.round(n * 10) / 10).toString();
@@ -199,6 +200,12 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
         funnel.invalid('needs_high_hip', 'highHip');
         hh.hidden = false; hhNote.hidden = false;
         hhNote.textContent = S.needHH;
+        if (document.getElementById('studio')) {
+          const link = document.createElement('a');
+          link.href = '#bs-stage';
+          link.textContent = L === 'zh' ? ' 還沒量？可以先比較兩種穿法。' : ' No tape handy? Try the outfit comparison.';
+          hhNote.appendChild(link);
+        }
         hh.querySelector('input')!.focus(); return;
       }
       const meta = SHAPES[shape], fallback = isFallback(input);
@@ -221,11 +228,7 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
         <div class="card">
           <span class="eyebrow">${S.eyebrow}</span>
           <h3 style="margin-top:6px">${shapeName}${groupName !== shapeName ? ` <span class="muted">${S.family(groupName)}</span>` : ''}</h3>
-          <div class="rc-private-share">
-            <button type="button" class="btn rc-dl-private">${S.privateDownload}</button>
-            <p class="muted">${S.privateNote}</p>
-            <p class="rc-private-status muted" role="status"></p>
-          </div>
+          ${resultTip(L==='zh', bust, waist, hips)}
           <section class="rc-stability-hero" aria-label="${S.stableHead}">
             <p class="rc-stability-text">${stableText}</p>
             ${gaugeSvg(flip)}
@@ -250,6 +253,11 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
             ${affiliateLinks(SHAPE_AFFILIATES[L][shape])}
           </section>
           <p class="btn-row"><a class="btn" href="${P}/shapes/${meta.slug}/">${S.whatMeans(groupName)}</a><a class="btn plain" href="${P}/shapes/${meta.slug}/outfits/">${S.outfits}</a></p>
+          <div class="rc-private-share">
+            <button type="button" class="btn rc-dl-private">${S.privateDownload}</button>
+            <p class="muted">${S.privateNote}</p>
+            <p class="rc-private-status muted" role="status"></p>
+          </div>
           <div class="rc-share"><button type="button" class="btn plain rc-copy">${S.copy}</button><button type="button" class="btn plain rc-dl">${S.download}</button><span class="muted">${S.shareNote}</span></div>
         </div>`;
       out.hidden = false;

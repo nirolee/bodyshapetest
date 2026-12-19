@@ -47,6 +47,7 @@ const T = {
   <div class="bsc-out" role="region" aria-label={lang === 'zh' ? '計算結果' : 'Calculation result'} tabindex="-1" hidden></div>
 </div>
 <script>
+  import { resultTip } from '../lib/studio/result-tip.js';
   import { createToolTracker } from '../lib/analytics.js';
   import { setupMeasurements } from '../lib/measurement-form.js';
   import { mountRecheck } from '../lib/men-recheck';
@@ -150,7 +151,7 @@ const T = {
         const stable = flip ? (flip.cm <= 2 ? S.near(measName, String(flip.cm), dirW, flipName) : S.stable(flipName, String(flip.cm), measName)) : S.rock;
         const defOf = L === 'zh' ? MALE_ZH[shape].def : meta.def;
         const bars: [string, number][] = [[S.chest, chest!], [S.waist, waist], [S.hips, hips]];
-        out.innerHTML = `<div class="card"><span class="eyebrow">${S.eyebrowMen}</span><h3 style="margin-top:6px">${shapeName}</h3><p>${defOf}</p>
+        out.innerHTML = `<div class="card"><span class="eyebrow">${S.eyebrowMen}</span><h3 style="margin-top:6px">${shapeName}</h3>${resultTip(L==='zh', chest!, waist, hips)}<p>${defOf}</p>
           ${flip && flip.cm <= 2 ? `<div class="recheck"><p>${stable}</p><div class="recheck-body"></div></div>` : ''}
           <div class="rc-visual"><div>${barsSvg(bars, unit())}<p class="rc-schematic">${S.barsNote}</p></div><div>${outlineSvg(chest!, waist, hips, null, { top: S.chest, waist: S.waist, highHip: S.hips, hips: S.hips })}<p class="rc-schematic" style="max-width:220px">${S.outlineNote}</p></div></div>
           <div class="formula"><h4>${S.numbers}</h4><code>${S.chest} − ${S.hips} = ${inch(chest! - hips)} ${S.unitIn} (${precise(chest! - hips)} ${S.unitCm})<br>${S.chest} − ${S.waist} = ${inch(chest! - waist)} ${S.unitIn} (${precise(chest! - waist)} ${S.unitCm})<br>${S.waist} ÷ ${S.hips} = ${whr.toFixed(2)}</code><p class="muted">${S.cutoffs} <a href="${P}/methodology/">${S.methodology}</a>.</p></div>
