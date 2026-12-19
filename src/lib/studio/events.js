@@ -21,6 +21,15 @@ const actions = new Set([
   'lookbook_offer_view',
   'lookbook_intent_yes',
   'lookbook_intent_no',
+  'size_scan_start',
+  'size_scan_ready',
+  'size_scan_review',
+  'size_scan_error',
+  'size_scan_cancel',
+  'size_example',
+  'size_example_result',
+  'size_check_fields',
+  'size_compare',
 ]);
 export function studioEvent(action) {
   if (!actions.has(action)) return;

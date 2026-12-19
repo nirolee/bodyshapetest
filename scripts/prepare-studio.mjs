@@ -47,3 +47,16 @@ await publish(
     ['js', 'wasm'].map((ext) => '@mediapipe/tasks-vision/wasm/' + name + '.' + ext),
   ),
 );
+
+// 只有使用者選擇尺寸表截圖才會載入。固定 OEM=1，涵蓋三種瀏覽器的 LSTM 後端。
+const ocr = 'ocr-7.0.0';
+await publish(ocr, [
+  'tesseract.js/dist/worker.min.js',
+  'tesseract.js/LICENSE.md',
+  '@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz',
+  '@tesseract.js-data/chi_tra/4.0.0_best_int/chi_tra.traineddata.gz',
+]);
+await publish(ocr + '/core', [
+  'tesseract.js-core/LICENSE',
+  ...['', '-simd', '-relaxedsimd'].map((x) => 'tesseract.js-core/tesseract-core' + x + '-lstm.wasm.js'),
+]);

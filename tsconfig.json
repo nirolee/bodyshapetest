@@ -1,5 +1,6 @@
 {
   "extends": "astro/tsconfigs/base",
+  "exclude": ["dist", "node_modules", "public/studio-runtime"],
   "compilerOptions": {
     "allowJs": true,
     "checkJs": false,

@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localePath, LOCALE, type Lang } from '../i18n';
+import { SITE_URL } from '../lib/site-config';
+import '../styles/studio.css';
+import '../styles/sizing.css';
+interface Props { lang: Lang }
+const {lang}=Astro.props;
+const zh=lang==='zh';
+const t=(cn:string,en:string)=>zh?cn:en;
+const go=(path:string)=>localePath(lang,path);
+const title=t('衣服尺寸對照表｜上傳尺寸表截圖，對照三圍選尺碼','Clothing Size Calculator | Match Your Measurements to a Chart');
+const desc=t('買衣服該選 S、M 還是 L？上傳品牌尺寸表截圖或貼上數字，依胸圍、腰圍和臀圍比較相鄰尺碼。支援公分和英吋、平量與成衣尺寸，免費在裝置上處理。','Upload a size chart screenshot or paste a brand’s table. Compare bust, waist and hips in inches or cm. See where two sizes differ, all in your browser.');
+const name=t('對照尺寸表，我該穿哪一號？','Which size should I get?');
+const jsonLd=[{'@context':'https://schema.org','@type':'WebApplication',name,description:desc,operatingSystem:'Any',applicationCategory:'UtilitiesApplication',inLanguage:LOCALE[lang],url:new URL(go('/size-chart/'),SITE_URL).href,offers:{'@type':'Offer',price:'0',priceCurrency:zh?'TWD':'USD'}}];
+const sizes=[['chest',t('胸圍','Bust / chest')],['waist',t('腰圍','Waist')],['hips',t('臀圍','Hips')]];
+---
+<BaseLayout langs={['en','zh']} lang={lang} title={title} description={desc} jsonLd={jsonLd} bleed>
+  <section class="bst" id="size-match" data-lang={lang} aria-labelledby="sz-page">
+    <div class="sz-wrap">
+      <div class="sz-intro">
+        <span class="bs-tag">{t('衣服尺寸對照 · 圖片只在本機處理','CLOTHING SIZE CALCULATOR · ON THIS DEVICE')}</span>
+        <h1 id="sz-page">{name}</h1>
+        <p>{t('用這家店的尺寸表，看看哪一號符合你，哪裡剛好卡在兩個尺寸之間。','Use the store’s own chart to see which size matches and where you fall between two sizes.')}</p>
+      </div>
+      <noscript>{t('比對功能需要 JavaScript。你也可以閱讀下方的量法說明。','Enable JavaScript to compare sizes, or read the guide below.')}</noscript>
+      <div class="sz-grid">
+        <div class="sz-step">
+          <h2><span>01</span>{t('加入商家的尺寸表','Add the store’s chart')}</h2>
+          <div class="sz-scan">
+            <div class="sz-bar">
+              <button type="button" class="bs-btn" id="sz-open" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="21" height="21" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-4 4 3 4-6 5 5"/></svg>
+                {t('選擇尺寸表截圖','Choose screenshot')}
+              </button>
+              <button type="button" class="bs-link" id="sz-sample">{t('試用範例','Try example')}</button>
+            </div>
+            <input type="file" id="sz-file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" hidden />
+            <p>{t('裁到只剩表格，圖片越清楚越好。也可以直接把表格貼到下方。','Crop tightly around a clear chart. You can also paste the rows below.')}</p>
+            <label class="sz-lang"><input type="checkbox" id="sz-han" checked={zh} />{t('同時辨識繁體中文欄名','Include Traditional Chinese headings')}</label>
+            <div id="sz-preview" hidden><canvas id="sz-photo" width="1" height="1" role="img" aria-label={t('原始尺寸表','Source chart')}></canvas></div>
+            <div id="sz-scanning" hidden><progress id="sz-progress" max="100" aria-label={t('辨識進度','Scan progress')}></progress><button type="button" class="bs-link" id="sz-cancel">{t('取消辨識','Cancel scan')}</button></div>
+            <p id="sz-notice" role="status"></p>
+          </div>
+          <div class="sz-line">
+            <label for="sz-text">{t('輸入或修正表格','Enter or correct the rows')}</label>
+            <button type="button" class="bs-link" id="sz-reset">{t('全部清除','Clear all')}</button>
+          </div>
+          <textarea id="sz-text" spellcheck="false" maxlength="6000" autocomplete="off" aria-describedby="sz-help" rows="5" placeholder={t('尺碼 胸圍 腰圍 臀圍\nS 80-85 60-65 86-91\nM 86-91 66-71 92-97','Size Chest Waist Hips\nS 80-85 60-65 86-91\nM 86-91 66-71 92-97')}></textarea>
+          <p id="sz-help">{t('每行一個尺碼，第一欄為 S、M、L 或數字。欄位用空格分隔。接受 72、72.5 或 70–75。可省略標題，再手動選欄。','One size per line, starting with S, M, L or a number. Use spaces between columns. Enter 72, 72.5 or 70–75. Headers are optional.')}</p>
+          <p id="sz-parse" role="status"></p>
+          <div id="sz-reviewed" hidden>
+            <h3>{t('檢查數字與欄名','Check numbers and columns')}</h3>
+            <p>{t('用下拉選單指定每一欄。不比對的欄位選「略過」。','Choose the matching label above each column. Skip other columns.')}</p>
+            <div class="sz-scroll" id="sz-table" tabindex="0" role="region" aria-label={t('核對尺寸表','Check size table')}></div>
+          </div>
+        </div>
+        <div class="sz-step sz-controls">
+          <h2><span>02</span>{t('選擇量法與尺寸','Choose how to compare')}</h2>
+          <div class="sz-selects">
+            <label>{t('要買什麼？','Item')}
+              <select id="sz-kind"><option value="dress">{t('洋裝／全身','Dress / full outfit')}</option><option value="top">{t('上衣','Top')}</option><option value="pants">{t('下身','Bottoms')}</option></select>
+            </label>
+            <label>{t('表格單位','Chart unit')}<select id="sz-unit"><option value="cm">{t('公分 cm','Centimeters')}</option><option value="in">{t('英吋 in','Inches')}</option></select></label>
+          </div>
+          <label class="sz-label">{t('商家量的是哪一種？','What does the chart measure?')}
+            <select id="sz-mode"><option value="body">{t('適合的身體圍度','Body measurements')}</option><option value="flat">{t('衣服平放的單面寬度','Flat garment widths')}</option><option value="garment">{t('成衣整圈圍度','Full garment circumference')}</option></select>
+          </label>
+          <p class="sz-modehelp" id="sz-method"></p>
+          <div class="sz-line">
+            <h3 id="sz-your"></h3>
+            <select id="sz-input-unit" aria-label={t('輸入單位','Your units')}><option value="cm">cm</option><option value="in">in</option></select>
+          </div>
+          <div class="sz-fields">{sizes.map(([key,label])=><label id={'sz-for-'+key}><span>{label}</span><input id={'sz-'+key} type="text" autocomplete="off" inputmode="decimal" maxlength="6" placeholder="—" /></label>)}</div>
+          <p id="sz-note"></p>
+          <label class="sz-confirm"><input type="checkbox" id="sz-confirm" />{t('已核對原表、欄位、量法和單位。','I checked the rows, columns, measurement method and units.')}</label>
+          <button class="bs-btn" type="button" id="sz-run" disabled>{t('比較相近尺碼','Compare sizes')} <span aria-hidden="true">→</span></button>
+          <p id="sz-error" role="alert"></p>
+          <div id="sz-result" tabindex="-1" hidden aria-live="polite"></div>
+          <div class="sz-related"><a class="bs-link" href={go('/how-to-measure/')}>{t('三圍怎麼量？','How to measure')}</a><a class="bs-link" href={go('/')+'#measure'}>{t('用三圍看身形','Body shape calculator')}</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap prose">
+      <h2>{t('身體尺寸、成衣尺寸和平量差在哪裡？','Body size, garment size or flat width?')}</h2>
+      <p>{t('標示「適合腰圍 66–71 cm」時，量自己的腰圍與範圍比對。若寫「平量腰寬 35 cm」，就拿一條合身的褲子平放、扣好釦子，沿腰頭從左量到右。成衣整圈則沿著衣物量一圈。同一把尺、同一種量法，才容易比較。','For a recommended waist of 66–71 cm, measure your own waist. For a flat waist width of 35 cm, button a pair you like, lay it flat and measure from one side of its waistband to the other. For garment circumference, measure all the way around the garment.')}</p>
+      <h2>{t('介於兩個尺碼時怎麼選？','What if two sizes look close?')}</h2>
+      <p>{t('先看每個部位相差多少。腰圍在 M、臀圍在 L 時，若買無彈性長褲，先確認臀部能活動，再看腰頭是否能調整。結果只比已填欄位。單一數字視為對照點，不代表店家承諾的適穿範圍。','Check the difference at each measurement. If your waist matches M and your hips match L in rigid trousers, check hip movement and whether the waistband adjusts. The tool compares only the values you supply. A single number is a reference point, not a fit range.')}</p>
+      <p>{t('先找所有已填部位都落在標示範圍的尺碼。若沒有，就依最大差距、總差距、距離區間中心的遠近排序。超出表格時不推算新尺碼。請另外核對材質、版型、衣長和退換貨條件。','Sizes covering all entered values come first. Otherwise, we sort by the largest gap, total gap and distance to the centers of the ranges. We never extrapolate beyond the chart. Check fabric, cut, length and returns separately.')}</p>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  import { initSizeChart } from '../lib/studio/size-chart.js';
+  initSizeChart();
+</script>

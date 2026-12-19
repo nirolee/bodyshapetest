@@ -626,6 +626,41 @@ body:has(.bst dialog[open]) {
     font-size: 18px;
   }
 }
+
+.bs-more-tools {
+  width: min(1120px, calc(100% - 72px));
+  margin: auto;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 0 0 35px;
+}
+.bs-more-tools a {
+  flex: 1 1 300px;
+  background: #e6ede4;
+  color: var(--forest);
+  padding: 20px 24px;
+  display: flex;
+  gap: 6px 15px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-radius: 8px;
+  text-decoration: none;
+  line-height: 1.4;
+}
+.bs-more-tools a:hover strong {
+  text-decoration: underline;
+}
+.bs-more-tools strong {
+  font-size: 17px;
+}
+@media (max-width: 860px) {
+  .bs-more-tools {
+    width: calc(100% - 36px);
+  }
+}
+
 @media (max-width: 855px) {
   .bs-grid {
     max-width: 600px;
