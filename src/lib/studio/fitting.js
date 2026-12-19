@@ -35,7 +35,7 @@ export function initFitting() {
   const setButtons = () => {
     at('form').hidden = photo;
     at('clear').hidden = !photo;
-    at('form').textContent = mens ? t('換女裝插圖', 'Women’s model') : t('換男裝插圖', 'Men’s model');
+    at('form').textContent = mens ? t('換女裝插圖', 'Women\'s model') : t('換男裝插圖', 'Men\'s model');
     at('badge').textContent = photo ? t('我的照片', 'My photo') : t('示範插圖', 'Sample');
     at('before').textContent = before ? t('回到試穿', 'Preview') : t('看原圖', 'Original');
     at('before').setAttribute('aria-pressed', String(before));

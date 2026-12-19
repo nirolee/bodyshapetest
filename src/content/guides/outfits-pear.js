@@ -2,12 +2,12 @@ export default {
  "path": "/shapes/pear/outfits/",
  "en": {
   "meta": {
-   "title": "Pear Body Shape Outfits: Options by the Effect You Want",
-   "description": "Outfit options for pear results (Triangle, Spoon, Bottom hourglass) — hips measuring larger than the bust — organised by the effect you may want to try: drawing attention upward, emphasising the waist, or keeping the proportion as it is. Options, not rules."
+   "title": "Pear Body Shape Outfits | Tops, Jeans and Skirts",
+   "description": "Choose outfits for a pear shape by the look you want. Compare tops, jeans and skirts, check the waist and hip fit, and try three looks with one piece."
   },
   "layout": {
    "eyebrow": "Outfits · Pear",
-   "h1": "Outfit options for a pear shape",
+   "h1": "Outfit ideas for a pear body shape",
    "lead": "A pear result means the hips measure larger in circumference than the bust, by an amount that depends on which FFIT rule matched. That is all the measurement says: circumference, not front-view width, and nothing about shoulders, which the rules do not measure. The suggestions below are styling options organised by the effect you may want to try. None is required, none is derived from the measurements, and leaving the proportion exactly as it is is a complete answer.",
    "ctaHead": "Run it on your own numbers",
    "ctaNote": "The calculator shows the rule that fired and how far a single measurement is from changing the result. Measurements are processed in your browser and not sent to this site.",
@@ -141,12 +141,12 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "梨形身材穿搭：依你想要的效果選擇",
-   "description": "適合梨形結果（Triangle、Spoon、Bottom Hourglass）的穿搭選項——臀圍大於胸圍——依你可能想嘗試的效果整理：將視線上移、強調腰部，或維持原本比例。"
+   "title": "梨形身材穿搭｜上衣、牛仔褲與裙子怎麼搭",
+   "description": "梨形身材如何選上衣與下身？依想要的穿搭效果比較不同長度、腰線和版型，再看同一件褲裙的三種搭法。"
   },
   "layout": {
    "eyebrow": "穿搭 · 梨形",
-   "h1": "梨形身材的穿搭選項",
+   "h1": "梨形身材穿搭",
    "lead": "梨形結果表示臀圍的圍度大於胸圍；差距取決於符合哪一項 FFIT 規則。量測結果僅代表這點：圍度，而非正面寬度，也不涉及肩膀，因為規則不會量測肩膀。以下建議是依你可能想嘗試的效果整理的穿搭選項。沒有任何一項是必要的，沒有任何一項是由量測數據推導而來，而完全維持原本比例也是完整的答案。",
    "ctaHead": "用自己的數據測算",
    "ctaNote": "計算機會顯示符合的規則，以及單一量測值距離改變結果還有多遠。量測資料會在你的瀏覽器中處理，不會傳送到本網站。",

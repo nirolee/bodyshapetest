@@ -2,8 +2,8 @@ export default {
  "path": "/men/oval/",
  "en": {
   "meta": {
-   "title": "Oval Body Type for Men: Waist at Least as Large as Chest or Hips",
-   "description": "On this site, oval means the waist measures at least as much as the chest, or at least as much as the hips; either alone is enough, and it is checked before every other rule. The rule in numbers, how the other results differ, and styling options."
+   "title": "Oval Body Shape for Men | Waist, Chest and Hip Rules",
+   "description": "See how the waist compares with chest and hips in this site’s oval category for men. Try your measurements and compare nearby body types."
   },
   "layout": {
    "eyebrow": "Men · Body types",
@@ -152,12 +152,12 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "男性 Oval 體型：腰圍至少與胸圍或臀圍一樣大",
-   "description": "在本站，oval 指腰圍至少與胸圍一樣大，或至少與臀圍一樣大；任一條件單獨成立即符合，且會在其他所有規則之前檢查。數字規則、其他結果的差異，以及穿搭選項。"
+   "title": "男性橢圓型身材｜腰圍與胸圍、臀圍的關係",
+   "description": "男性體型計算器怎麼判為橢圓型（Oval）？對照胸圍、腰圍與臀圍，了解量測位置、分類界線與相近體型的差別。"
   },
   "layout": {
    "eyebrow": "男性 · 髴型",
-   "h1": "Oval 體型（男性）",
+   "h1": "男性橢圓型身材（Oval）",
    "lead": "在本站，oval 指腰圍等於或大於胸圍，或等於或大於臀圍。任一條件單獨成立即符合，而且這是第一個檢查的規則，因此優先於其他所有結果——胸圍 44、腰圍 40、臀圍 39 吋即為 oval，即使胸圍是最大圍度。它描述三個圍度之間的關係；並非健康評估，本站也不會據此作出任何健康主張。",
    "ctaHead": "查看你自己的三項測量值",
    "ctaNote": "胸圍、腰圍和臀圍；結果會顯示觸發的規則，以及某項測量值距離改變結果還差多少。不會上傳任何資料。",

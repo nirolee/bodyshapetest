@@ -1,0 +1,55 @@
+---
+import { classifyFemale } from '../lib/body-shape.js';
+import { localePath, type Lang } from '../i18n';
+interface Props { lang:Lang }
+const {lang}=Astro.props;
+const zh=lang==='zh';
+const t=(cn:string,en:string)=>zh?cn:en;
+const path=localePath('en',Astro.url.pathname);
+const rectangle=path==='/pear-vs-rectangle/';
+const pear=path==='/hourglass-vs-pear/';
+const enabled=rectangle||pear||path==='/shapes/hourglass/';
+const [bust,waist]=rectangle?[88,76]:pear?[90,70]:[88,68];
+const pairs=rectangle?[[95,88],[98,88]]:pear?[[100,81],[100,85]]:[[98,79],[98,84]];
+const names:Record<string,string>={
+  rectangle:t('矩形 · Rectangle','Rectangle'),
+  triangle:t('梨形 · Triangle','Triangle (pear)'),
+  spoon:t('梨形 · Spoon','Spoon (pear)'),
+  bottom_hourglass:t('下沙漏 · Bottom Hourglass','Bottom Hourglass')
+};
+const rows=enabled?pairs.map(([hips,highHip])=>{
+  const code=classifyFemale({bust,waist,hips,highHip},{strict:true});
+  if(!code||!names[code])throw new Error('請核對三圍範例與計算器規則');
+  return {hips,highHip,result:names[code],gap:hips-bust,ratio:(highHip/waist).toFixed(3)};
+}):[];
+const head=rectangle?t('臀圍相差 3 公分，結果會變嗎？','Can 3 cm change a rectangle result to pear?'):
+   pear?t('同一組三圍，為什麼可能是梨形或下沙漏？','The same bust, waist and hips can give two different results'):
+        t('下沙漏型身材怎麼看？','What is a bottom hourglass body shape?');
+const intro=rectangle?t('胸圍 88 公分、腰圍 76 公分、高臀圍 88 公分。只改變臀圍，看看臀圍和胸圍的差距。','Hold bust at 88 cm, waist at 76 cm and high hip at 88 cm. Change only the full hip measurement.'):
+   t('下沙漏型的臀圍比胸圍大，腰線明顯。假設胸圍 '+bust+'、腰圍 '+waist+'、臀圍 '+pairs[0][0]+' 公分。只改變靠近腰部量的高臀圍，結果就可能不同。',
+     'A bottom hourglass has a defined waist and hips wider than the bust. In both examples, the bust measures '+bust+' cm, the waist '+waist+' cm and the hips '+pairs[0][0]+' cm. Only the high hip measurement changes.');
+---
+{enabled && <section class="rule-sample">
+  <h2>{head}</h2>
+  <p>{intro}</p>
+  <div class="sample-pair">
+    {rows.map(r=><div>
+      <span>{(rectangle?t('臀圍','Hips'):t('高臀圍','High hip'))+' '+(rectangle?r.hips:r.highHip)+' cm'}</span>
+      <strong>{r.result}</strong>
+      <small>{rectangle?t('臀圍減胸圍','Hips minus bust'):t('高臀圍除以腰圍','High hip ÷ waist')} · {rectangle?r.gap+' cm':r.ratio}</small>
+    </div>)}
+  </div>
+  <p>{rectangle?t('這兩組的臀胸差分別為 7 和 10 公分，剛好跨過 3.6 英吋（約 9.14 公分）的分界。換了腰圍或高臀圍，結果也可能不同。','In this pair, the 7 cm and 10 cm differences fall on opposite sides of the 3.6-inch (about 9.14 cm) cutoff. A different waist or high hip can change the outcome.'):
+   t('這兩組數字符合相同的胸腰臀條件，差別在高臀圍除以腰圍。比值小於 1.193 時為下沙漏，達到 1.193 則為 Spoon。其他三圍需依完整規則判定。','Divide the high hip measurement by the waist measurement. For these examples, a ratio below 1.193 gives Bottom Hourglass. A ratio of 1.193 or higher gives Spoon. Other bust, waist and hip measurements can lead to different results.')}</p>
+  <a href="#guide-calculator">{t('用我的三圍試算','Check my own measurements')} ↓</a>
+</section>}
+<style>
+  .rule-sample { padding:clamp(18px,3vw,28px); margin:0 0 34px; border-radius:8px; background:#eef2e9; color:#1a3c2f }
+  .rule-sample h2 { margin-top:0; font-size:clamp(23px,3vw,30px); }
+  .rule-sample p { font-size:16px; color:#35463e; }
+  .rule-sample a { color:#174638; font-weight:600; text-underline-offset:4px; }
+  .sample-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr)); gap:12px; margin:18px 0; }
+  .sample-pair div { display:grid; gap:6px; background:white; padding:17px; border-radius:5px; }
+  .sample-pair strong { font:600 20px/1.4 var(--serif); color:#153e33; }
+  .sample-pair span,.sample-pair small { font-size:14px; color:#48574e; }
+</style>

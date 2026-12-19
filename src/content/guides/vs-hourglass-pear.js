@@ -2,12 +2,12 @@ export default {
  "path": "/hourglass-vs-pear/",
  "en": {
   "meta": {
-   "title": "Hourglass vs Pear Body Shape: Where the Line Falls in Inches",
-   "description": "The two shapes share a defined waist and differ on one number: hips minus bust. Where the 3.6-inch boundary sits, why bottom hourglass and spoon live on it, which measurement to re-check, and whether the label changes what suits you."
+   "title": "Hourglass vs Pear Body Shape | How to Tell Them Apart",
+   "description": "Compare pear and hourglass shapes using bust, waist and hips. See when high hip separates Spoon from Bottom Hourglass for the same three measurements."
   },
   "layout": {
    "eyebrow": "Shapes · Comparison",
-   "h1": "Hourglass vs pear",
+   "h1": "Hourglass vs pear body shape",
    "lead": "Both results need a defined waist. What separates them is how the hips compare with the bust — and the rules are checked in order, so the answer also depends on the high hip. Hourglass allows the hips to lead the bust by less than 3.6 inches; Triangle and Bottom hourglass need 3.6 or more; Spoon needs only more than 2, plus a flaring high hip, and is checked before Triangle. This page sets out the conditions and which measurement to take again.",
    "ctaHead": "Not sure which family you are?",
    "ctaNote": "The calculator gives the FFIT shape, the rule that fired and how close you are to the next one. Nothing is uploaded.",
@@ -113,12 +113,12 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "Hourglass 與梨形身材：界線落在幾吋",
-   "description": "兩種身材都有明顯腰線，差別只在一個數字：臀圍減胸圍。3.6 吋的界線在哪裡、為何 Bottom hourglass 和 Spoon 落在這條線上、該重新量哪個尺寸。"
+   "title": "沙漏型與梨形身材怎麼分？看三圍和高臀圍",
+   "description": "臀圍比胸圍大，結果可能是梨形或下沙漏。比較兩者的 FFIT 分界，透過相同三圍的例子，看高臀圍何時影響分類。"
   },
   "layout": {
    "eyebrow": "身材 · 比較",
-   "h1": "Hourglass 與梨形",
+   "h1": "沙漏型和梨形身材怎麼分？",
    "lead": "兩種結果都需要明顯腰線。區分它們的是臀圍與胸圍的比較方式——而且規則會依序檢查，因此答案也取決於上臀圍。Hourglass 允許臀圍比胸圍大不到 3.6 吋；Triangle 和 Bottom hourglass 需要 3.6 吋或以上；Spoon 只需要超過 2 吋，加上外擴的上臀圍，且會在 Triangle 之前檢查。本頁列出各項條件，以及應再次測量哪個尺寸。",
    "ctaHead": "不確定自己屬於哪一類？",
    "ctaNote": "計算機會提供 FFIT 身材、觸發的規則，以及你距離下一個結果有多接近。不會上傳任何資料。",

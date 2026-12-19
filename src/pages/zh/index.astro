@@ -15,7 +15,7 @@ import References from '../../components/References.astro';
 import { refsFor } from '../../lib/references.js';
 import c from '../../content/home-zh.json';
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'WebApplication', name: c.h1, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'zh-Hant', offers: { '@type': 'Offer', price: '0', priceCurrency: 'TWD' }, url: 'https://bodyshapetest.org/zh/' },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: c.h1, description: c.description, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'zh-Hant', offers: { '@type': 'Offer', price: '0', priceCurrency: 'TWD' }, url: 'https://bodyshapetest.org/zh/' },
   { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'zh-Hant', mainEntity: c.faq.map(([q, a]: [string, string]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
@@ -25,7 +25,7 @@ const jsonLd = [
     <div class="wrap">
       <div class="bs-form-head">
         <h2>輸入胸圍、腰圍和臀圍</h2>
-        <p>依 FFIT 規則分類，部分體型會再用到高臀圍。結果包含穿搭建議、分類界線和腰臀比。</p>
+        <p>這款身型計算器依 FFIT 規則看胸腰臀比例。部分情況會請你補量高臀圍，例如區分下沙漏與 Spoon。<a href="/zh/how-to-measure/">三圍怎麼量？</a></p>
       </div>
       <BodyCalculator lang="zh" />
       <MeasurementHelp />

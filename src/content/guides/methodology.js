@@ -2,8 +2,8 @@ export default {
  "path": "/methodology/",
  "en": {
   "meta": {
-   "title": "How the Body Shape Classification Works",
-   "description": "The revised FFIT rules this site runs, in full and in order; what the 2020 revision changed; why some results need a high-hip measurement; how the stability note is computed; and what the NHANES waist-to-hip percentiles do and do not describe."
+   "title": "Body Shape Calculator Method | FFIT Rules Explained",
+   "description": "Review the FFIT rules for nine body shapes, how we handle boundaries and missing high hip measurements, and the separate rules used for men."
   },
   "layout": {
    "eyebrow": "Methodology",
@@ -175,12 +175,12 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "身材分類的運作方式",
-   "description": "本網站採用的修訂版 FFIT 規則，完整且依序說明；2020 年修訂版改變了什麼；為何有些結果需要高臀圍測量值；穩定性提示如何計算。"
+   "title": "身材類型怎麼判斷？FFIT 九型與男性分類方法",
+   "description": "查看胸圍、腰圍、臀圍與高臀圍在 FFIT 九型分類中的作用，了解接近分界時怎麼判讀，以及男性五型採用的不同規則。"
   },
   "layout": {
    "eyebrow": "方法論",
-   "h1": "分類的運作方式",
+   "h1": "身材類型的判定方法",
    "lead": "計算機顯示的每個結果，都可追溯至本頁列出的規則或其所標示的公開資料集。本頁說明這些規則及其檢查順序、2020 年修訂版的變更、穩定性提示的計算方式與數字含義，以及百分位數比較的基準——包括本網站的方法與來源資料未能完全吻合之處。",
    "ctaHead": "用自己的數據試算",
    "ctaNote": "計算機會顯示觸發的規則，以及單一測量值距離改變結果還差多少。測量值會在您的瀏覽器中處理，不會傳送至本網站。",

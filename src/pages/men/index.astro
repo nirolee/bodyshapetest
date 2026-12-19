@@ -5,8 +5,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import RatioCalculator from '../../components/RatioCalculator.astro';
 import GuideTable from '../../components/GuideTable.astro';
 import { MALE } from '../../lib/shapes.js';
-const title = 'Men’s Body Type Calculator — Chest, Waist and Hips, Rules Shown';
-const description = 'Enter chest, waist and hips and get one of five men’s body types — trapezoid, inverted triangle, rectangle, triangle, oval — with the cut-offs printed, how close you sit to the next type, and your waist-to-hip percentile among 5,229 measured men.';
+const title = 'Male Body Shape Calculator | Chest, Waist and Hips';
+const description = 'Measure chest, waist and hips to compare five men’s body types. See the calculation, how close you are to the next shape and which outfits to try.';
 const faq: [string, string][] = [
   ['Which measurements do I need?', 'Use chest circumference with arms down, waist at the narrowest point and hips at the fullest point. Keep the tape level. Shoulder width and shoulder circumference cannot replace chest circumference.'],
   ['Where do the men’s rules come from?', 'This site uses five styling categories and borrows two cut-offs from FFIT. The chest–hip threshold is 3.6 inches and the chest–waist threshold is 9 inches. The men’s classification is a convention used on this site.'],
@@ -14,16 +14,18 @@ const faq: [string, string][] = [
   ['Is oval the same as overweight?', 'No. Oval means the waist measures at least as much as the chest or the hips. It is a relationship between three circumferences and says nothing about weight or health.'],
   ['Why does the result mention a boundary?', 'Because every rule is a cut-off, and if one of your measurements sits within 2 cm of one, a tape pulled slightly differently would give another label. The note tells you which measurement to re-take.'],
 ];
-const jsonLd = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Male Body Shape Calculator', description, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'en', url: 'https://bodyshapetest.org/men/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
 const rows = Object.values(MALE).map((m) => tableRow([m.name, m.def, '']));
 ---
 <BaseLayout langs={['en', 'zh']} title={title} description={description} jsonLd={jsonLd} lang="en" bleed>
-  <StyleStudio lang="en" men title="Men’s body type calculator" />
+  <StyleStudio lang="en" men title="Male body shape calculator" />
   <section class="band" id="measure" tabindex="-1">
     <div class="wrap">
       <div class="bs-form-head">
         <h2>Enter chest, waist and hips</h2>
-        <p>No shoulder measurement needed. See your cut-offs, styling tips and waist-to-hip ratio.</p>
+        <p>With arms relaxed, measure around the fullest chest, the natural waist and the fullest part of the seat. Keep the tape level. <a href="/how-to-measure/">See measuring steps</a>.</p>
       </div>
       <RatioCalculator mode="men" />
     </div>

@@ -32,7 +32,7 @@ export function initStudio() {
     at('a').innerHTML = fashion(piece, 'loose', { ...opts, id: 'figurea' });
     at('b').innerHTML = fashion(piece, styles[aim], { ...opts, id: 'figureb' });
     at('caption').textContent = words.captions[aim];
-    at('mode').textContent = mens ? t('看女裝示意', 'Women’s looks') : t('看男裝示意', 'Men’s looks');
+    at('mode').textContent = mens ? t('看女裝示意', 'Women\'s looks') : t('看男裝示意', 'Men\'s looks');
     at('tip').textContent = words.titles[aim];
     at('step').textContent = words.moves[aim] + ' ' + words.cues[piece];
     at('fabric').value = fabric || swatches[piece];

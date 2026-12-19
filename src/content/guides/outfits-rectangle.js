@@ -2,12 +2,12 @@ export default {
  "path": "/shapes/rectangle/outfits/",
  "en": {
   "meta": {
-   "title": "Rectangle Body Shape Outfits: Adding a Waist, or Dressing the Straight Line",
-   "description": "Styling conventions for a rectangle — bust, waist and hips within a narrow range — organised by what tends to create the appearance of a waist and what tends to suit the straight line as it is."
+   "title": "Rectangle Body Shape Outfits | Waist and Layering Ideas",
+   "description": "Try a defined waist or a straighter silhouette. Compare outfit ideas for a rectangle shape, from a front tuck to open layers and relaxed cuts."
   },
   "layout": {
    "eyebrow": "Outfits · Rectangle",
-   "h1": "What tends to suit a rectangle shape",
+   "h1": "Outfit ideas for a rectangle body shape",
    "lead": "A rectangle, under the rules, has bust and hips within 3.6 inches of each other and a waist smaller than both by less than 9 and 10 inches. The differences are moderate all round, which means garments are not led anywhere in particular by the body. The conventional advice therefore splits cleanly: build a waist if you want one, or use the straight line, which suits a great deal.",
    "ctaHead": "Not sure which family you are?",
    "ctaNote": "The calculator gives the FFIT shape, the rule that fired and how close you are to the next one. Nothing is uploaded.",
@@ -133,12 +133,12 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "矩形身材穿搭：打造腰線，或順著直線穿",
-   "description": "矩形的穿搭慣例——胸圍、腰圍與臀圍落在狹窄範圍內——依照哪些做法通常會營造腰線，以及哪些做法通常適合原本的直線輪廓來整理。"
+   "title": "長方形身材穿搭｜矩形身材的腰線與層次",
+   "description": "長方形身材想標出腰線，或保留俐落直線？比較上衣前紮、外搭、不同長度與下身的搭配，用手邊的單品試穿。"
   },
   "layout": {
    "eyebrow": "穿搭 · 矩形",
-   "h1": "通常適合矩形身材的穿搭",
+   "h1": "長方形身材穿搭",
    "lead": "依照這套規則，矩形的胸圍與臀圍相差在 3.6 吋以內，腰圍比兩者都小，但分別少於 9 和 10 吋。各處的差異都屬中等，表示服裝不會特別被身材引導到某個方向。因此，慣例建議可明確分為兩類：若想要腰線就打造腰線，或順著直線輪廓穿，而這也適合很多人。",
    "ctaHead": "不確定自己屬於哪一類？",
    "ctaNote": "計算機會提供 FFIT 身材、觸發的規則，以及你距離下一種身材有多接近。不會上傳任何資料。",

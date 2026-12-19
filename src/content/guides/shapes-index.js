@@ -2,8 +2,8 @@ export default {
  "path": "/shapes/",
  "en": {
   "meta": {
-   "title": "The Five Body Shape Families, and the Nine FFIT Shapes Behind Them",
-   "description": "Hourglass, pear, rectangle, inverted triangle and apple: what each means under the FFIT rules in inches, which of the nine FFIT shapes belongs to each family, and where the boundaries between them sit."
+   "title": "Body Shape Types | Five Families and Nine FFIT Shapes",
+   "description": "Compare hourglass, pear, apple, rectangle and inverted triangle body shapes. Find the nine FFIT results behind these names and try the calculator."
   },
   "layout": {
    "eyebrow": "Shapes",
@@ -109,8 +109,8 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "五大身材家族，以及其背後的九種 FFIT 身材",
-   "description": "沙漏型、梨形、矩形、倒三角與蘋果型：依據以吋為單位的 FFIT 規則，各自代表什麼、九種 FFIT 身材分屬哪些家族，以及它們之間的界線在哪裡。"
+   "title": "身材類型有哪些？五大身形與 FFIT 九型對照",
+   "description": "梨形、蘋果型、沙漏型、矩形和倒三角怎麼分？比較五大身材類型與 FFIT 九型的對應關係，按胸腰臀比例試算自己的結果。"
   },
   "layout": {
    "eyebrow": "身材",

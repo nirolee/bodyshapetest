@@ -2,8 +2,8 @@ export default {
  "path": "/shapes/hourglass/",
  "en": {
   "meta": {
-   "title": "Hourglass Body Shape: The Rule, the Two Variants, and the Nearby Results",
-   "description": "What makes a result hourglass under the revised FFIT rules — bust no more than an inch over the hips, hips less than 3.6 inches over the bust, waist 9 under the bust or 10 under the hips — plus top and bottom hourglass, which nearby results look like, and what the label does not mean."
+   "title": "Hourglass Body Shape | Top vs Bottom Hourglass",
+   "description": "Compare top and bottom hourglass body shapes with worked measurements. See when the high hip changes a result from Bottom Hourglass to Spoon."
   },
   "layout": {
    "eyebrow": "Shapes · Hourglass",
@@ -122,12 +122,12 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "Hourglass 身材：規則、兩種變體與相近結果",
-   "description": "沙漏型在 FFIT 底下其實是三個結果：Hourglass、Top Hourglass 與 Bottom Hourglass，三者的閾值並不相同。本頁列出各自的規則、怎麼分辨，以及哪一個需要量高臀圍。"
+   "title": "沙漏型身材｜上沙漏、下沙漏和高臀圍怎麼看",
+   "description": "看懂 Hourglass、Top Hourglass、Bottom Hourglass 三種結果。用兩組相同三圍的實例，了解高臀圍如何影響下沙漏與 Spoon 的分類。"
   },
   "layout": {
    "eyebrow": "身材 · Hourglass",
-   "h1": "Hourglass 身材",
+   "h1": "沙漏型身材（Hourglass）",
    "lead": "依本網站採用的規則，Hourglass 是以吋為單位的特定關係：胸圍最多可比臀圍大 1 吋，臀圍可比胸圍大但須小於 3.6 吋，且腰圍必須至少比胸圍小 9 吋或比臀圍小 10 吋。兩種相關結果 Top hourglass 和 Bottom hourglass 保留腰圍條件，並允許其中一端較大。本頁以數字說明每項規則，描述相近結果的差異，並說明這個詞不告訴你什麼。",
    "ctaHead": "用自己的數字測試",
    "ctaNote": "計算器會顯示觸發的規則，以及單一測量值距離改變結果還差多少。測量值會在你的瀏覽器中處理，不會傳送到本網站。",

@@ -2,8 +2,8 @@ export default {
  "path": "/shapes/pear/",
  "en": {
   "meta": {
-   "title": "Pear Body Shape (Triangle and Spoon): Rules, the Fourth Measurement, and Nearby Results",
-   "description": "Pear is this site’s common-name grouping for two FFIT results, Triangle and Spoon, with Bottom Hourglass on its edge. The exact rules — which have different thresholds — the high-hip measurement that separates them, and how Rectangle and Hourglass results differ."
+   "title": "Pear Body Shape | Triangle, Spoon or Bottom Hourglass?",
+   "description": "See how a pear body shape compares with Triangle, Spoon and Bottom Hourglass. Learn when to measure the high hip and test your measurements."
   },
   "layout": {
    "eyebrow": "Shapes · Pear",
@@ -121,8 +121,8 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "梨形身材（Triangle 與 Spoon）：規則、第四項測量與相近結果",
-   "description": "梨形是本站對兩種 FFIT 結果 Triangle 與 Spoon 的通俗名稱分組，邊界則有 Bottom Hourglass。各項確切規則的門檻不同；本文說明區分它們的高臀圍測量。"
+   "title": "梨形身材怎麼判斷？三角形、Spoon 與下沙漏",
+   "description": "臀圍比胸圍大時，腰圍與高臀圍也可能影響結果。對照梨形身材的 Triangle、Spoon 與相近的下沙漏型，試算自己的三圍。"
   },
   "layout": {
    "eyebrow": "身材 · 梨形",

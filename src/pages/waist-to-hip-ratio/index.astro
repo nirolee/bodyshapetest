@@ -4,8 +4,8 @@ import RatioCalculator from '../../components/RatioCalculator.astro';
 import References from '../../components/References.astro';
 import { refsFor } from '../../lib/references.js';
 import pct from '../../data/whr_percentiles.json';
-const title = 'Waist-to-Hip Ratio Calculator with Percentiles from 11,119 Measured Adults';
-const description = 'Divide your waist by your hips and see where the ratio sits among adults measured in NHANES 2017–2023 — 5,890 women and 5,229 men — as a percentile, not a verdict. Free, nothing uploaded.';
+const title = 'Waist-to-Hip Ratio Calculator | Compare Percentiles';
+const description = 'Divide waist by hips in cm or inches. See your percentile among 11,119 adults measured in the NHANES 2017–2023 surveys.';
 const faq: [string, string][] = [
   ['How is waist-to-hip ratio calculated?', 'Waist circumference divided by hip circumference, both in the same unit. A waist of 80 cm and hips of 100 cm give 0.80. Note that NHANES measures the waist just above the top of the hip bone under a fixed protocol; if you measure at the narrowest point, your ratio is not exactly comparable.'],
   ['What is a normal waist-to-hip ratio?', `In the NHANES adults this page compares against, the median is ${pct.whr.female[49].toFixed(2)} for women and ${pct.whr.male[49].toFixed(2)} for men, with the middle half of women between ${pct.whr.female[24].toFixed(2)} and ${pct.whr.female[74].toFixed(2)}. Those are descriptions of a measured sample, not thresholds.`],

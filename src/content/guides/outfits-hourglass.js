@@ -2,12 +2,12 @@ export default {
  "path": "/shapes/hourglass/outfits/",
  "en": {
   "meta": {
-   "title": "Hourglass Body Shape Outfits: What Tends to Suit a Defined Waist",
-   "description": "Styling conventions for an hourglass — bust and hips close, waist 9–10 inches smaller — organised by what the defined waist does for a silhouette, what works against it, and what to do if you would rather not emphasise it."
+   "title": "Hourglass Body Shape Outfits | Waist and Fit Ideas",
+   "description": "Explore outfit ideas for an hourglass body shape, from highlighting the waist to a relaxed fit. Compare tucks and try a top on your own photo."
   },
   "layout": {
    "eyebrow": "Outfits · Hourglass",
-   "h1": "What tends to suit an hourglass shape",
+   "h1": "Outfit ideas for an hourglass body shape",
    "lead": "An hourglass, under the rules, is a body whose bust and hips match and whose waist sits at least 9 inches below one of them. The one thing that relationship gives you is a waist that garments can follow. Most of the conventional advice comes down to whether a piece follows it or covers it — and both are legitimate choices.",
    "ctaHead": "Not sure which family you are?",
    "ctaNote": "The calculator gives the FFIT shape, the rule that fired and how close you are to the next one. Nothing is uploaded.",
@@ -141,12 +141,12 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "Hourglass 身材穿搭：什麼通常適合腰線明顯的人",
-   "description": "沙漏型的穿搭慣例——胸圍與臀圍接近、腰圍小 9–10 吋——依明顯腰線為輪廓帶來的效果、哪些做法會削弱它，以及若你不想強調它時可以怎麼做來整理。"
+   "title": "沙漏型身材穿搭｜合身與寬鬆上衣怎麼選",
+   "description": "想凸顯腰線或穿得寬鬆一點？看沙漏型身材的穿搭選擇，試試紮衣服、不同下襬長度與上衣版型的效果。"
   },
   "layout": {
    "eyebrow": "穿搭 · Hourglass",
-   "h1": "什麼通常適合沙漏型身材",
+   "h1": "沙漏型身材穿搭",
    "lead": "依照這些規則，沙漏型是指胸圍和臀圍相同，且腰圍至少比其中一者小 9 吋的身材。這種比例關係帶來的一點，是服裝可以順著腰線。大多數傳統建議都取決於單品是順著腰線還是遮住它——兩者都是合理的選擇。",
    "ctaHead": "不確定自己屬於哪一類？",
    "ctaNote": "計算器會提供 FFIT 身材、觸發的規則，以及你距離下一種類型有多接近。不會上傳任何資料。",

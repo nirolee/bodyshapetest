@@ -2,8 +2,8 @@ export default {
  "path": "/men/trapezoid/",
  "en": {
   "meta": {
-   "title": "Trapezoid Body Type for Men: The Rule, Two Routes Into It, and Nearby Results",
-   "description": "On this site, trapezoid requires the waist to be smaller than both chest and hips, chest − waist ≥ 9 inches, and hips − chest < 3.6 inches. The rule in numbers, the two routes into it, how inverted triangle and rectangle differ, and styling options."
+   "title": "Trapezoid Body Shape for Men | Measurements and Fit",
+   "description": "Compare a trapezoid with rectangle and inverted triangle results. Use chest, waist and hips to follow the two routes to this shape in our calculator."
   },
   "layout": {
    "eyebrow": "Men · Body types",
@@ -152,8 +152,8 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "男性梯形身材：判定規則、兩種歸類途徑與相近結果",
-   "description": "在本站，梯形要求腰圍小於胸圍與臀圍，胸圍 − 腰圍 ≥ 9 吋，且臀圍 − 胸圍 < 3.6 吋。以數字說明規則、兩種歸類途徑、倒三角與矩形的差異，以及穿搭選項。"
+   "title": "男性梯形身材｜胸腰差與倒三角、矩形的差別",
+   "description": "量胸圍、腰圍、臀圍，了解本站男性梯形身材的兩種判定情況。對照矩形與倒三角，找出改變分類的關鍵數值。"
   },
   "layout": {
    "eyebrow": "男性 · 身材類型",

@@ -2,8 +2,8 @@ export default {
  "path": "/men/rectangle/",
  "en": {
   "meta": {
-   "title": "Rectangle Body Type for Men: The Chest–Hip and Chest–Waist Rules",
-   "description": "On this site, rectangle requires the waist smaller than both chest and hips, chest and hips differing by less than 3.6 inches, and chest − waist under 9 inches. The rule in numbers, how the four neighbouring results differ, and styling options."
+   "title": "Rectangle Body Shape for Men | Three Measurements",
+   "description": "Check whether your chest, waist and hips match a rectangle. See how the measurements differ from a trapezoid or an inverted triangle."
   },
   "layout": {
    "eyebrow": "Men · Body types",
@@ -148,12 +148,12 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "男性 Rectangle 體型：胸圍–臀圍與胸圍–腰圍規則",
-   "description": "在本網站上，Rectangle 要求腰圍小於胸圍與臀圍、胸圍與臀圍任一方向相差少於 3.6 吋，且胸圍 − 腰圍小於 9 吋。以數字說明規則、四種相鄰結果的差異。"
+   "title": "男性長方形身材｜胸腰臀比例與矩形體型判斷",
+   "description": "用胸圍、腰圍、臀圍判斷長方形（Rectangle）身材，對照梯形與倒三角的差別，看看哪個數字最接近分界。"
   },
   "layout": {
    "eyebrow": "男性 · 髪型",
-   "h1": "Rectangle 體型（男性）",
+   "h1": "男性長方形身材（Rectangle）",
    "lead": "在本網站上，Rectangle 需要符合三項條件：腰圍小於胸圍與臀圍、胸圍與臀圍任一方向相差少於 3.6 吋（9.1 cm），以及胸圍與腰圍相差小於 9 吋。小於 9 吋的限制僅適用於胸圍減腰圍；臀圍與腰圍的差距並無限制。這並不代表沒有腰部：規則要求腰圍小於胸圍與臀圍。",
    "ctaHead": "檢查你的三項測量數值",
    "ctaNote": "胸圍、腰圍與臀圍；結果會顯示觸發的規則，以及某項測量值距離改變結果還有多遠。不會上傳任何資料。",

@@ -2,8 +2,8 @@ export default {
  "path": "/men/triangle/",
  "en": {
   "meta": {
-   "title": "Triangle Body Type for Men: Hips at Least 3.6 Inches Over the Chest",
-   "description": "On this site, triangle requires the waist smaller than both chest and hips and hips − chest ≥ 3.6 inches; there is no condition on the chest-to-waist difference. The rule in numbers, how rectangle and trapezoid differ, and styling options."
+   "title": "Triangle Body Shape for Men | Hip and Chest Measurements",
+   "description": "See when a larger hip measurement gives a triangle result. Compare your chest, waist and hips using this site’s five-category calculator for men."
   },
   "layout": {
    "eyebrow": "Men · Body types",
@@ -147,12 +147,12 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "男性 Triangle 身材：臀圍比胸圍至少多 3.6 吋",
-   "description": "本網站中，Triangle 要求腰圍小於胸圍與臀圍，且臀圍 − 胸圍 ≥ 3.6 吋；胸圍與腰圍的差距沒有條件限制。數值規則、Rectangle 與 Trapezoid 的差異，以及穿搭選項。"
+   "title": "男性三角形身材｜臀圍比胸圍大多少？",
+   "description": "男生臀圍大於胸圍時，如何用腰圍一起判斷三角形（Triangle）身材？讀懂本站的五種男性體型規則並試算自己的數字。"
   },
   "layout": {
    "eyebrow": "男性 · 身材類型",
-   "h1": "Triangle 身材（男性）",
+   "h1": "男性三角形身材（Triangle）",
    "lead": "本網站中，Triangle 要求腰圍小於胸圍與臀圍，且臀圍至少比胸圍大 3.6 吋（9.1 公分）。此規則會在 Oval 及胸圍領先規則之後、第二條 Trapezoid 判定路徑之前檢查，因此只要臀圍領先 3.6 吋，不論胸圍與腰圍差距為何，結果都會是 Triangle。",
    "ctaHead": "查看自己的三項測量數值",
    "ctaNote": "胸圍、腰圍與臀圍；結果會顯示觸發的規則，以及距離改變結果還差多少。資料不會上傳。",

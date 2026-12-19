@@ -1,13 +1,10 @@
 ---
-/**
- * 指南頁骨架：深色抬頭 → 文章（slot）→ FAQ（含 FAQPage schema）→ 工具 CTA + 內嵌掃描器。
- * 臉型×髮型 / 臉型×眼鏡 這類 spoke 頁共用。掃描器放文末不放文首——這是給人讀的文章，
- * 不是工具頁；讀完想驗證自己是不是這個臉型，工具就在下面。
- */
+// 指南共用的文章、範例、來源與計算工具。
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BodyCalculator from './BodyCalculator.astro';
 import RatioCalculator from './RatioCalculator.astro';
-import { UI, LOCALE, type Lang } from '../i18n';
+import RuleExample from './RuleExample.astro';
+import { UI, LOCALE, localePath, type Lang } from '../i18n';
 import References from './References.astro';
 import MeasurementWorksheet from './MeasurementWorksheet.astro';
 import { refsFor } from '../lib/references.js';
@@ -32,10 +29,17 @@ export interface Props {
 }
 const { lang, langs, title, description, eyebrow, h1, lead, faq, ctaHead, ctaNote, updated, extraJsonLd = [], tool = 'women' } = Astro.props;
 const t = UI[lang];
+const zh=lang==='zh';
+const path=localePath('en',Astro.url.pathname);
+const isComparison=['/shapes/hourglass/','/pear-vs-rectangle/','/hourglass-vs-pear/'].includes(path);
+const modified=isComparison?'2026-12-20':updated;
+const isOutfit=path.endsWith('/outfits/');
+const measuring=path==='/how-to-measure/';
+const go=(href:string)=>localePath(lang,href);
 // 參考文獻按路徑查表（去掉 /zh 前綴，兩個語言共用同一份書目），頁面不必逐個傳參
 const refs = refsFor(Astro.url.pathname);
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, inLanguage: LOCALE[lang], datePublished: updated, dateModified: updated, author: { '@type': 'Organization', name: 'Body Shape Test' } },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, inLanguage: LOCALE[lang], datePublished: updated, dateModified: modified, author: { '@type': 'Organization', name: 'Body Shape Test' } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: LOCALE[lang], mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ...extraJsonLd,
 ];
@@ -51,8 +55,19 @@ const jsonLd = [
 
   <section class="band">
     <div class="wrap prose">
+      <RuleExample lang={lang} />
       <slot />
       {Astro.url.pathname.endsWith('/how-to-measure/') && <MeasurementWorksheet lang={lang} />}
+      <aside class="guide-next" aria-label={zh?'下一步':'Next steps'}>
+        {isOutfit ? <>
+            <a href={go('/virtual-try-on/')}>{zh?'用照片試穿上衣':'Try a top on your photo'} →</a>
+            <a href={go('/')+'#lookbook'}>{zh?'一件褲裙配三套':'Plan three outfits'} →</a>
+          </> : <>
+            <a href={go('/size-chart/')}>{zh?'用三圍對照衣服尺寸表':'Compare a clothing size chart'} →</a>
+            {measuring ? <a href={go('/men/')}>{zh?'男生三圍與體型計算器':'Men’s body shape calculator'} →</a>
+              : <a href={go('/virtual-try-on/')}>{zh?'試試上衣長度與配色':'Preview tops and colors'} →</a>}
+          </>}
+      </aside>
     </div>
   </section>
 
@@ -65,16 +80,21 @@ const jsonLd = [
       <div class="faq" style="margin-top:22px">
         {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
       </div>
-      <p class="article-meta" style="margin-top:22px">Updated {updated}</p>
+      <p class="article-meta" style="margin-top:22px">{zh?'更新日期':'Updated'} {modified}</p>
     </div>
   </section>
 
-  <section class="band dark">
+  <section class="band dark" id="guide-calculator">
     <div class="wrap">
-      <span class="eyebrow">Free · Nothing uploaded</span>
+      <span class="eyebrow">{zh?'免費 · 量測資料只在本機處理':'Free · Measurements stay on this device'}</span>
       <h2>{ctaHead}</h2>
       <p class="lead" style="margin-top:12px;max-width:62ch">{ctaNote}</p>
       <div style="margin-top:26px">{tool === 'men' ? <RatioCalculator mode="men" lang={lang} /> : <BodyCalculator compact lang={lang} />}</div>
     </div>
   </section>
 </BaseLayout>
+<style>
+  .guide-next{display:flex;gap:12px 26px;flex-wrap:wrap;margin-top:30px;padding:16px 0;border-top:1px solid var(--line)}
+  .guide-next a{font-weight:600;color:#174638;text-decoration:underline;text-underline-offset:5px;font-size:16px;padding:8px 0}
+  #guide-calculator{scroll-margin-top:75px}
+</style>

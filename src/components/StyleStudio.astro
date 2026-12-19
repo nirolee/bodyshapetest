@@ -16,7 +16,7 @@ const root=zh?'/zh/':'/';
     <div class="bs-start">
       <div class="bs-tag">{t('免費 · 照片留在裝置上','FREE · PHOTOS STAY ON THIS DEVICE')}</div>
       <h1 id="bs-title">{title}</h1>
-      <p>{men?t('量胸圍、腰圍和臀圍，或用照片比較上衣長度。','Use chest, waist and hips to find your shape, or check your shirt length in a photo.')
+      <p>{men?t('胸圍量胸部最豐滿處，腰圍量自然腰線，臀圍量臀部最寬處。用三圍看體型，或用照片比較上衣長度。','Enter chest, waist and hips to find your body type, or compare shirt lengths in a photo.')
          :t('用三圍看身形，也能直接試試同一件衣服的兩種穿法。','Use your measurements to find your shape, or compare two ways to wear the same shirt.')}</p>
       <div class="bs-actions">
         <a href="#measure" class="bs-btn bs-quiet" id="bs-measure">{t('量三圍看身形','Measurements')}</a>
@@ -26,7 +26,7 @@ const root=zh?'/zh/':'/';
         </button>
       </div>
       <div class="bs-nav">
-        <a href={men?root:root+'men/'}>{men?t('女裝體型計算器','Women’s calculator'):t('男生三圍計算器','Men’s calculator')}</a>
+        <a href={men?root:root+'men/'}>{men?t('女裝體型計算器','Women\'s calculator'):t('男生三圍計算器','Men\'s calculator')}</a>
         <button id="bs-demo" type="button" class="bs-link">{t('先用插圖試試','Use a sample')}</button>
       </div>
     </div>
@@ -37,7 +37,7 @@ const root=zh?'/zh/':'/';
       </div>
       <div class="bs-bar">
         <span>{t('下襬位置示意','Hem guide')}</span>
-        <button type="button" class="bs-link" id="bs-mode">{men?t('看女裝示意','Women’s looks'):t('看男裝示意','Men’s looks')}</button>
+        <button type="button" class="bs-link" id="bs-mode">{men?t('看女裝示意','Women\'s looks'):t('看男裝示意','Men\'s looks')}</button>
         <button type="button" class="bs-link" id="bs-lines" aria-pressed="true">{t('隱藏參考線','Hide lines')}</button>
       </div>
     </div>

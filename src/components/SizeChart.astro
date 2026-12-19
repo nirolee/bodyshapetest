@@ -9,9 +9,9 @@ const {lang}=Astro.props;
 const zh=lang==='zh';
 const t=(cn:string,en:string)=>zh?cn:en;
 const go=(path:string)=>localePath(lang,path);
-const title=t('衣服尺寸對照表｜上傳尺寸表截圖，對照三圍選尺碼','Clothing Size Calculator | Match Your Measurements to a Chart');
+const title=t('衣服尺寸對照表｜上傳尺寸表截圖，對照三圍選尺碼','Clothing Size Calculator | Compare a Store’s Size Chart');
 const desc=t('買衣服該選 S、M 還是 L？上傳品牌尺寸表截圖或貼上數字，依胸圍、腰圍和臀圍比較相鄰尺碼。支援公分和英吋、平量與成衣尺寸，免費在裝置上處理。','Upload a size chart screenshot or paste a brand’s table. Compare bust, waist and hips in inches or cm. See where two sizes differ, all in your browser.');
-const name=t('對照尺寸表，我該穿哪一號？','Which size should I get?');
+const name=t('對照尺寸表，我該穿哪一號？','Clothing size calculator');
 const jsonLd=[{'@context':'https://schema.org','@type':'WebApplication',name,description:desc,operatingSystem:'Any',applicationCategory:'UtilitiesApplication',inLanguage:LOCALE[lang],url:new URL(go('/size-chart/'),SITE_URL).href,offers:{'@type':'Offer',price:'0',priceCurrency:zh?'TWD':'USD'}}];
 const sizes=[['chest',t('胸圍','Bust / chest')],['waist',t('腰圍','Waist')],['hips',t('臀圍','Hips')]];
 ---
@@ -84,6 +84,8 @@ const sizes=[['chest',t('胸圍','Bust / chest')],['waist',t('腰圍','Waist')],
   </section>
   <section class="band">
     <div class="wrap prose">
+      <h2>{t('衣服尺寸怎麼量？先看這三個位置','How to measure a shirt you already own')}</h2>
+      <p>{t('把合身的上衣平放，扣好釦子，布料自然攤平。胸寬從一側腋下量到另一側，腰寬沿店家指定的腰線橫量，下襬寬則量衣服底端。下襬寬不一定等於臀寬，請依商家量法選欄。比對襯衫可選「上衣」和「衣服平放的單面寬度」。','Button the shirt and lay it flat without stretching it. Measure the chest from armpit to armpit, the waist at the store’s stated line and the hem across the bottom edge. A hem width may differ from hip width. For a shirt size comparison, choose Top and Flat garment widths.')}</p>
       <h2>{t('身體尺寸、成衣尺寸和平量差在哪裡？','Body size, garment size or flat width?')}</h2>
       <p>{t('標示「適合腰圍 66–71 cm」時，量自己的腰圍與範圍比對。若寫「平量腰寬 35 cm」，就拿一條合身的褲子平放、扣好釦子，沿腰頭從左量到右。成衣整圈則沿著衣物量一圈。同一把尺、同一種量法，才容易比較。','For a recommended waist of 66–71 cm, measure your own waist. For a flat waist width of 35 cm, button a pair you like, lay it flat and measure from one side of its waistband to the other. For garment circumference, measure all the way around the garment.')}</p>
       <h2>{t('介於兩個尺碼時怎麼選？','What if two sizes look close?')}</h2>

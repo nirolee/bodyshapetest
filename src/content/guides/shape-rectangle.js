@@ -1,5 +1,5 @@
 export default { path: '/shapes/rectangle/', en: {
-  meta: { title: 'Rectangle Body Shape: The Rule, the Boundaries and Why It Is the Most Common Result', description: 'A rectangle under the FFIT rules has bust and hips within 3.6 inches and a waist less than 9 inches below the bust and 10 below the hips. Why most measured bodies land here, which boundaries are closest, and what the label does and does not say.' },
+  meta: { title: "Rectangle Body Shape | Measurements and Examples", description: "See how close bust and hip measurements and a smaller waist affect a rectangle result. Compare pear and hourglass shapes using the same rules." },
   layout: { eyebrow: 'Shapes · Rectangle', h1: 'Rectangle body shape', lead: 'Rectangle is the shape the rules return when nothing is far from anything else: bust and hips within 3.6 inches of each other, and a waist that is smaller than both but by less than 9 inches from the bust and 10 from the hips. It is the most common result the calculator gives, and the one most often sitting close to a boundary. Here is the rule, the neighbours, and what “rectangle” does not mean.', ctaHead: 'See how far you are from the next shape', ctaNote: 'Rectangle results are the most likely to be within 2 cm of another label; the calculator tells you which measurement decides it.', updated: '2026-09-15' },
   tableData: { head: 'Rectangle and its four neighbours', cols: ['Boundary', 'Crossing it means', 'The number to watch'], rows: [
     ['hips − bust reaches 3.6 in', 'Triangle (pear)', 'bust, hips'],
@@ -35,12 +35,12 @@ export default { path: '/shapes/rectangle/', en: {
 } ,
  "zh": {
   "meta": {
-   "title": "Rectangle 體型：規則、邊界，以及它為何是最常見的結果",
-   "description": "依 FFIT 規則，Rectangle 的胸圍與臀圍相差在 3.6 吋以內，腰圍比胸圍小不到 9 吋、比臀圍小不到 10 吋。了解為何多數實測身材會落在此類、最接近哪些邊界。"
+   "title": "長方形身材怎麼判斷？矩形與梨形、沙漏型的差別",
+   "description": "用胸圍、腰圍、臀圍檢查矩形（Rectangle）身材。比較長方形身材與梨形、沙漏型的差別，了解自己的比例靠近哪個分界。"
   },
   "layout": {
    "eyebrow": "體型 · Rectangle",
-   "h1": "Rectangle 體型",
+   "h1": "長方形身材（Rectangle）",
    "lead": "當沒有任何一項與其他項目差距很大時，規則便會得出 Rectangle：胸圍與臀圍相差在 3.6 吋以內，腰圍比兩者都小，但比胸圍小不到 9 吋、比臀圍小不到 10 吋。這是計算器最常給出的結果，也是最常接近分類邊界的結果。以下說明規則、相鄰類型，以及「rectangle」不代表什麼。",
    "ctaHead": "查看你距離下一種體型有多遠",
    "ctaNote": "Rectangle 結果最可能與另一個標籤相差在 2 公分以內；計算器會告訴你由哪個測量值決定。",

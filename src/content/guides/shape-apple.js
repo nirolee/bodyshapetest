@@ -1,5 +1,5 @@
 export default { path: '/shapes/apple/', en: {
-  meta: { title: 'Apple Body Shape (Oval and Diamond): The Rules Most Calculators Do Not Have', description: 'Apple is this site’s grouping for the FFIT results Oval and Diamond, where the waist circumference exceeds the hips. The rules, the difference between the two, why the 2007 formula set handles this body differently, and how Rectangle differs.' },
+  meta: { title: "Apple Body Shape | Oval vs Diamond Measurements", description: "Learn how FFIT Oval and Diamond results relate to an apple body shape. Compare waist, bust and hip measurements and test your own numbers." },
   layout: { eyebrow: 'Shapes · Apple', h1: 'Apple body shape', lead: 'On this site, apple is a common-name grouping for two FFIT results, Oval and Diamond, in which the waist circumference exceeds the hips. Both belong to the 2004 FFIT shape set but were left out of the 2007 formula set that some calculators reproduce; a 2020 revision reintroduced them. Because the rules are checked in order, a waist larger than the hips can still match an earlier rule. Here are the two rules, the difference between them, and how the Rectangle result differs.', ctaHead: 'See whether your waist leads the hips', ctaNote: 'The calculator runs the 2020 rules, so a waist larger than the hips gets a real answer rather than an error.', updated: '2026-09-15' },
   tableData: { head: 'The two apple shapes', cols: ['FFIT shape', 'Rule', 'In words'], rows: [
     ['Oval', 'waist > hips and waist ≤ bust', 'Waist wider than the hips, but the bust is at least as wide as the waist'],
@@ -33,8 +33,8 @@ export default { path: '/shapes/apple/', en: {
 } ,
  "zh": {
   "meta": {
-   "title": "蘋果型身材（Oval 與 Diamond）：多數計算機沒有的規則",
-   "description": "蘋果型是本網站對 FFIT 結果 Oval 與 Diamond 的歸類，此時腰圍大於臀圍。本文說明規則、兩者差異、為何 2007 年公式組以不同方式處理這種身材。"
+   "title": "蘋果型身材怎麼看？Oval 與 Diamond 的差別",
+   "description": "腰圍比臀圍大就一定是蘋果型嗎？用胸圍、腰圍和臀圍核對 Oval 與 Diamond 的判定規則，也可試算自己的比例。"
   },
   "layout": {
    "eyebrow": "身材 · 蘋果型",

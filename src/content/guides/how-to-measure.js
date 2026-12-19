@@ -6,7 +6,7 @@ const FIG = `<svg viewBox="0 0 320 420" width="100%" style="max-width:340px;disp
 <g font-family="system-ui,sans-serif" font-size="13" fill="currentColor">
 <text x="258" y="154">Bust — fullest point</text><text x="244" y="216">Waist — narrowest</text><text x="250" y="252">High hip — ~7 cm below waist</text><text x="260" y="296">Hips — fullest point</text></g></svg>`;
 export default { path: '/how-to-measure/', en: {
-  meta: { title: 'How to Measure Bust, Waist and Hips for a Body Shape Calculator', description: 'Where each of the four measurements is taken, how to hold the tape, the mistakes that move a result by several centimetres, and why two centimetres is enough to change a body shape label.' },
+  meta: { title: "How to Measure Bust, Waist and Hips for Clothing", description: "Find the right tape position for bust, natural waist, full hips and high hip. Record your measurements in cm or inches and check a clothing size chart." },
   layout: { eyebrow: 'Measuring', h1: 'How to measure bust, waist, hips and high hip', lead: 'The calculator is only as good as the numbers you give it, and the rules are thresholds, so a small change in one measurement can change the result. Here is where each measurement is taken on this site, how to take it so it repeats, and what to check first when the result says you are near a threshold.', ctaHead: 'Now put the numbers in', ctaNote: 'Nothing is uploaded. If you are within 2 cm of a boundary, the result will tell you which measurement to take again.', updated: '2026-09-15' },
   blocks: [
     { t: 'html', s: FIG },
@@ -41,12 +41,12 @@ export default { path: '/how-to-measure/', en: {
 } ,
  "zh": {
   "meta": {
-   "title": "如何測量胸圍、腰圍與臀圍，供身材計算器使用",
-   "description": "四項測量各自應在哪裡量、如何拿捲尺、哪些錯誤會讓結果相差好幾公分，以及為什麼相差兩公分就足以改變身材標籤。"
+   "title": "三圍怎麼量？胸圍、腰圍、臀圍與高臀圍量法",
+   "description": "胸圍量最豐滿處，腰圍找自然腰線，臀圍繞臀部最寬處。跟著步驟記下公分或英吋，再用三圍對照身形或衣服尺碼。"
   },
   "layout": {
    "eyebrow": "測量方式",
-   "h1": "如何測量胸圍、腰圍、臀圍與上臀圍",
+   "h1": "三圍怎麼量？胸圍、腰圍、臀圍與高臀圍",
    "lead": "計算器的準確度取決於你輸入的數字，而規則設有門檻，因此單一測量的小幅變動就可能改變結果。以下說明本網站各項測量的位置、如何測量以得到可重複的結果，以及當結果顯示你接近門檻時應先檢查什麼。",
    "ctaHead": "現在輸入數字",
    "ctaNote": "不會上傳任何資料。若你距離某個分界不到 2 cm，結果會告訴你應重新測量哪一項。",

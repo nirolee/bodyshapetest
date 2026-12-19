@@ -60,12 +60,12 @@ export interface Dict {
 const en: Dict = {
   siteName: 'Body Shape Test',
   tagline: 'Three measurements, the rules in the open, and how close you sit to the next shape',
-  nav: [['/', 'Calculator'], ['/men/', 'Men'], ['/how-to-measure/', 'How to measure'], ['/shapes/', 'Shapes'], ['/waist-to-hip-ratio/', 'Waist-to-hip'], ['/methodology/', 'Method']],
+  nav: [['/', 'Calculator'], ['/men/', 'Men'], ['/size-chart/', 'Size chart'], ['/virtual-try-on/', 'Virtual try-on'], ['/how-to-measure/', 'How to measure'], ['/shapes/', 'Shapes'], ['/waist-to-hip-ratio/', 'Waist-to-hip'], ['/methodology/', 'Method']],
   switchTo: '', switchLabel: 'Switch language',
   footer: {
     blurb: 'Use the FFIT rules to check your proportions, compare clothing sizes and preview tops. Photos and measurements stay on your device. Your wardrobe keeps only the tops you choose to save in this browser.',
     toolsHead: 'Tools', aboutHead: 'Read',
-    tools: [['/', 'Body Shape Calculator'], ['/men/', 'Men\'s Body Type Calculator'], ['/waist-to-hip-ratio/', 'Waist-to-Hip Ratio Calculator']],
+    tools: [['/', 'Body Shape Calculator'], ['/men/', 'Men\'s Body Type Calculator'], ['/waist-to-hip-ratio/', 'Waist-to-Hip Ratio Calculator'], ['/size-chart/', 'Clothing Size Calculator'], ['/virtual-try-on/', 'Virtual Try-On & Wardrobe'], ['/kibbe/', 'Kibbe Body Type Test'], ['/#lookbook', 'One Piece, Three Looks']],
     about: [['/how-to-measure/', 'How to measure bust, waist and hips'], ['/shapes/', 'The body shapes'], ['/men/', 'Men’s body types'], ['/methodology/', 'How the classification works'], ['/privacy/', 'Privacy'], ['/terms/', 'Terms']],
     disclaimer: 'Styling reference only. A shape label describes proportions; it is not a health assessment and not a ranking.',
     support: 'Support',
@@ -87,12 +87,12 @@ const en: Dict = {
 const zh: Dict = {
   siteName: '身材類型測試',
   tagline: '三個圍度、規則攤開寫，以及你離下一個體型還差多少',
-  nav: [['/', '計算器'], ['/men/', '男性'], ['/how-to-measure/', '怎麼量'], ['/shapes/', '體型'], ['/waist-to-hip-ratio/', '腰臀比'], ['/methodology/', '方法']],
+  nav: [['/', '計算器'], ['/men/', '男生三圍'], ['/size-chart/', '尺寸對照表'], ['/virtual-try-on/', '虛擬試穿'], ['/how-to-measure/', '怎麼量'], ['/shapes/', '體型'], ['/waist-to-hip-ratio/', '腰臀比'], ['/methodology/', '方法']],
   switchTo: '', switchLabel: '切換語言',
   footer: {
     blurb: '用 FFIT 規則看身材比例，對照尺寸表，或用照片試穿上衣。照片和三圍只在裝置上處理。衣櫥僅在這個瀏覽器保留你主動儲存的上衣。',
     toolsHead: '工具', aboutHead: '閱讀',
-    tools: [['/', '身材類型計算器'], ['/men/', '男性體型計算器'], ['/waist-to-hip-ratio/', '腰臀比計算器']],
+    tools: [['/', '身材類型計算器'], ['/men/', '男性體型計算器'], ['/waist-to-hip-ratio/', '腰臀比計算器'], ['/size-chart/', '衣服尺寸對照表'], ['/virtual-try-on/', '虛擬試穿與衣櫥'], ['/kibbe/', 'Kibbe 體型測驗'], ['/#lookbook', '一件三穿']],
     about: [['/how-to-measure/', '胸圍、腰圍、臀圍怎麼量'], ['/shapes/', '各種體型'], ['/men/', '男性體型'], ['/methodology/', '判定是怎麼做的'], ['/privacy/', '隱私權'], ['/terms/', '條款']],
     disclaimer: '僅供穿搭參考。體型標籤描述的是圍度之間的關係，不是健康評估，也不是排名。',
     support: '聯絡',

@@ -1,7 +1,7 @@
 ---
 import Analytics from '../components/Analytics.astro';
 import { SITE_URL, SUPPORT_EMAIL } from '../lib/site-config';
-import { UI, LANGS, ROOT_LANG, LOCALE, LANG_NAME, OG_LOCALE, altPath, localePath, langFromPath, type Lang } from '../i18n';
+import { UI, LANGS, LOCALE, LANG_NAME, OG_LOCALE, altPath, localePath, langFromPath, type Lang } from '../i18n';
 import '../styles/global.css';
 
 export interface Props {
@@ -61,8 +61,8 @@ const otherLangs = langs.filter((l) => l !== lang);
   <meta name="twitter:image" content={ogImageUrl} />
   <meta name="theme-color" content="#141417" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="sitemap" href="/sitemap-index.xml" />
-  {/* 標題字自託管（不走 Google Fonts）：整站零外部請求，照片不上傳的說法在 DevTools 裡驗得過。
+  <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+  {/* 標題字自託管，字型檔從本站載入。
       拉丁與中日韓分成兩個 unicode-range，英文頁只會下載小的那個。 */}
   <link rel="preload" href="/fonts/noto-serif-lat-500.woff2" as="font" type="font/woff2" crossorigin />
   {jsonLdArray.map((obj) => (
@@ -74,17 +74,43 @@ const otherLangs = langs.filter((l) => l !== lang);
   <header class="site">
     <div class="in">
       <a class="brand" href={localePath(lang, '/')}>{t.siteName}<i>.</i></a>
-      <nav>
-        {t.nav.map(([href, label]) => {
-          const to = localePath(lang, href);
-          return <a href={to} aria-current={here === to ? 'page' : undefined}>{label}</a>;
-        })}
+      <nav aria-label={lang==='zh'?'主要導覽':'Main navigation'}>
+        <a href={localePath(lang,'/virtual-try-on/')} class="quick-try">{lang==='zh'?'試穿':'Try on'}</a>
         {otherLangs.map((l) => (
-          <a class="lang" href={alt[l]} hreflang={LOCALE[l]} aria-label={t.switchLabel}>{LANG_NAME[l]}</a>
+          <a class="lang" href={alt[l]} hreflang={LOCALE[l]} aria-label={t.switchLabel+' · '+LANG_NAME[l]}>{LANG_NAME[l]}</a>
         ))}
+        <button class="menu-toggle" hidden type="button" aria-expanded="false" aria-controls="site-links" aria-label={lang==='zh'?'導覽選單':'Navigation menu'}>
+          <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div id="site-links">
+          {t.nav.map(([href, label]) => {
+            const to = localePath(lang, href);
+            return <a href={to} aria-current={here === to ? 'page' : undefined}>{label}</a>;
+          })}
+        </div>
       </nav>
     </div>
   </header>
+  <script is:inline>
+    (function(){
+      const toggle=document.querySelector('.menu-toggle');
+      if(!toggle) return;
+      toggle.hidden=false;
+      const open=()=>toggle.getAttribute('aria-expanded')==='true';
+      const close=()=>toggle.setAttribute('aria-expanded','false');
+      toggle.addEventListener('click',()=>toggle.setAttribute('aria-expanded',String(!open())));
+      document.addEventListener('click',e=>{
+        if(open()&&!toggle.contains(e.target))close();
+      });
+      document.addEventListener('focusin',e=>{
+        if(open()&&!toggle.closest('nav').contains(e.target))close();
+      });
+      document.addEventListener('keydown',e=>{
+        if(e.key==='Escape'&&open()){close();toggle.focus();}
+      });
+      window.addEventListener('pagehide',close);
+    })();
+  </script>
 
   <main>
     {bleed ? <slot /> : <div class="band tight"><div class="wrap prose"><slot /></div></div>}

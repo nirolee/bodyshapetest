@@ -2,12 +2,12 @@ export default {
  "path": "/pear-vs-rectangle/",
  "en": {
   "meta": {
-   "title": "Pear vs Rectangle Body Shape: The Conditions and the Measurement That Decides",
-   "description": "Rectangle and Triangle differ mainly on hips minus bust at 3.6 inches, though Spoon and the high-hip zone sit beside them. What the conditions are, why the bust was the deciding measurement most often in our analysis, and what to do when the stability note names it."
+   "title": "Pear vs Rectangle Body Shape | Compare Measurements",
+   "description": "Compare pear and rectangle body shapes with two worked examples. See how the hip-to-bust difference affects the result and when to check the high hip."
   },
   "layout": {
    "eyebrow": "Shapes · Comparison",
-   "h1": "Pear vs rectangle",
+   "h1": "Pear vs rectangle body shape",
    "lead": "Rectangle requires bust and hips less than 3.6 inches (9.1 cm) apart; Triangle’s first clause requires the hips at least 3.6 inches over the bust. Between them, and checked before both, sit Spoon and the zone where the calculator asks for a high hip. In our ANSUR II stability analysis the transitions between Rectangle and Triangle, and between Rectangle and that undetermined zone, were the most frequent single-measurement flips. This page sets out the conditions, the measurement that most often decides them, and how to read a stability note.",
    "ctaHead": "Not sure which family you are?",
    "ctaNote": "The calculator gives the FFIT shape, the rule that fired and how close you are to the next one. Nothing is uploaded.",
@@ -113,12 +113,12 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "梨形 vs 矩形身材：判定條件與決定性的測量值",
-   "description": "Rectangle 和 Triangle 的主要差異在於臀圍減胸圍是否達 3.6 吋，但 Spoon 和高臀圍區域也緊鄰兩者。本文說明判定條件、為何在我們的分析中胸圍最常是決定性測量值。"
+   "title": "梨形和長方形身材怎麼分？臀圍和胸圍實例",
+   "description": "胸圍和腰圍一樣，臀圍稍有差異會得到哪種體型？用兩組數字比較梨形與矩形身材，再輸入三圍試算自己的結果。"
   },
   "layout": {
    "eyebrow": "身材 · 比較",
-   "h1": "梨形 vs 矩形",
+   "h1": "梨形和長方形身材怎麼分？",
    "lead": "Rectangle 要求胸圍與臀圍相差少於 3.6 吋 (9.1 cm)；Triangle 的第一項條件要求臀圍至少比胸圍大 3.6 吋。兩者之間，以及在兩者之前檢查的，是 Spoon 和計算器會要求提供高臀圍的區域。在我們的 ANSUR II 穩定性分析中，Rectangle 與 Triangle 之間、以及 Rectangle 與該未確定區域之間的轉換，是最常見的單一測量值翻轉。本頁列出判定條件、最常決定結果的測量值，以及如何解讀穩定性註記。",
    "ctaHead": "不確定自己屬於哪一類嗎？",
    "ctaNote": "計算器會提供 FFIT 身材、觸發的規則，以及你距離下一個結果有多接近。不會上傳任何資料。",

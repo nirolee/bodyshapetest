@@ -6,8 +6,8 @@ import BodyCalculator from '../components/BodyCalculator.astro';
 import GuideTable from '../components/GuideTable.astro';
 import References from '../components/References.astro';
 import { refsFor } from '../lib/references.js';
-const title = 'Body Shape Calculator — Rules Shown, Boundaries Measured';
-const description = 'Enter bust, waist and hips and get your body shape under the revised FFIT rules, with the rule that fired, how many centimetres one measurement is from changing the result, and your waist-to-hip percentile among 11,119 measured adults. Free, nothing uploaded.';
+const title = 'Body Shape Calculator | Bust, Waist and Hip Measurements';
+const description = 'Find your body shape from bust, waist and hips. See the FFIT rules, check your waist-to-hip ratio and compare outfit ideas for free.';
 const faq: [string, string][] = [
   ['Which measurements do I need?', 'Bust at the fullest point, waist at the narrowest point, and hips at the fullest point, tape level and snug but not tight. Some results also need the high hip — around the upper hip, about 3 in (7–8 cm) below the waist by this site’s convention — because two rules use high hip ÷ waist and, when no earlier rule has matched, the result cannot be resolved without it. In our ANSUR II analysis, 34.7% of records required it; the calculator asks only when it does. Details on the measuring page.'],
   ['Where do the rules come from?', 'From the Female Figure Identification Technique (FFIT), developed at North Carolina State University from 3D body scans and published in 2004, as revised in 2020 to correct conditions that misclassified or failed to classify larger bodies. Every threshold is printed on this page and on the methodology page.'],
@@ -17,7 +17,7 @@ const faq: [string, string][] = [
   ['Is "apple" a shape here?', '“Apple” is used differently across styling guides and calculators. This site uses it as a common-name grouping for Oval and Diamond; some other calculators use it for Inverted Triangle. Oval requires the waist to exceed the hips while remaining no larger than the bust; Diamond requires the waist to exceed both. Results always use the FFIT names and say which grouping applies.'],
 ];
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Body Shape Calculator', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, url: 'https://bodyshapetest.org/' },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Body Shape Calculator', description, inLanguage: 'en', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, url: 'https://bodyshapetest.org/' },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 const rules = { head: 'The revised FFIT-based rules used on this site, checked in this order (inches)', cols: tableRow(['Shape', 'Rule', 'Common-name grouping used on this site']), rows: [

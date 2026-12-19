@@ -2,12 +2,12 @@ export default {
  "path": "/apple-vs-rectangle/",
  "en": {
   "meta": {
-   "title": "Apple vs Rectangle: How Waist, Bust and Hips Affect the Result",
-   "description": "Apple (this site’s grouping for the FFIT results Oval and Diamond) and Rectangle are decided by how the waist compares with the hips and bust, and by the order the rules are checked in. The full conditions, a worked example, and why older formulas can return Rectangle for a waist larger than the hips."
+   "title": "Apple vs Rectangle Body Shape | Compare Your Waist",
+   "description": "Compare apple and rectangle body shapes using waist, bust and hip measurements. See which FFIT results each name covers and test your own numbers."
   },
   "layout": {
    "eyebrow": "Shapes · Comparison",
-   "h1": "Apple vs rectangle",
+   "h1": "Apple vs rectangle body shape",
    "lead": "On this site, apple is an editorial grouping for two FFIT results, Oval and Diamond; some other calculators use “apple” for Inverted Triangle. Oval requires the waist circumference to exceed the hips while remaining no larger than the bust; Diamond requires the waist to exceed both. Rectangle requires bust and hips less than 3.6 inches apart and a waist no larger than either, within set limits. Because the rules are checked in order, a waist larger than the hips does not by itself guarantee Oval or Diamond. This page sets out the conditions, a worked example, and which measurement to take again.",
    "ctaHead": "Run it on your own numbers",
    "ctaNote": "The calculator shows the rule that fired and how far a single measurement is from changing the result. Measurements are processed in your browser and not sent to this site.",
@@ -125,12 +125,12 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "蘋果型 vs 矩形：腰圍、胸圍與臀圍如何影響結果",
-   "description": "蘋果型（本網站對 FFIT 結果 Oval 和 Diamond 的歸類）與 Rectangle 的判定，取決於腰圍和臀圍、胸圍的比較，以及規則的檢查順序。"
+   "title": "蘋果型和矩形身材怎麼分？比較腰圍與臀圍",
+   "description": "用腰圍、胸圍和臀圍比較蘋果型與矩形身材的差異，查看各自對應的 FFIT 規則，再輸入自己的三圍試算。"
   },
   "layout": {
    "eyebrow": "體型 · 比較",
-   "h1": "蘋果型 vs 矩形",
+   "h1": "蘋果型與矩形身材的差別",
    "lead": "在本網站中，蘋果型是對兩種 FFIT 結果 Oval 與 Diamond 的編輯歸類；有些其他計算機則以「蘋果型」指稱 Inverted Triangle。Oval 要求腰圍大於臀圍，但不得大於胸圍；Diamond 要求腰圍大於兩者。Rectangle 要求胸圍與臀圍相差不到 3.6 吋，且腰圍不得大於任一者，並須符合設定的限制。由於規則會依序檢查，腰圍大於臀圍本身並不保證會是 Oval 或 Diamond。本頁說明條件、範例，以及應重新測量哪一項數值。",
    "ctaHead": "用你的數值試算",
    "ctaNote": "計算機會顯示觸發的規則，以及單一測量值距離改變結果還有多遠。測量數值會在你的瀏覽器中處理，不會傳送到本網站。",

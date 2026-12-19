@@ -8,7 +8,9 @@ import RatioCalculator from '../../../components/RatioCalculator.astro';
 import GuideTable from '../../../components/GuideTable.astro';
 import { MALE, MALE_ZH } from '../../../lib/shapes.js';
 import c from '../../../content/pages-zh.json';
-const jsonLd = [{ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'zh-Hant', mainEntity: c.men_faq.map(([q, a]: [string, string]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: c.men_h1, description: c.men_desc, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'zh-Hant', url: 'https://bodyshapetest.org/zh/men/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'TWD' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'zh-Hant', mainEntity: c.men_faq.map(([q, a]: [string, string]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
 const rows = Object.keys(MALE).map((k) => tableRow([MALE_ZH[k].name, MALE_ZH[k].def, '']));
 const slugs = ['trapezoid', 'inverted-triangle', 'rectangle', 'triangle', 'oval'];
 ---
@@ -18,7 +20,7 @@ const slugs = ['trapezoid', 'inverted-triangle', 'rectangle', 'triangle', 'oval'
     <div class="wrap">
       <div class="bs-form-head">
         <h2>輸入男生三圍</h2>
-        <p>量胸圍、腰圍、臀圍，無需肩圍。測量方法和判定規則在表格下方。</p>
+        <p>用同一單位輸入胸、腰、臀圍，無需肩圍。<a href="#men-measures">男生臀圍怎麼量？</a></p>
       </div>
       <RatioCalculator mode="men" lang="zh" />
       <MeasurementHelp men />

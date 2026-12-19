@@ -10,14 +10,14 @@
  * 沒有 JS 的情況下英文那份仍然看得到（noscript 的降級就是現狀）。
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-const meta = { title: 'Page not found', description: 'This URL does not exist. Head back to the face rating test.' };
+const meta = { title: 'Page not found', description: 'This URL does not exist. Head back to the body shape calculator.' };
 ---
 <BaseLayout langs={['en']} title={meta.title} description={meta.description} lang="en" noindex={true}>
   <div id="nf-en">
     <h1>Page not found</h1>
     <p class="lead">That URL does not exist on this site.</p>
     <p>
-      <a class="btn primary" href="/">Back to the face rating test</a>
+      <a class="btn primary" href="/">Back to the body shape calculator</a>
       <a class="btn" href="/shapes/">Shapes</a>
       <a class="btn" href="/zh/">繁體中文</a>
     </p>
@@ -39,7 +39,7 @@ const meta = { title: 'Page not found', description: 'This URL does not exist. H
       document.documentElement.lang = 'zh-Hant';
       document.getElementById('nf-en').hidden = true;
       document.getElementById('nf-zh').hidden = false;
-      document.title = '找不到這個頁面 | AI 臉部分析';
+      document.title = '找不到這個頁面 | 身材類型測試';
     }
   </script>
 </BaseLayout>

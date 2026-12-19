@@ -2,12 +2,12 @@ export default {
  "path": "/shapes/inverted-triangle/outfits/",
  "en": {
   "meta": {
-   "title": "Inverted Triangle Body Shape Outfits: Balancing a Wider Bust, or Using It",
-   "description": "Styling conventions for an inverted triangle — bust at least 3.6 inches wider than hips — organised by what tends to add width below, what keeps the top simple, and what suits leaving the proportion as it is."
+   "title": "Inverted Triangle Outfits | Tops and Bottoms to Try",
+   "description": "Compare outfit choices for an inverted triangle shape. See what adds volume below the waist or highlights the upper body, then try your own top."
   },
   "layout": {
    "eyebrow": "Outfits · Inverted triangle",
-   "h1": "What tends to suit an inverted triangle shape",
+   "h1": "Outfit ideas for an inverted triangle",
    "lead": "An inverted triangle, under the rules, has a bust at least 3.6 inches wider than the hips, with a waist not sharply defined against the bust. The conventional advice is the pear advice turned upside down: add visual weight below to match the width above, keep the top simple, or leave the proportion and dress the upper body well. Which of those you want is yours to decide.",
    "ctaHead": "Not sure which family you are?",
    "ctaNote": "The calculator gives the FFIT shape, the rule that fired and how close you are to the next one. Nothing is uploaded.",
@@ -141,12 +141,12 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "倒三角身材穿搭：平衡較寬的胸圍，或善用它",
-   "description": "倒三角的穿搭慣例——胸圍至少比臀圍寬 3.6 吋——依照通常可增加下半身寬度的做法、讓上半身保持簡潔的做法，以及適合維持原有比例的做法整理。"
+   "title": "倒三角形身材穿搭｜上衣與下身怎麼搭",
+   "description": "想增加下半身的份量，或保留上身輪廓？看倒三角形身材的穿搭選項，試試上衣下襬、褲裙和配色的不同效果。"
   },
   "layout": {
    "eyebrow": "穿搭 · 倒三角",
-   "h1": "通常適合倒三角身材的穿搭",
+   "h1": "倒三角形身材穿搭",
    "lead": "依照這些規則，倒三角的胸圍至少比臀圍寬 3.6 吋，且腰圍相對胸圍並沒有明顯收窄。傳統建議正好與梨形建議相反：增加下半身的視覺份量以配合上半身的寬度、讓上半身保持簡潔，或維持這個比例並好好修飾上半身。想採取哪一種，由你決定。",
    "ctaHead": "不確定自己屬於哪一類？",
    "ctaNote": "計算機會提供 FFIT 身材、符合的規則，以及你與下一種身材有多接近。不會上傳任何資料。",

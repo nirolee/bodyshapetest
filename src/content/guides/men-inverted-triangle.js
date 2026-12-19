@@ -2,8 +2,8 @@ export default {
  "path": "/men/inverted-triangle/",
  "en": {
   "meta": {
-   "title": "Inverted Triangle Body Type for Men: Chest at Least 3.6 Inches Over the Hips",
-   "description": "On this site, inverted triangle requires the waist smaller than both chest and hips, chest − hips ≥ 3.6 inches, and chest − waist under 9 inches. The rule in numbers, how trapezoid and rectangle differ, and styling options."
+   "title": "Inverted Triangle Body Shape for Men | Chest vs Hips",
+   "description": "Compare chest, waist and hip measurements. See how this calculator separates an inverted triangle from a trapezoid and which number changes the result."
   },
   "layout": {
    "eyebrow": "Men · Body types",
@@ -147,8 +147,8 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "男性倒三角身材：胸圍至少比臀圍大 3.6 吋",
-   "description": "在本網站中，倒三角要求腰圍小於胸圍和臀圍、胸圍 − 臀圍 ≥ 3.6 吋，且胸圍 − 腰圍小於 9 吋。以數字說明規則、梯形與矩形的差異，以及穿搭選項。"
+   "title": "男性倒三角身材怎麼看？胸圍與臀圍的差距",
+   "description": "輸入胸圍、腰圍和臀圍，了解男性倒三角與梯形的分界。用本站的比例規則核對量測值，找出影響分類的部位。"
   },
   "layout": {
    "eyebrow": "男性 · 身材類型",

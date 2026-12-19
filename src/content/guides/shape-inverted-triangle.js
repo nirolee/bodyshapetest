@@ -1,5 +1,5 @@
 export default { path: '/shapes/inverted-triangle/', en: {
-  meta: { title: 'Inverted Triangle Body Shape: Rule, Boundaries, and Why Some Sites Call It Apple', description: 'Inverted triangle under FFIT: bust at least 3.6 inches wider than hips with a waist less than 9 inches below the bust. Where top hourglass and rectangle begin, and why “apple” means this on some calculators and the opposite on others.' },
+  meta: { title: "Inverted Triangle Body Shape | Bust, Waist and Hip Rules", description: "Use bust, waist and hip measurements to compare an inverted triangle with Top Hourglass. See the FFIT cutoffs and check your own numbers." },
   layout: { eyebrow: 'Shapes · Inverted triangle', h1: 'Inverted triangle body shape', lead: 'An inverted triangle is a body whose bust measures at least 3.6 inches more than the hips, with a waist that is not sharply defined against the bust. It was the least common result in our ANSUR II analysis, and its everyday name is the least consistent across guides: some calculators call it apple, others reserve apple for a body whose waist is the widest part. This page gives the rule, the neighbours, and the naming problem.', ctaHead: 'Check whether the bust leads by 3.6 inches', ctaNote: 'The calculator shows bust minus hips in both units and how far you are from top hourglass or rectangle.', updated: '2026-09-15' },
   tableData: { head: 'Inverted triangle and its neighbours', cols: ['Shape', 'Rule (inches)', 'How it differs'], rows: [
     ['Inverted triangle', 'bust − hips ≥ 3.6; bust − waist < 9; hips ≥ waist', 'Bust leads, waist not strongly defined'],
@@ -33,8 +33,8 @@ export default { path: '/shapes/inverted-triangle/', en: {
 } ,
  "zh": {
   "meta": {
-   "title": "倒三角身材：規則、界線，以及為何有些網站稱它為蘋果型",
-   "description": "FFIT 下的 Inverted Triangle：胸圍至少比臀圍寬 3.6 吋，且腰圍比胸圍少不到 9 吋。Top Hourglass 和 Rectangle 從哪裡開始。"
+   "title": "倒三角形身材怎麼看？胸圍、腰圍與臀圍比例",
+   "description": "倒三角身材英文是 Inverted Triangle。依 FFIT 量胸圍、腰圍與臀圍，了解倒三角和上沙漏型的分界，並試算自己的身形。"
   },
   "layout": {
    "eyebrow": "身材 · Inverted Triangle",

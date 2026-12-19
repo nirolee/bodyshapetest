@@ -2,12 +2,12 @@ export default {
  "path": "/shapes/apple/outfits/",
  "en": {
   "meta": {
-   "title": "Apple Body Shape Outfits: What Tends to Suit a Waist That Is the Widest Point",
-   "description": "Styling conventions for an apple (FFIT oval or diamond) — waist larger than the hips — organised by what draws a longer line through the middle, what puts the eye at the shoulders and legs, and what to do if you would rather not."
+   "title": "Apple Body Shape Outfits | Tops, Waistlines and Layers",
+   "description": "Explore ways to dress an apple shape. Compare the effects of different tops, waistlines and layers, then preview a top on your own photo."
   },
   "layout": {
    "eyebrow": "Outfits · Apple",
-   "h1": "What tends to suit an apple shape",
+   "h1": "Outfit ideas for an apple body shape",
    "lead": "An apple, in the sense this site uses, has a waist that measures more than the hips: oval if the bust is at least as wide as the waist, diamond if the waist leads both. The conventional advice is about line rather than balance — a longer line through the middle, and attention at the shoulders, neckline and legs, which measure narrower. None of it is required; all of it is explained.",
    "ctaHead": "Not sure which family you are?",
    "ctaNote": "The calculator gives the FFIT shape, the rule that fired and how close you are to the next one. Nothing is uploaded.",
@@ -141,12 +141,12 @@ export default {
 ,
  "zh": {
   "meta": {
-   "title": "蘋果型身材穿搭：通常適合腰圍是最寬處的情況",
-   "description": "適用於蘋果型（FFIT Oval 或 Diamond）—— 腰圍大於臀圍 —— 的穿搭慣例，依照哪些做法能讓身體中段形成較長的線條、哪些能將視線帶到肩膀與腿部。"
+   "title": "蘋果型身材穿搭｜上衣長度、腰線與外搭",
+   "description": "想讓視線往上或拉長上身線條？比較蘋果型身材的上衣、腰線和外搭穿法，再用自己的照片試試上衣長度。"
   },
   "layout": {
    "eyebrow": "穿搭 · 蘋果型",
-   "h1": "通常適合蘋果型身材的穿搭",
+   "h1": "蘋果型身材穿搭",
    "lead": "依照本站採用的定義，蘋果型的腰圍大於臀圍：若胸圍至少與腰圍一樣寬，則為 Oval；若腰圍同時大於胸圍與臀圍，則為 Diamond。傳統建議著重於線條而非平衡——讓身體中段形成較長的線條，並將注意力放在較窄的肩膀、領口和腿部。沒有任何一項是必須的；以下都會說明。",
    "ctaHead": "不確定自己屬於哪一類？",
    "ctaNote": "計算機會提供 FFIT 身材、觸發的規則，以及你與下一種類型有多接近。不會上傳任何資料。",
