@@ -24,10 +24,11 @@ export async function saveOutfitImage(plan, gallery) {
   function lines(message, x, y, width, px, bold = false, color = ink) {
     font(px, bold);
     ctx.fillStyle = color;
-    const words = zh ? Array.from(message) : message.split(/( +)/);
+    // 標點跟著前一字換行，衣物名稱之間的分隔點也不單獨落在行首。
+    const words = zh ? message.match(/.[，。！？、：；）】」』]*/gu) || [] : message.split(/( +)/);
     let line = '';
     for (const word of words) {
-      if (ctx.measureText(line + word).width > width && line) {
+      if (ctx.measureText(line + word).width > width && line.trim() && word.trim()) {
         ctx.fillText(line.trim(), x, y);
         line = word.trimStart();
         y += Math.ceil(px * 1.44);
@@ -64,9 +65,11 @@ export async function saveOutfitImage(plan, gallery) {
     const width = wide - textX - margin;
     y = lines(row.when, textX, y, width, 43, true, green);
     y = lines([row.bottom, row.shoe, row.accessory].join(' · '), textX, y + 3, width, 31, true);
-    y = lines(titles[1] + '  ' + row.steps[1], textX, y + 16, width, 30);
+    y = lines(titles[1], textX, y + 16, width, 26, true, green);
+    y = lines(row.steps[1], textX, y + 1, width, 30);
     y = Math.max(top + 361, y + 4);
-    y = lines(titles[2] + '  ' + row.fit, margin, y + 13, wide - 2 * margin, 30, false, green) + 29;
+    y = lines(titles[2], margin, y + 13, wide - 2 * margin, 26, true, green);
+    y = lines(row.fit, margin, y + 1, wide - 2 * margin, 30) + 29;
   });
   y = lines('BodyShapeTest  ·  bodyshapetest.org', margin, y + 13, wide - 2 * margin, 26, true, green) + 44;
   if (y > canvas.height) throw Error('Image dimensions');

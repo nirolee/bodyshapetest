@@ -21,9 +21,11 @@ export function flatLay(plan, top, tone, id) {
       : 'M10 4H122Q133 94 118 242H78L65 87L55 242H14Q-1 91 10 4Z';
   const knit = top === 'knit',
     shirt = top === 'shirt';
-  const cut = knit
-    ? 'M60 22L12 47L2 171L31 174L45 85L44 197H163L162 85L177 174L206 171L196 47L148 22Q103 45 60 22Z'
-    : 'M65 21L19 40L0 103L32 115L46 86L42 199Q105 209 166 199L162 86L176 115L208 103L189 40L143 21Q104 61 65 21Z';
+  const cut = shirt
+    ? 'M65 21L20 40L0 170L31 176L46 91L42 191Q103 215 166 191L162 91L177 176L208 170L188 40L143 21Q104 61 65 21Z'
+    : knit
+      ? 'M60 22L12 47L2 171L31 174L45 85L44 197H163L162 85L177 174L206 171L196 47L148 22Q103 45 60 22Z'
+      : 'M65 21L19 40L0 103L32 115L46 86L42 199Q105 209 166 199L162 86L176 115L208 103L189 40L143 21Q104 61 65 21Z';
   const shoe = (x, y, rotate) =>
     '<g transform="translate(' +
     x +
@@ -90,7 +92,7 @@ export function flatLay(plan, top, tone, id) {
     (shirt
       ? '<path fill="' +
         cloth +
-        '" d="M61 21L76 8L104 38L132 8L147 21L133 58L104 38L75 58Z"/><path d="M104 39V202M111 46V201" stroke="#192f274d"/>' +
+        '" d="M61 21L76 8L104 38L132 8L147 21L133 58L104 38L75 58Z"/><path d="M104 39V202M111 46V201M2 156L33 162M175 162L206 156" stroke="#192f274d"/>' +
         [66, 89, 112, 135, 158, 181]
           .map((y) => '<circle cx="107" cy="' + y + '" r="2.6" fill="#eee3cc"/>')
           .join('')

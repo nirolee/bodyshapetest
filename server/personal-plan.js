@@ -80,7 +80,8 @@ export function personalPlan(raw, lang) {
   const say = (cn, en) => (zh ? cn : en);
   const name = (k) => labelFor(k, s[k], zh);
   const at = (arr, index = 0) => arr[index + (zh ? 0 : 1)];
-  const topName = name('tone') + say('', ' ') + name('top');
+  const topLabel = zh || s.top === 'tee' ? name('top') : name('top').toLowerCase();
+  const topName = name('tone') + say('', ' ') + topLabel;
   const topHex = shades.find((row) => row[0] === s.tone)[1];
   const palette = palettes[s.tone];
   const color = (k) => ({ hex: tones[k][0], name: at(tones[k], 1) });
@@ -99,8 +100,8 @@ export function personalPlan(raw, lang) {
         'Center the placket over the waistband and fold each cuff back once.',
       ),
       say(
-        '袖口捲到手肘下方，留多一點活動空間。',
-        'Roll the cuffs to just below the elbow for more room to move.',
+        '長袖捲到手肘下方，短袖則把袖口攤平，方便活動。',
+        'Roll long sleeves to just below the elbow or smooth the edge of a short sleeve.',
       ),
       say(
         '把領尖順平，解開最上方一顆扣子，留一道窄窄的 V 線。',
@@ -277,10 +278,12 @@ export function personalPlan(raw, lang) {
       swap,
       fit:
         at(fitting[i]) +
-        ' ' +
-        (casual
-          ? say('確認下身不會勾到鞋帶。', 'Check that the hem clears the laces.')
-          : say('檢查下襬沒有捲到鞋底下。', 'Keep the hem clear of the soles.')),
+        (i === 1
+          ? say('', ' ') +
+            (casual
+              ? say('確認下身不會勾到鞋帶。', 'Check that the hem clears the laces.')
+              : say('檢查下襬沒有捲到鞋底下。', 'Keep the hem clear of the soles.'))
+          : ''),
     };
   });
   return { version: 1, lang, choices: s, topName, topHex, aim: name('aim'), plans };
