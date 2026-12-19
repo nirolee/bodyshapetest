@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { localePath, LOCALE, type Lang } from '../i18n';
 import { SITE_URL } from '../lib/site-config';
+import { OFFER } from '../lib/studio/pack-options.js';
 import { fabrics } from '../lib/studio/try-art.js';
 import '../styles/studio.css';
 import '../styles/fitting.css';
@@ -104,6 +105,7 @@ const options=[['width',t('寬度','Width'),30,210,100,'%'],['length',t('衣長'
         <button type="button" class="bs-btn" id="fit-cancel">{t('保留','Keep')}</button>
         <button type="button" class="bs-btn bs-quiet" id="fit-confirm">{t('確定刪除','Delete')}</button>
       </div>
+      <p class="ft-pack"><a id="fit-pack" href={go('/style-pack/')+'#wardrobe'}>{t('用衣櫥裡的上衣設計三套穿搭','Plan three looks with a saved top')}</a> · {t('先看範例，單次','Preview first, one-time')} US&#36;{OFFER.amount} {t('，適用稅額另計','plus applicable tax')}</p>
     </section>
   </div>
 </section>
@@ -119,5 +121,7 @@ const options=[['width',t('寬度','Width'),30,210,100,'%'],['length',t('衣長'
 </BaseLayout>
 <script>
   import { initFitting } from '../lib/studio/fitting.js';
+  import { studioEvent } from '../lib/studio/events.js';
   initFitting();
+  document.getElementById('fit-pack')?.addEventListener('click', () => studioEvent('pack_closet_open'));
 </script>

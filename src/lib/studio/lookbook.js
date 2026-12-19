@@ -51,7 +51,7 @@ function observeOffer(offer) {
       done = true;
       watch.disconnect();
       document.removeEventListener('visibilitychange', refresh);
-      track('lookbook_offer_view');
+      track('pack_offer_view');
     }, 1000);
   };
   const watch = new IntersectionObserver(
@@ -71,7 +71,6 @@ export function initLookbook(host, state) {
   const { zh } = state;
   const t = (cn, en) => (zh ? cn : en);
   let download = '',
-    voted = false,
     opened = false;
   const preview = at('preview');
   const render = () => {
@@ -83,6 +82,9 @@ export function initLookbook(host, state) {
     at('title').textContent = title;
     at('mini').innerHTML = looks.map((look, i) => '<div>' + art(look, i, 'mini') + '</div>').join('');
     if (at('details').hidden) return;
+    const pair = ['denim', 'wide', mens ? 'chinos' : 'skirt'][piece];
+    const aim = ['waist', 'back', 'loose'][state.aim];
+    at('pack').hash = 'choose=' + pair + '.' + aim;
     at('heading').textContent = title;
     at('context').textContent = context;
     const cards = looks
@@ -155,19 +157,7 @@ export function initLookbook(host, state) {
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
     track('lookbook_download');
   });
-  function vote(yes) {
-    if (voted) return;
-    voted = true;
-    at('vote').hidden = true;
-    at('thanks').textContent = t(
-      '謝謝你的意見！沒有下單，也沒有扣款。',
-      'Thank you! No order was placed and there is no charge.',
-    );
-    at('thanks').focus({ preventScroll: true });
-    track(yes ? 'lookbook_intent_yes' : 'lookbook_intent_no');
-  }
-  at('intent').addEventListener('click', () => vote(true));
-  at('pass').addEventListener('click', () => vote(false));
+  at('pack').addEventListener('click', () => track('pack_offer_open'));
   render();
   return render;
 }

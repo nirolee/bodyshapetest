@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localePath, type Lang } from '../i18n';
+import { SUPPORT_EMAIL } from '../lib/site-config';
+import { OFFER, packOptions, samplePack, shades } from '../lib/studio/pack-options.js';
+import { personalPlan } from '../../server/personal-plan.js';
+import { flatLay, renderPlan } from '../lib/studio/pack-board.js';
+import '../styles/pack.css';
+import '../styles/pack-report.css';
+interface Props { lang: Lang }
+const {lang}=Astro.props;
+const zh=lang==='zh';
+const t=(cn:string,en:string)=>zh?cn:en;
+const go=(path:string)=>localePath(lang,path);
+const title=t('一件上衣怎麼搭？個人穿搭卡與三套配色範例','How to Style One Top | 3 Personalized Outfit Cards');
+const description=t('用一件上衣搭出通勤、週末和聚餐三套造型。選擇款式與顏色，或用裝置上的平鋪照，預覽完整範例、配色、缺件替代和試穿清單。','Choose a top or use a flat lay on your device. Preview three illustrated outfits for work, weekends and dinner with color palettes, swaps and fit checks.');
+const price='US$'+OFFER.amount;
+const demo=personalPlan(samplePack,lang);
+const jsonLd={
+  '@context':'https://schema.org', '@type':'ItemList',
+  name:t('免費範例，松綠 T 恤的三種穿法','Three outfits with a forest green tee'),
+  numberOfItems:demo.plans.length,
+  itemListElement:demo.plans.map((row:any,i:number)=>({'@type':'ListItem',position:i+1,name:row.when+' · '+row.headline})),
+};
+const groups=[
+  ['top',t('上衣款式','Top style')],['tone',t('上衣顏色','Top color')],
+  ['piece',t('第一套想搭什麼？','Start with')],
+  ['aim',t('喜歡怎麼穿？','How do you wear your top?')],
+  ['layer',t('外套','Outer layer')],['shoes',t('鞋款','Shoes you have')],
+] as const;
+---
+<BaseLayout {lang} {title} {description} {jsonLd} bleed privateDelivery>
+<div class="sp" id="style-pack" data-lang={lang}>
+  <section class="sp-intro sp-wrap" aria-labelledby="sp-title">
+    <div class="sp-head">
+      <h1 id="sp-title">{t('一件上衣，','One top.')}<br />{t('從上班穿到聚餐。','Three ways to wear it.')}</h1>
+      <p>{t('用你自己的上衣，搭出通勤、週末和聚餐三套造型。每張圖都附配色、穿法、缺件替代和試穿動作。','Build a work outfit, a weekend look and a dinner outfit around your top. Each illustrated card includes a palette, styling steps, swaps and a fit check.')}</p>
+      <div class="sp-ctas">
+        <a class="sp-btn" href="#planner">{t('選我的上衣','Choose my top')}</a>
+        <a href="#sample" id="sp-open">{t('免費看完整範例','See all sample cards')}</a>
+      </div>
+      <p class="sp-price"><strong>{price}</strong> {t('一次買下三套，適用稅額另計，不訂閱。','for all three, plus applicable tax. No subscription.')}</p>
+      <a class="sp-restore" href="#recover">{t('已經購買？取回穿搭卡','Already bought a pack? Get your cards')}</a>
+    </div>
+    <figure class="sp-folder" aria-label={t('範例圖，點按場合切換','Sample illustration, choose an occasion to switch')}>
+      <div class="sp-tape" aria-hidden="true"></div>
+      {demo.plans.map((row:any,i:number)=>(
+        <div class="sp-scene" hidden={i!==0} data-scene={i}>
+          <div set:html={flatLay(row,demo.choices.top,demo.topHex,'scene'+i)}></div>
+          <p>{row.bottom} · {row.shoe}</p>
+        </div>
+      ))}
+      <figcaption>
+        {demo.plans.map((row:any,i:number)=><button type="button" data-occasion={i} aria-pressed={i===0?'true':'false'}>{row.when}</button>)}
+      </figcaption>
+    </figure>
+  </section>
+
+  <section hidden class="sp-result sp-wrap" id="delivery" aria-labelledby="sp-result-name">
+    <div class="sp-panel">
+      <h2 id="sp-result-name" tabindex="-1">{t('我的穿搭卡','My outfit cards')}</h2>
+      <p id="sp-state" role="status"></p>
+      <div class="sp-ctas sp-actions">
+        <button type="button" class="sp-btn" id="sp-again" hidden>{t('重新查詢','Check payment')}</button>
+        <button type="button" class="sp-alt" id="sp-resume" hidden>{t('尚未付款？繼續原結帳','Haven’t paid? Resume checkout')}</button>
+        <button type="button" class="sp-btn" id="sp-image" hidden>{t('儲存三套穿搭圖','Save outfit image')}</button>
+        <button type="button" class="sp-alt" id="sp-download" hidden>{t('下載離線穿搭卡','Download offline cards')}</button>
+        <button type="button" class="sp-alt" id="sp-print" hidden>{t('列印或存成 PDF','Print or save as PDF')}</button>
+      </div>
+      <p class="sp-note" id="sp-file-note" hidden>{t('離線 HTML 檔能用瀏覽器開啟。若加了上衣照片，下載的卡片會包含這張圖。','Open the downloaded HTML file in a browser. The file includes any garment image you add.')}</p>
+      <div class="sp-ctas sp-actions">
+        <button type="button" class="sp-link" id="sp-code">{t('複製私人取件碼','Copy private access code')}</button>
+        <button type="button" class="sp-link" id="sp-add-back" hidden>{t('重新加入本機上衣照','Add a top photo to the cards')}</button>
+        <button type="button" class="sp-link" id="sp-remove-back" hidden>{t('移除卡片上的照片','Remove card photo')}</button>
+        <input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" id="sp-replace-file" hidden />
+      </div>
+      <p class="sp-note" id="sp-receipt-note" role="status"></p>
+      <p class="sp-note sp-contact">{t('交付有問題？請提供 Waffo 收據編號給','Need help with delivery? Send your Waffo receipt ID to')} <a href={'mailto:'+SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>{t('。請勿寄出取件碼或卡號。','. Never send your access code or card number.')}</p>
+    </div>
+    <div class="pack-sheet" id="sp-cards"></div>
+  </section>
+
+  <details id="sample" class="sp-sample sp-wrap">
+    <summary>{t('免費範例　松綠 T 恤的三種穿法','Free sample · Three outfits with a forest green tee')}</summary>
+    <div class="pack-sheet" set:html={renderPlan(demo,'sample')}></div>
+    <div class="sp-ctas"><a class="sp-btn" href="#planner">{t('改用自己的上衣','Choose my own top')}</a>
+      <a href={go('/')+'#lookbook'}>{t('免費用一件下裝配三套','Try the free three looks with one bottom')}</a></div>
+  </details>
+  <section id="planner" class="sp-plan sp-wrap" aria-labelledby="sp-pick-title">
+    <div class="sp-prep">
+      <h2 id="sp-pick-title">{t('挑一件上衣','Pick a top')}</h2>
+      <p>{t('選插圖就能開始。想看到自己的上衣，也可拍一張只有衣服的平鋪照，或從本機衣櫥挑選。','Start with an illustration, take a flat lay of the garment alone, or choose a saved top from this browser.')}</p>
+      <div class="sp-easel" id="sp-easel" role="img" aria-label={t('上衣與第一套下裝示意圖','Illustration of your top and first bottom')}></div>
+      <p class="sp-selection" id="sp-picked" aria-live="polite"></p>
+      <div class="sp-ctas" id="wardrobe">
+        <button type="button" class="sp-alt" id="sp-upload">{t('拍照或選圖','Take or choose a photo')}</button>
+        <input id="sp-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" hidden />
+        <button type="button" class="sp-alt" id="sp-closet">{t('打開本機衣櫥','Open my wardrobe')}</button>
+        <button type="button" class="sp-link" id="sp-clear" hidden>{t('改回插圖','Use illustration')}</button>
+      </div>
+      <div id="sp-tops" hidden></div>
+      <p id="sp-image-note" class="sp-note" role="status"></p>
+      <p class="sp-note">{t('照片留在這個分頁，只用來預覽和估計顏色。搭配依照下方六項選擇產生，顏色可以手動修正。','Your photo stays in this tab for the preview and color estimate. We use your six choices to plan the looks. You can adjust the color.')}</p>
+    </div>
+    <div class="sp-settings">
+      <div class="sp-options" id="sp-choices">
+        {groups.map(([group,label])=>
+          <fieldset class:list={['sp-set',{'sp-tones':group==='tone'}]}>
+            <legend>{label}{group==='tone'&&<span id="sp-tone-name"></span>}</legend>
+            {packOptions[group].map(([v,cn,en],i)=>
+              <label title={t(cn,en)}>
+                <input type="radio" name={group} value={v} checked={samplePack[group]===v} />
+                <span style={group==='tone'?'--chip:'+shades[i][1]:undefined}>{t(cn,en)}</span>
+              </label>)}
+          </fieldset>)}
+      </div>
+      <div id="sp-buy-panel" class="sp-bill">
+        <h3>{t('三張個人穿搭卡','Three personal outfit cards')} <strong>{price}</strong></h3>
+        <p id="sp-summary"></p>
+        <p>{t('這一次的選擇會做成一組數位穿搭卡，可下載手機總覽圖。Waffo 結帳會列出適用稅額。付款確認後回到本站下載或列印，沒有續費或實體寄送。','Get the three cards and a phone-friendly outfit image. Waffo shows any tax at checkout. Return here to download or print after payment. No renewal or shipping.')}</p>
+        <p id="sp-ready" class="sp-note" role="status">{t('範例與選搭免費。','Samples and outfit selection are free.')}</p>
+        <button type="button" class="sp-btn" id="sp-buy" hidden>{t('到 Waffo 結帳','Continue to Waffo')} · {price}</button>
+        <p id="sp-error" role="alert"></p>
+        <p class="sp-note"><a href={go('/terms/')}>{t('購買、交付與退款','Payment, delivery and refunds')}</a> · <a href={go('/privacy/')}>{t('隱私說明','Privacy')}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-wrap sp-help" id="recover" aria-labelledby="sp-get">
+    <div>
+      <h2 id="sp-get">{t('取回穿搭卡','Get your cards back')}</h2>
+      <p>{t('取件碼可在另一台裝置開啟同一組穿搭，請妥善保管。上衣照不會跟著同步。','Keep your private code to open this pack on another device. Your top photo stays behind.')}</p>
+      <div id="sp-history"></div>
+      <button type="button" class="sp-link" id="sp-forget" hidden>{t('清除這台裝置的取件記錄','Clear access codes on this device')}</button>
+    </div>
+    <div>
+      <label for="sp-key">{t('私人取件碼','Private access code')}</label>
+      <input id="sp-key" type="text" maxlength="64" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" dir="ltr" />
+      <button type="button" class="sp-btn" id="sp-lookup">{t('取回我的三套','Retrieve my outfits')}</button>
+      <p id="sp-invalid" role="status"></p>
+      <p class="sp-note">{t('忘了取件碼？請用收據編號聯絡','Lost your code? Send the receipt ID to')} <a href={'mailto:'+SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>.</p>
+    </div>
+  </section>
+  <section class="sp-wrap sp-bottom">
+    <h2>{t('也可以先用免費工具','Try the free tools')}</h2>
+    <div class="sp-ctas">
+      <a href={go('/')+'#lookbook'}>{t('免費一件三穿','Free outfit planner')}</a>
+      <a href={go('/virtual-try-on/')}>{t('試穿上衣與本機衣櫥','Virtual try-on and wardrobe')}</a>
+    </div>
+  </section>
+  <noscript><p class="sp-wrap">{t('你可以直接閱讀免費範例。請開啟 JavaScript 自選搭配或取回穿搭卡。','Read the sample here or enable JavaScript to customize and retrieve your outfits.')}</p></noscript>
+</div>
+</BaseLayout>
+<script>
+  import { startPack } from '../lib/studio/pack-client.js';
+  startPack();
+</script>

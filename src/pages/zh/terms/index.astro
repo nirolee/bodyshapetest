@@ -7,6 +7,9 @@ import c from '../../../content/pages-zh.json';
 <BaseLayout langs={['en', 'zh']} title={c.terms_title} description={c.terms_desc} lang="zh" noindex>
   <h1>{c.terms_h1}</h1>
   {c.terms_paras.map((p: string) => <p set:html={localizeLinks(p, "zh")} />)}
+  <h2>個人穿搭卡</h2>
+  <p>開放購買時，一組數位穿搭卡價格為 US$4.90，適用稅額在 Waffo 付款前顯示。一組包含依照同一組選項製作的三張穿搭卡。一次付費，沒有續訂或實體寄送。建議依穿搭規則產生，實際穿著效果仍以試穿為準。</p>
+  <p>請在付款後回到原本的瀏覽器<a href="/zh/style-pack/#recover">取回穿搭卡</a>，下載檔案並保存私人取件碼。若付款後沒有收到、重複扣款或想申請退款，請提供 Waffo 收據編號聯絡我們，不要寄出卡號或取件碼。我們會協助核對交付或退款。退款後或款項有爭議時，可能暫停線上取件。</p>
   <p>{c.terms_q} <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>
   <p class="muted">{c.terms_updated}</p>
 </BaseLayout>

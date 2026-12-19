@@ -410,6 +410,13 @@
     gap: 9px;
   }
 }
+.bst .ft-pack {
+  border-top: 1px solid #bdd0c4;
+  padding-top: 18px;
+  margin-top: 22px;
+}
+.bst .ft-pack a { color: var(--forest); font-weight: 650; text-underline-offset: 4px; }
+
 @media (max-width: 380px) {
   .bst .ft-actions button {
     font-size: 14px;

@@ -11,6 +11,7 @@ export interface Props {
   ogImage?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
+  privateDelivery?: boolean;
   /** 頁面自己排分區（band）時設 true；預設把 slot 包進一個 prose 版心 */
   bleed?: boolean;
   lang?: Lang;
@@ -68,7 +69,7 @@ const otherLangs = langs.filter((l) => l !== lang);
   {jsonLdArray.map((obj) => (
     <script type="application/ld+json" set:html={JSON.stringify(obj)} />
   ))}
-  <Analytics />
+  {Astro.props.privateDelivery ? <meta name="referrer" content="no-referrer" /> : <Analytics />}
 </head>
 <body>
   <header class="site">

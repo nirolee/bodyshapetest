@@ -1,6 +1,6 @@
 # bodyshapetest.org
 
-Body shape calculator built on the FFIT nine-shape rules (Simmons, Istook & Devarajan 2004; Sokolowski 2020 revision), with the rule that fired shown, a label-stability note (smallest single-measurement change that flips the label), and waist-to-hip percentiles from NHANES 2017–2023. Astro static site on Cloudflare Pages; everything runs client-side.
+Body shape calculator built on the FFIT nine-shape rules (Simmons, Istook & Devarajan 2004; Sokolowski 2020 revision), with the rule that fired shown, a label-stability note (smallest single-measurement change that flips the label), and waist-to-hip percentiles from NHANES 2017–2023. Astro 静态页面运行于 Cloudflare Pages。免费计算和图像处理留在本机，选购穿搭卡时由独立的 Pages Functions 处理收款和交付。
 
 - Rules: `src/lib/body-shape.js` (tests in `tests/`), display names in `src/lib/shapes.js`
 - Percentiles: `src/data/whr_percentiles.json` (NHANES BMX_J + BMX_L, adults 18+, unweighted)
@@ -89,6 +89,20 @@ and all five men's result-to-guide links. Synthetic screenshots and a JSON
 summary go to `./measurement-evidence` (override with `RESULT_ARTIFACTS`). Unit
 conversion preserves the original measurement precision until the user edits
 that field; changing units clears the old result and requires recalculation.
+
+## 个人穿搭卡与收款
+
+英语和繁体中文入口为 `/style-pack/` 和 `/zh/style-pack/`。免费工具和完整样卡继续开放。单次商品为三套穿搭，标价 US$4.90，适用税额在 Waffo 结账时另列。素材只用平铺上衣照或插图。规则引擎根据六项选择生成穿搭，付款后可保存 PNG 总览、离线 HTML 和打印版。
+
+- `src/lib/studio/pack-options.js` 集中定义商品、价格和允许的选项。示例在构建时生成，个人搭配只由 `server/personal-plan.js` 在订单通过校验后生成。
+- `functions/api/style/[action].js` 处理 `/api/style/*`。其他路径继续用 Astro 输出的静态文件。普通 `astro preview` 不提供付款接口，页面保留免费体验。
+- 专用 D1 绑定为 `BODY_ORDERS`，数据库名为 `bodyshapetest-orders`。按项目 `migrations/` 顺序迁移。生产连接必须只绑定这一个订单库。预览不绑定正式库。不要复用其他网站的商品、订单库或密钥。
+- 正式变量为 `BODY_ENVIRONMENT=prod`、`BODY_ORIGIN=https://bodyshapetest.org`、`BODY_STORE_ID`、`BODY_STORE_SLUG` 和 `BODY_PRODUCT_ID`。最后三项从商户后台核对。通过公开店铺标识建立托管收银会话，不需要在站点存储商户私钥。商品 metadata 的 sku 须与代码的 OFFER.key 对应。定价为 USD 4.90，关闭优惠码。
+- 正式回调为 `https://bodyshapetest.org/api/style/webhook`，测试回调为同域 `/api/style/webhook-test`。使用 HTTP Raw JSON，订阅 `checkout.completed`、`checkout.expired`、`order.completed`、`refund.succeeded` 和 `chargeback.filed`。验签使用各自环境的 Waffo 公开密钥，按原始请求体校验。正式开放前确认店铺通过审核、域名正确、正式价格与商品一致、通知可以到达。
+- 只有 `BODY_CHECKOUT=enabled` 且配置和迁移齐全时才接受新订单。设为 `off` 可暂停新结账，不切断已购取件和退款。暂停收款时保留原有绑定和商品标识。`GET /api/style/config` 只公开状态与标价。
+- 不以浏览器返回或客户端自称成功作为交付依据。会话通知和订单通知通过订单编号配对，同时校验店铺、环境、商品、金额、税额与付款状态。回调可重试和乱序，退款或拒付优先。勿在日志中记录原始通知、取件码、收银链接或顾客资料。
+- 浏览器保存随机取件码，回跳只用短尾码匹配本机记录。数据库保存摘要、枚举选项和订单核验所需的字段，照片和原始三围不进入订单库。取件页不加载 GA4。前置漏斗事件为 `pack_offer_view`、`pack_offer_open` 和 `pack_closet_open`，不等同于成交。正式成交和首次取件以正式订单汇总为准。
+- 本地测试使用 Node 22.18 或更新版本与内存 SQLite。运行 `npm test`、`npm run build`、`npm run check`、`npm run check:links`、`npm run lint:tdk`。上线后核对 Cloudflare 的生产提交、API 状态、静态路由和手机取件流程，不能把测试结账会话当作已实付。
 
 ## 本地类型检查
 
