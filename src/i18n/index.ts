@@ -63,7 +63,7 @@ const en: Dict = {
   nav: [['/', 'Calculator'], ['/men/', 'Men'], ['/how-to-measure/', 'How to measure'], ['/shapes/', 'Shapes'], ['/waist-to-hip-ratio/', 'Waist-to-hip'], ['/methodology/', 'Method']],
   switchTo: '', switchLabel: 'Switch language',
   footer: {
-    blurb: 'Type your bust, waist and hip measurements and get your shape under the published FFIT rules, with the formulas shown, how far you are from the nearest boundary, and where your waist-to-hip ratio sits among measured adults. Nothing is uploaded or stored.',
+    blurb: 'Use the FFIT rules to check your proportions, compare clothing sizes and preview tops. Photos and measurements stay on your device. Your wardrobe keeps only the tops you choose to save in this browser.',
     toolsHead: 'Tools', aboutHead: 'Read',
     tools: [['/', 'Body Shape Calculator'], ['/men/', 'Men\'s Body Type Calculator'], ['/waist-to-hip-ratio/', 'Waist-to-Hip Ratio Calculator']],
     about: [['/how-to-measure/', 'How to measure bust, waist and hips'], ['/shapes/', 'The body shapes'], ['/men/', 'Men’s body types'], ['/methodology/', 'How the classification works'], ['/privacy/', 'Privacy'], ['/terms/', 'Terms']],
@@ -90,7 +90,7 @@ const zh: Dict = {
   nav: [['/', '計算器'], ['/men/', '男性'], ['/how-to-measure/', '怎麼量'], ['/shapes/', '體型'], ['/waist-to-hip-ratio/', '腰臀比'], ['/methodology/', '方法']],
   switchTo: '', switchLabel: '切換語言',
   footer: {
-    blurb: '輸入胸圍、腰圍、臀圍，依已發表的 FFIT 規則判出你的體型：公式攤開寫、告訴你離最近的分界還差幾公分，以及你的腰臀比在受測成人裡的百分位。全程在你的瀏覽器裡算，不上傳也不留存。',
+    blurb: '用 FFIT 規則看身材比例，對照尺寸表，或用照片試穿上衣。照片和三圍只在裝置上處理。衣櫥僅在這個瀏覽器保留你主動儲存的上衣。',
     toolsHead: '工具', aboutHead: '閱讀',
     tools: [['/', '身材類型計算器'], ['/men/', '男性體型計算器'], ['/waist-to-hip-ratio/', '腰臀比計算器']],
     about: [['/how-to-measure/', '胸圍、腰圍、臀圍怎麼量'], ['/shapes/', '各種體型'], ['/men/', '男性體型'], ['/methodology/', '判定是怎麼做的'], ['/privacy/', '隱私權'], ['/terms/', '條款']],

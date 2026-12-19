@@ -30,6 +30,21 @@ const actions = new Set([
   'size_example_result',
   'size_check_fields',
   'size_compare',
+  'tryon_photo',
+  'tryon_group',
+  'tryon_pose',
+  'tryon_manual',
+  'tryon_invalid',
+  'tryon_adjust',
+  'tryon_clear',
+  'tryon_compare',
+  'tryon_export',
+  'tryon_template',
+  'tryon_own_top',
+  'closet_save',
+  'closet_wear',
+  'closet_error',
+  'closet_delete',
 ]);
 export function studioEvent(action) {
   if (!actions.has(action)) return;

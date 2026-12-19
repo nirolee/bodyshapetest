@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localePath, LOCALE, type Lang } from '../i18n';
+import { SITE_URL } from '../lib/site-config';
+import { fabrics } from '../lib/studio/try-art.js';
+import '../styles/studio.css';
+import '../styles/fitting.css';
+interface Props { lang: Lang }
+const {lang}=Astro.props;
+const zh=lang==='zh';
+const t=(cn:string,en:string)=>zh?cn:en;
+const go=(path:string)=>localePath(lang,path);
+const name=t('線上試穿上衣','Virtual try-on for tops');
+const title=t('AI 線上試穿上衣｜上傳照片預覽穿搭，建立私人衣櫥','Virtual Try-On for Tops | Preview Clothes on Your Photo');
+const desc=t('選一張正面穿衣照，AI 在裝置上找出肩和髖的位置，疊上素 T、條紋衫或你的平鋪上衣。調整長度與位置，比較原圖，喜歡的單品可存在本機衣櫥。','Preview a T-shirt or a photo of your own top with on-device AI shoulder alignment. Adjust the overlay, compare the original and save tops in a local wardrobe.');
+const jsonLd=[{'@context':'https://schema.org','@type':'WebApplication',name,description:desc,applicationCategory:'LifestyleApplication',operatingSystem:'Any',inLanguage:LOCALE[lang],url:new URL(go('/virtual-try-on/'),SITE_URL).href,offers:{'@type':'Offer',price:'0',priceCurrency:zh?'TWD':'USD'}}];
+const colors=zh?['松綠','磚紅','海軍藍','杏仁','淡紫']:['Pine','Rust','Navy','Almond','Lilac'];
+const options=[['width',t('寬度','Width'),30,210,100,'%'],['length',t('衣長','Length'),30,210,100,'%'],['x',t('左右','Horizontal'),-90,90,0,'%'],['y',t('上下','Vertical'),-90,90,0,'%'],['angle',t('旋轉','Tilt'),-45,45,0,'°'],['opacity',t('不透明度','Opacity'),15,100,100,'%']] as const;
+---
+<BaseLayout langs={['en','zh']} title={title} description={desc} lang={lang} jsonLd={jsonLd} bleed>
+<section id="try-on" class="bst" data-lang={lang} aria-labelledby="fit-title">
+  <div class="ft-wrap">
+    <div class="ft-intro">
+      <div class="bs-tag">{t('AI 肩髖定位 · 照片留在裝置上','ON-DEVICE AI · PHOTOS STAY PRIVATE')}</div>
+      <h1 id="fit-title">{name}</h1>
+      <p>{t('選一張正面穿衣照，再挑一件上衣。試試顏色與長度，前後對照。','Choose a clothed, front-facing photo and a top. Compare colors and lengths with your original.')}</p>
+    </div>
+    <noscript>{t('請開啟 JavaScript 使用試穿功能。','Enable JavaScript for the fitting room.')}</noscript>
+    <div class="ft-layout">
+      <div class="ft-actions">
+        <button type="button" class="bs-btn" id="fit-pick-person" disabled>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h5l1.4-2h4L16 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+          {t('拍照或選照片','My photo')}
+        </button>
+        <button type="button" class="bs-btn bs-quiet" id="fit-pick-top" disabled>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3Q12 8 16 3l6 4-3 5-2-1v10H7V11l-2 1-3-5z"/></svg>
+          {t('選上衣照片','My top')}
+        </button>
+        <input type="file" id="fit-person-file" accept="image/png,image/jpeg,image/avif,image/webp,image/heic,image/heif" hidden />
+        <input type="file" id="fit-top-file" accept="image/png,image/jpeg,image/avif,image/webp,image/heic,image/heif" hidden />
+      </div>
+      <div class="ft-visual">
+        <div class="ft-stage" id="fit-stage">
+          <canvas id="fit-preview" width="648" height="1368" role="img" aria-label={t('上衣試穿對照，可使用下方滑桿微調','Try-on preview. Use the adjustment sliders to reposition.')}></canvas>
+          <div class="ft-label" id="fit-badge">{t('示範插圖','Sample')}</div>
+          <button class="ft-compare" type="button" id="fit-before" aria-pressed="false">{t('看原圖','Original')}</button>
+        </div>
+        <div class="ft-row">
+          <button type="button" class="bs-link" id="fit-form">{t('換男裝插圖','Men’s model')}</button>
+          <button type="button" class="bs-link" id="fit-clear" hidden>{t('移除人物照','Remove photo')}</button>
+          <button type="button" class="bs-link" id="fit-export" disabled>{t('下載預覽圖','Save preview')} ↓</button>
+        </div>
+        <p id="fit-status" role="status"></p>
+        <p id="fit-export-info" role="status"></p>
+      </div>
+      <div class="ft-panel">
+        <div class="ft-live">
+          <div><h2>{t('挑一件試試','Pick a top')}</h2><a href="#fit-stage" class="bs-link">{t('回到大圖','Full preview')} ↑</a></div>
+          <canvas id="fit-mini" width="1" height="1" aria-hidden="true"></canvas>
+        </div>
+        <div id="fit-styles" class="ft-tabs" aria-label={t('示範上衣','Sample styles')} role="group">
+          {([['tee',t('口袋 T','Pocket tee')],['stripe',t('條紋衫','Stripes')],['v',t('V 領衫','V-neck')]]).map(([key,label],idx)=><button type="button" data-style={key} aria-pressed={idx===0}>{label}</button>)}
+        </div>
+        <div class="ft-colors" id="fit-colors" role="group" aria-label={t('示範顏色','Sample colors')}>
+          {fabrics.map((color,idx)=><button type="button" data-fabric={color} aria-label={colors[idx]} title={colors[idx]} aria-pressed={idx===0}><i style={'background:'+color}></i></button>)}
+          <label class="ft-picker">{t('自選','More')}<input type="color" id="fit-color" value={fabrics[0]} /></label>
+        </div>
+        <div id="fit-custom" class="ft-custom" hidden>
+          <div class="ft-piece"><canvas id="fit-cut" width="1" height="1" role="img" aria-label={t('僅上衣圖層','Top layer only')}></canvas></div>
+          <div>
+            <label class="ft-slider" id="fit-cut-control"><span>{t('去背強度','Remove background')}</span><output for="fit-bg" id="fit-bg-value">36</output><input type="range" id="fit-bg" min="0" max="115" value="36" /></label>
+            <p id="fit-top-status" role="status"></p>
+            <button type="button" class="bs-link" id="fit-remove">{t('移除這件上衣','Remove this top')}</button>
+          </div>
+        </div>
+        <p id="fit-how">{t('可用自己的上衣平鋪照。選對比明顯的純色背景，請勿放入人像。','Use a flat lay of just your top on a contrasting plain background. Leave people out of the garment photo.')}</p>
+        <div class="ft-line"><h3>{t('調整位置和長度','Adjust the overlay')}</h3><button type="button" class="bs-link" id="fit-reset">{t('還原','Reset')}</button></div>
+        <p>{t('直接拖曳上衣，或用滑桿對齊。','Drag the top or use the sliders to line it up.')}</p>
+        <div class="ft-sliders">{options.map(([key,label,min,max,value,suffix])=><label class="ft-slider"><span>{label}</span><output id={'fit-o-'+key} for={'fit-'+key}>{value}{suffix}</output><input type="range" min={min} max={max} value={value} id={'fit-'+key} data-suffix={suffix} /></label>)}</div>
+        <div class="ft-caveat">{t('AI 依肩、髖和可見的手肘定位。平面圖層不會移除原本的衣服，邊緣可能露出，也無法判斷鬆緊或布料垂墜。','AI locates shoulders, hips and visible elbows. The flat overlay leaves your original clothes in place, so edges may show. It cannot predict fit or drape.')} <a href={go('/size-chart/')}>{t('對照尺碼','Compare sizes')} →</a></div>
+        <p id="fit-file-status" role="status"></p>
+      </div>
+    </div>
+    <section class="ft-vault" id="fit-closet" aria-labelledby="fit-vault-title">
+      <div class="ft-vault-top">
+        <div>
+          <span class="bs-tag">{t('只在這個瀏覽器','THIS BROWSER ONLY')}</span>
+          <h2 id="fit-vault-title">{t('我的衣櫥','My wardrobe')}</h2>
+          <p>{t('只儲存縮圖所示的上衣圖層，最多 18 件。人物照不會加入衣櫥。共用裝置的其他使用者也可能看到，清除網站資料可能使衣物消失。','Only the top shown in the small preview is saved, up to 18 pieces. Your model photo stays out. Others using this browser can see saved tops. Clearing site data may remove them.')}</p>
+        </div>
+        <div class="ft-add">
+          <div class="ft-piece"><canvas id="fit-item" width="1" height="1" role="img" aria-label={t('準備加入衣櫥的上衣','Top to be saved')}></canvas></div>
+          <button type="button" class="bs-btn" id="fit-store" disabled>{t('存這件上衣','Save this top')}</button>
+        </div>
+      </div>
+      <p id="fit-store-status" role="status"></p>
+      <div id="fit-items"></div>
+      <div class="ft-line">
+        <span id="fit-count"></span>
+        <button type="button" class="bs-link" id="fit-empty" hidden>{t('清空衣櫥','Clear wardrobe')}</button>
+      </div>
+      <div id="fit-ask" hidden>
+        <p id="fit-ask-label"></p>
+        <button type="button" class="bs-btn" id="fit-cancel">{t('保留','Keep')}</button>
+        <button type="button" class="bs-btn bs-quiet" id="fit-confirm">{t('確定刪除','Delete')}</button>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap prose">
+    <h2>{t('試穿照怎麼拍？','How to take a try-on photo')}</h2>
+    <p>{t('拍一張自己的正面穿衣照，肩膀和髖部都要入鏡。手臂自然放下，稍微離開身體。盡量讓手機保持水平，避開背光。如果沒有自動定位成功，請用滑桿手動對齊肩線。','Stand facing the camera in a simple fitted outfit, with shoulders and hips in view. Keep your arms slightly away from your sides and the camera level. If shoulder detection fails, line up the top with the sliders.')}</p>
+    <h2>{t('怎麼拍上衣比較好去背？','What works for a flat lay?')}</h2>
+    <p>{t('建議先用短袖。把整件上衣平鋪，袖子攤開，四角留白。淺色衣物用深色底，深色衣物用淺色底。調低去背強度可以保留更多細節，調到 0 就保留整張照片。','Start with a short-sleeve top. Lay it flat with the sleeves spread and space at all four corners. Use a dark background for a pale top and a light one for dark fabric. Reduce background removal to recover details or set it to zero to keep the whole image.')}</p>
+    <p><a href={go('/')+'#lookbook'}>{t('想用同一件下身配三套？試試一件三穿','Plan three outfits around the same bottoms')}</a> · <a href={go('/privacy/')}>{t('照片與隱私','Photos and privacy')}</a></p>
+  </div>
+</section>
+</BaseLayout>
+<script>
+  import { initFitting } from '../lib/studio/fitting.js';
+  initFitting();
+</script>

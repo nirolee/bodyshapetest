@@ -212,7 +212,17 @@ export function fashion(piece = 0, how = 'loose', options = {}) {
       : half
         ? 'L157 202Q132 207 117 188L110 180Q99 181 97 186Q80 201 56 202L62 170'
         : 'L153 190Q104 198 61 190L64 166';
-  if (coat !== 'jacket' && tee) {
+  if (coat !== 'jacket' && tee && options.baseLayer) {
+    svg.push(
+      mirrored(
+        '<path d="M75 87L61 88Q52 91 49 112L65 120L73 110Z" fill="' +
+          fabric +
+          '" stroke="' +
+          stitch +
+          '" stroke-width=".8"/>',
+      ),
+    );
+  } else if (coat !== 'jacket' && tee) {
     svg.push(
       mirrored(
         '<path d="M75 87L59 87Q44 90 38 138L60 145L72 122Z" fill="' +

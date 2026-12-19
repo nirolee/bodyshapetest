@@ -28,7 +28,14 @@ export function locate(sets) {
     Math.abs(ls.x + rs.x - lh.x - rh.x) > 0.28
   )
     return { reason: 'pose' };
+  const elbows = [13, 14].map((i) => {
+    const p = sets[0][i];
+    return p && p.visibility >= 0.65 && p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1
+      ? [p.x * 100, p.y * 100]
+      : null;
+  });
   return {
+    elbows,
     points: points.map((p) => [p.x * 100, p.y * 100]),
     shoulder: shoulder * 100,
     hip: hip * 100,
