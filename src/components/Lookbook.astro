@@ -1,0 +1,49 @@
+---
+import '../styles/lookbook.css';
+interface Props { lang:'en'|'zh' }
+const {lang}=Astro.props;
+const zh=lang==='zh';
+const t=(cn:string,en:string)=>zh?cn:en;
+const closet=[['tee',t('白色短袖','White tee')],['coat',t('西裝外套','Blazer')],['knit',t('磚紅針織衫','Rust sweater')],['scarf',t('小絲巾','Scarf')],['flat',t('深色平底鞋','Dark flats')]];
+---
+<section class="bs-book" id="lookbook" aria-labelledby="look-title">
+  <div class="book-banner">
+    <div>
+      <div class="bs-tag">{t('一件三穿 · 免費體驗','ONE PIECE, THREE LOOKS · FREE PREVIEW')}</div>
+      <h2 id="look-title">{t('一件牛仔褲，配出三套。','One pair of jeans, three looks.')}</h2>
+      <p>{t('用手邊的衣物配出通勤、週末、聚餐三套。缺一件就換個穿法。','Plan a workday, a weekend and a dinner outfit with pieces you own. Uncheck anything you’re missing.')}</p>
+      <button class="bs-btn" type="button" id="look-preview" aria-expanded="false" aria-controls="look-details">{t('免費看三套穿搭','See my three looks')} <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="book-stack" id="look-mini" aria-hidden="true"></div>
+  </div>
+  <div id="look-details" hidden>
+    <div class="book-top">
+      <div>
+        <h2 id="look-heading" tabindex="-1"></h2>
+        <p id="look-context"></p>
+      </div>
+      <a class="bs-link" href="#bs-stage">{t('換下身或穿法','Change piece or style')}</a>
+    </div>
+    <fieldset id="look-closet">
+      <legend>{t('這些衣物你有嗎？','Which items do you own?')}</legend>
+      <p>{t('取消勾選缺少的單品，三套穿搭會跟著調整。','Uncheck unavailable pieces to change the outfits.')}</p>
+      <div>{closet.map(([id,label])=><label><input type="checkbox" value={id} checked />{label}</label>)}</div>
+    </fieldset>
+    <div class="book-outfits" id="look-cards" aria-live="polite"></div>
+    <div class="book-checks" id="look-checks"></div>
+    <div class="book-export">
+      <button type="button" class="bs-btn" id="look-save">{t('下載三套穿搭卡','Download all three looks')} <span aria-hidden="true">↓</span></button>
+      <p id="look-saved" role="status">{t('可離線查看或列印。只含穿搭插圖和建議，沒有照片或三圍。','Open offline or print. The card contains outfit illustrations and advice, without your photos or measurements.')}</p>
+    </div>
+    <section id="look-price" class="book-question" aria-labelledby="look-price-title">
+      <span class="bs-tag">{t('新品調查 · 不會扣款','ONE QUESTION · NO CHARGE')}</span>
+      <h3 id="look-price-title">{t('如果能用自己的衣服照片，配出三套專屬穿搭，你願意一次付 NT$149 嗎？','Would you pay NT$149 once for three looks built around photos of your own clothes?')}</h3>
+      <p>{t('預計包含三個場合的搭配、缺件替代和試穿清單。現有示範免費，這裡只詢問意願，不會建立訂單。','The proposed pack would include outfit ideas for three occasions, swaps and fit checks. Today’s sample stays free. This survey will not place an order.')}</p>
+      <div id="look-vote">
+        <button type="button" class="bs-btn" id="look-intent">{t('願意試試','Yes, I’d try it')}</button>
+        <button type="button" class="bs-btn bs-quiet" id="look-pass">{t('暫時不需要','Not for me')}</button>
+      </div>
+      <p id="look-thanks" tabindex="-1" role="status"></p>
+    </section>
+  </div>
+</section>

@@ -12,6 +12,8 @@ export function resultTip(zh, upper, waist, hips) {
     aim +
     '">' +
     (zh ? '看兩種穿法對照' : 'Compare both looks') +
+    ' →</a> · <a href="#lookbook">' +
+    (zh ? '一件三穿' : 'Three looks') +
     ' →</a></div>'
   );
 }

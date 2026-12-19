@@ -1,3 +1,4 @@
+import { initLookbook } from './lookbook.js';
 import { fashion } from './figure.js';
 import { wardrobeWords, swatches, styles, positionAdvice } from './looks.js';
 import { detectPose, releasePose } from './pose.js';
@@ -12,6 +13,7 @@ export function initStudio() {
   const at = (id) => host.querySelector('#bs-' + id);
   const btn = (id, handler) => at(id).addEventListener('click', handler);
   const state = { zh, mens: host.dataset.mode === 'men', piece: 0, aim: 1, fabric: null };
+  const updateLooks = initLookbook(host, state);
   const camera = at('camera'),
     band = at('band'),
     hem = at('hem'),
@@ -47,6 +49,7 @@ export function initStudio() {
       at('answer-title').textContent = committed.sample ? t('插圖練習', 'Sample guide') : t('我的照片', 'My photo');
       at('verdict').textContent = positionAdvice(zh, aim, committed.hem - committed.band, committed.scale);
     }
+    updateLooks();
   }
 
   function guides() {

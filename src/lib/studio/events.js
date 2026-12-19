@@ -15,6 +15,12 @@ const actions = new Set([
   'style_photo_result',
   'style_sample_result',
   'style_from_result',
+  'lookbook_preview',
+  'lookbook_swap',
+  'lookbook_download',
+  'lookbook_offer_view',
+  'lookbook_intent_yes',
+  'lookbook_intent_no',
 ]);
 export function studioEvent(action) {
   if (!actions.has(action)) return;

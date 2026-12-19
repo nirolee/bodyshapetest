@@ -1,0 +1,282 @@
+.bs-book {
+  width: min(1120px, calc(100% - 72px));
+  margin: auto;
+  padding-bottom: 42px;
+  scroll-margin-top: 78px;
+}
+.book-banner {
+  display: grid;
+  grid-template-columns: 1fr 42%;
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  padding: 33px clamp(24px, 4vw, 56px);
+  background: #173e32;
+  color: #fffdf6;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.book-banner .bs-tag {
+  color: #efc39d;
+}
+.bst .book-banner h2,
+.bst .book-top h2 {
+  font-size: clamp(27px, 3vw, 38px);
+  margin-block: 12px 9px;
+}
+.bst .book-banner p {
+  color: #e4ebe2;
+  font-size: 16px;
+  max-width: 49ch;
+}
+.bst .book-banner .bs-btn {
+  margin-top: 22px;
+  background: #faf6ed;
+  color: var(--forest);
+  padding-inline: 24px;
+}
+.bst .book-banner .bs-btn:hover {
+  background: #f7d2b1;
+}
+.book-stack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 10px;
+}
+.book-stack > div {
+  width: 32%;
+  aspect-ratio: 0.56;
+  transform: rotate(-7deg);
+  border-radius: 5px;
+  background: #f4edde;
+  border: 4px solid #fefdf8;
+  box-shadow: 0 6px 12px #061e1752;
+  padding: 4px;
+}
+.book-stack > div + div {
+  transform: translateY(-8%) rotate(-1deg);
+  z-index: 1;
+  background: #e4e9e1;
+  margin-left: -4%;
+}
+.book-stack > div:last-child {
+  transform: rotate(7deg);
+  z-index: 0;
+  background: #ebd5c6;
+}
+.book-stack svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#look-details {
+  scroll-margin-top: 75px;
+  padding-top: 28px;
+}
+.book-top,
+.book-export {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.book-top .bs-link {
+  flex: none;
+}
+#look-closet {
+  min-inline-size: 0;
+  margin: 25px 0;
+  border: 0;
+  border-top: 1px solid var(--edge);
+  padding: 4px 0 0;
+}
+#look-closet legend {
+  font-weight: 600;
+  padding-right: 12px;
+  color: var(--forest);
+}
+#look-closet > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+#look-closet label {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--edge);
+  gap: 9px;
+  padding: 8px 12px;
+  min-height: 44px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 15px;
+  background: white;
+}
+#look-closet label:has(:checked) {
+  background: #e3ede4;
+  border-color: #81a293;
+}
+#look-closet input {
+  accent-color: var(--forest);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.book-outfits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 30px);
+}
+.book-outfits figure {
+  position: relative;
+  background: #efe8db;
+  padding: 20px 8px;
+  border-radius: 6px;
+}
+.book-outfits article:nth-child(2) figure {
+  background: #e6ebe3;
+}
+.book-outfits article:nth-child(3) figure {
+  background: #f3e2d6;
+}
+.book-outfits svg {
+  display: block;
+  width: 100%;
+  height: clamp(248px, 25vw, 348px);
+}
+.book-time {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  color: #334437;
+  font: 600 14px/1.5 var(--sans);
+}
+.bst .book-outfits h3,
+.bst .book-checks h3 {
+  font-size: 22px;
+  line-height: 1.35;
+}
+.bst .book-outfits h3 {
+  margin: 16px 0 7px;
+}
+.bst .book-outfits p {
+  margin-bottom: 9px;
+  color: #303f38;
+}
+.bst .book-outfits .book-wear {
+  font-size: 14px;
+  color: var(--clay);
+  font-weight: 600;
+}
+.bst .book-outfits .book-swap {
+  border-top: 1px solid var(--edge);
+  padding-top: 10px;
+  color: var(--muted);
+}
+.book-checks {
+  margin: 25px auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  background: #f2efe7;
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: 7px;
+}
+.bst .book-checks :is(p, ol) {
+  font-size: 15px;
+  margin: 10px 0 0;
+  color: #3c4b41;
+}
+.book-checks ol {
+  padding-left: 20px;
+}
+.book-checks li + li {
+  margin-top: 6px;
+}
+.book-export {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.bst .book-question {
+  background: #e4ece2;
+  margin-top: 32px;
+  padding: clamp(22px, 3vw, 42px);
+  border-radius: 9px;
+}
+.bst .book-question h3 {
+  margin: 12px 0;
+  font-size: clamp(22px, 2.4vw, 29px);
+  line-height: 1.4;
+  max-width: 38em;
+}
+.bst .book-question p {
+  color: #364c41;
+}
+#look-vote {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+#look-thanks:not(:empty) {
+  font-weight: 600;
+  margin-top: 18px;
+}
+@media (max-width: 860px) {
+  .bs-book {
+    width: calc(100% - 36px);
+  }
+  .book-banner {
+    padding: 26px;
+    grid-template-columns: 1fr 43%;
+  }
+  .book-time {
+    position: static;
+    display: block;
+    margin: 0 auto 8px;
+    text-align: center;
+  }
+  .book-top {
+    align-items: start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+@media (max-width: 680px) {
+  .book-banner,
+  .book-checks,
+  .book-outfits {
+    grid-template-columns: 1fr;
+  }
+  .book-banner {
+    padding: 24px 20px;
+    gap: 14px;
+  }
+  .book-stack {
+    grid-row: 1;
+    width: min(100%, 295px);
+    margin: auto;
+  }
+  .book-outfits {
+    gap: 24px;
+  }
+  .book-outfits svg {
+    height: 285px;
+  }
+  .book-checks {
+    gap: 20px;
+  }
+  .bs-book .bs-btn {
+    width: 100%;
+  }
+  .book-export {
+    gap: 10px;
+  }
+  #look-closet label {
+    font-size: 14px;
+  }
+  #look-closet > div {
+    gap: 6px;
+  }
+}

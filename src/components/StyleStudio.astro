@@ -2,6 +2,7 @@
 import { fashion } from '../lib/studio/figure.js';
 import { wardrobeWords, swatches } from '../lib/studio/looks.js';
 import '../styles/studio.css';
+import Lookbook from './Lookbook.astro';
 
 interface Props { lang: 'en'|'zh'; men?:boolean; title:string }
 const { lang,men=false,title } = Astro.props;
@@ -62,6 +63,7 @@ const root=zh?'/zh/':'/';
       <p class="bs-note">{t('插圖只示範穿法。照片可標示下襬位置，實際圍度請用皮尺測量。','Illustrations show styling options. Check hem placement with a photo. Use a tape for actual measurements.')}</p>
     </div>
   </div>
+  <Lookbook lang={lang} />
   <dialog id="bs-camera" aria-labelledby="bs-photo-title">
     <div class="bs-sheet">
       <div class="bs-head"><h2 id="bs-photo-title">{t('看看下襬落在哪裡','Check your hemline')}</h2><button type="button" id="bs-close" aria-label={t('關閉','Close')}>×</button></div>
