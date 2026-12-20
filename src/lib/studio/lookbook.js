@@ -38,7 +38,7 @@ export function offlineBook({ zh, title, summary, cards, checks }) {
     '</body></html>'
   );
 }
-function observeOffer(offer) {
+export function observeOffer(offer, eventName = 'pack_offer_view') {
   if (!('IntersectionObserver' in window)) return;
   let visible = false,
     timer = 0,
@@ -51,7 +51,7 @@ function observeOffer(offer) {
       done = true;
       watch.disconnect();
       document.removeEventListener('visibilitychange', refresh);
-      track('pack_offer_view');
+      track(eventName);
     }, 1000);
   };
   const watch = new IntersectionObserver(

@@ -1,12 +1,71 @@
 ---
-export interface Props { field: 'chest' | 'waist' | 'hips' }
-const { field } = Astro.props;
-const y = { chest: 24, waist: 42, hips: 57 }[field];
+interface Props { lang: 'zh' | 'en' }
+const zh = Astro.props.lang === 'zh';
+const lines = [
+  { id: 'chest', y: 105, front: [44, 142], side: [225, 294], label: zh ? '胸圍' : 'Chest' },
+  { id: 'waist', y: 156, front: [53, 133], side: [232, 288], label: zh ? '腰圍' : 'Waist' },
+  { id: 'hips', y: 199, front: [46, 140], side: [220, 290], label: zh ? '臀圍' : 'Hips' },
+];
 ---
-<svg aria-hidden="true" fill="none" viewBox="0 0 58 76" width="50" height="66">
-  <path d="M22 4v5L9 14q-4 2-4 9l2 18 2 24h6l-1-24 1-13 3 14-4 16 1 14h12l2-11 2 11h12l1-14-4-16 3-14 1 13-1 24h6l2-24 2-18q0-7-4-9L36 9V4l-3 3h-8Z"
-    stroke="currentColor" opacity=".65" stroke-width="1.3" stroke-linejoin="round" fill="var(--paper-warm)" />
-  <path d="M15 24h28M18 42h22M14 57h30" stroke="currentColor" stroke-dasharray="2 2" opacity=".45"/>
-  <rect x={field==='waist' ? 16 : 12} y={y-2} width={field==='waist' ? 26 : 34} height="4" rx="2" fill="var(--accent)"/>
-  <circle cx="7" cy={y} r="3" fill="var(--accent)" />
-</svg>
+<figure class="tape-map" data-tape-map data-current="chest">
+  <svg viewBox="0 0 342 288" width="342" height="288" role="img" aria-label={zh
+    ? '正面與側面示意。胸圍通過胸部最豐滿處，腰圍通過自然腰線，臀圍通過臀部最突處。三條軟尺都繞一圈，與地面平行。'
+    : 'Front and side views. Keep the tape parallel to the floor around the fullest chest, natural waist and fullest part of the seat.'}>
+    <defs>
+      <pattern id="tape-ticks" width="6" height="10" patternUnits="userSpaceOnUse">
+        <path d="M0 0v10M3 3v4" stroke="white" stroke-width=".9" opacity=".86"/>
+      </pattern>
+    </defs>
+    <g fill="#b77a58" stroke="#754932" stroke-width="1.25" stroke-linejoin="round">
+      <path d="M79 38v19L59 68q35 34 68 0l-20-11V38Z"/>
+      <path d="M75 24q0-16 18-16t18 16v10q-4 21-18 21T75 34Z"/>
+      <path fill="#283a36" d="M75 34q-7-14 2-23 3-6 14-5 22-4 21 15l-2 14-5-16q-9 5-23 3Z"/>
+      <path d="M26 105q-5 23-4 45l-6 53-1 19 4 10q4 4 5-2l5-20 13-50 7-27-3-24Z"/>
+      <path d="M160 105q5 23 4 45l6 53 1 19-4 10q-4 4-5-2l-5-20-13-50-7-27 3-24Z"/>
+      <path d="M236 69l10-14-1-21 26-5-2 20v11l14 15Z"/>
+      <path d="M243 32q-4-25 18-25 20 0 18 20l5 10-5 2-2 10q-8 8-21-2Z"/>
+      <path fill="#283a36" d="M246 43q-16-22-2-32 6-8 26-5 11 1 13 12l-16 5-3 11q-7-10-8 1l-2 7Z"/>
+    </g>
+    <g fill="#426457" stroke="#223f36" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M77 58Q93 80 109 58l34 12q14 5 18 37l-18 7-4-15q5 16-6 44l-1 19H54l-1-19q-10-30-6-44l-4 15-18-7q4-32 18-37Z"/>
+      <path d="M243 60q14 2 26 0l16 20q11 20 6 36l-4 28 1 18h-56q0-17-3-36l-4-26q-3-27 18-40Z"/>
+      <path d="M46 98l-3-10m97 10 2-10M67 77l5 30m46-28-4 21M259 65q25 12 14 38l-28 4-3-7" fill="none" stroke="#80998d"/>
+    </g>
+    <g fill="#394454" stroke="#202f42" stroke-width="1.4">
+      <path d="M54 160h78q10 24 8 49l-4 50H99l-6-43-6 43H50l-4-50q-2-19 8-49Z"/>
+      <path d="M232 160h56l2 39-4 60h-46l-5-38q-28-8-3-61Z"/>
+      <path d="M92 173v39m-41-23 16-17m67 17-16-17m-63-3h76m102 0h54m-37 5 4 80" fill="none" stroke="#9aa8b7"/>
+    </g>
+    {lines.map(({id,y,front,side,label},i) => (
+      <g transform={'translate(0 '+y+')'} data-ring={id}>
+        <path d="M44 0H295" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.5"/>
+        {[front,side].map(([a,b]) => <>
+          <rect x={a-2} y="-5" width={b-a+4} height="10" rx="2" stroke="#fcfbf7" stroke-width="1.5" fill="currentColor" />
+          <rect x={a} y="-4" width={b-a} height="8" fill="url(#tape-ticks)"/>
+        </>)}
+        <text x="181" y="-9" fill="currentColor" text-anchor="middle" font-size="13" font-weight="700">{label}</text>
+        <circle cx="314" r="11" fill="currentColor"/>
+        <text x="314" y="4.5" text-anchor="middle" fill="white" font-size="13" font-weight="700">{i+1}</text>
+      </g>
+    ))}
+    <g text-anchor="middle" font-size="13" fill="#435950">
+      <text x="93" y="279">{zh ? '正面' : 'Front'}</text>
+      <text x="259" y="279">{zh ? '側面' : 'Side'}</text>
+    </g>
+  </svg>
+  <figcaption>{zh ? '軟尺貼身不勒緊，從側面確認前後一樣高。' : 'Keep the tape snug. Check from the side that it stays level.'}</figcaption>
+</figure>
+<style>
+  .tape-map { background: #f1f3ed; border-radius: 12px; margin: 0; padding: 12px; text-align: center; align-self: center; }
+  svg { display: block; width: 100%; height: auto; max-width: 370px; margin: 0 auto; }
+  [data-ring] { color: #405a51; }
+  [data-current="chest"] [data-ring="chest"], [data-current="waist"] [data-ring="waist"],
+  [data-current="hips"] [data-ring="hips"] { color: #ad3c18; }
+  [data-current="chest"] [data-ring="chest"] circle, [data-current="waist"] [data-ring="waist"] circle,
+  [data-current="hips"] [data-ring="hips"] circle { stroke: currentColor; stroke-width: 5px; }
+  figcaption { font-size: .85rem; color: #344f44; line-height: 1.45; margin-top: 6px; }
+  @media (max-width: 660px) {
+    .tape-map { padding: 7px; }
+    svg { max-width: 242px; }
+  }
+</style>

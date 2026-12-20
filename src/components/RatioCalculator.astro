@@ -1,15 +1,16 @@
 ---
 import '../styles/measurements.css';
 import MeasureMarker from './MeasureMarker.astro';
+import MensLooks from './MensLooks.astro';
 /** mode="men"：男性五型（本站規則，見 body-shape.js classifyMale）。mode="whr"：腰臀比 + NHANES 百分位（男女）。 */
-export interface Props { mode: 'men' | 'whr'; lang?: 'en' | 'zh' }
-const { mode, lang = 'en' } = Astro.props;
+export interface Props { mode: 'men' | 'whr'; lang?: 'en' | 'zh'; guide?: string }
+const { mode, lang = 'en', guide } = Astro.props;
 const T = {
-  en: { sex: 'Sex', cmpW: 'Compare with women', cmpM: 'Compare with men', chest: 'Chest', chestHint: 'fullest point, arms down',
-        waist: 'Waist', waistHint: 'narrowest point', hips: 'Hips', hipsHint: 'fullest point',
+  en: { sex: 'Sex', cmpW: 'Compare with women', cmpM: 'Compare with men', chest: 'Chest', chestHint: 'Around the fullest chest, arms relaxed',
+        waist: 'Waist', waistHint: mode === 'men' ? 'Natural waist, breathe out normally' : 'narrowest point', hips: 'Hips', hipsHint: mode === 'men' ? 'Feet together, fullest part of the seat' : 'fullest point',
         submitMen: 'Find my body type', submitWhr: 'Calculate my ratio', privacy: 'Nothing is uploaded.', units: 'Units' },
-  zh: { sex: '性別', cmpW: '和女性比較', cmpM: '和男性比較', chest: '胸圍', chestHint: '最豐滿處，手臂自然下垂',
-        waist: '腰圍', waistHint: '最細處', hips: '臀圍', hipsHint: '最豐滿處',
+  zh: { sex: '性別', cmpW: '和女性比較', cmpM: '和男性比較', chest: '胸圍', chestHint: '繞胸部最豐滿處，雙臂放下再讀數',
+        waist: '腰圍', waistHint: mode === 'men' ? '繞軀幹最細處，自然吐氣，別吸腹' : '最細處', hips: '臀圍', hipsHint: mode === 'men' ? '雙腳併攏，從側面找臀部最突處' : '最豐滿處',
         submitMen: '算出我的體型', submitWhr: '算我的腰臀比', privacy: '不會上傳任何資料。', units: '單位' },
 }[lang];
 ---
@@ -17,21 +18,20 @@ const T = {
   <form class="bsc-form" novalidate autocomplete="off">
     <div class="bsc-units" role="radiogroup" aria-label={T.units}><label><input type="radio" name="unit" value="cm" checked /> {lang === 'zh' ? '公分（cm）' : 'cm'}</label><label><input type="radio" name="unit" value="in" /> {lang === 'zh' ? '英吋（in）' : 'inches'}</label></div>
     {mode === 'whr' && <div class="bsc-units" role="radiogroup" aria-label={T.sex}><label><input type="radio" name="sex" value="female" checked /> {T.cmpW}</label><label><input type="radio" name="sex" value="male" /> {T.cmpM}</label></div>}
-    {mode === 'men' && <p class="measure-intro">
-      {lang === 'zh' ? '依標線水平繞一圈。請用胸圍，不需肩寬或肩圍。' : 'Keep the tape level. Use chest circumference. Shoulder measurements are not needed.'}
-      {' '}<a href={lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/'} target="_blank" rel="noopener">{lang === 'zh' ? '測量教學（新分頁）' : 'Measuring guide (new tab)'}</a>
-    </p>}
+    <div class:list={{ 'mens-grid': mode === 'men' }}>
+    {mode === 'men' && <MeasureMarker lang={lang} />}
     <div class="bsc-grid">
-      {(['chest', 'waist', 'hips'] as const).map(field => (mode === 'men' || field !== 'chest') && (
+      {(['chest', 'waist', 'hips'] as const).map((field, index) => (mode === 'men' || field !== 'chest') && (
         <label>
           <span class="measure-key">
-            {mode === 'men' && <MeasureMarker field={field} />}
+            {mode === 'men' && <b class="tape-key" aria-hidden="true">{index+1}</b>}
             <span>{T[field]} <span class="muted" data-measure-unit>cm</span>
             <span class="muted hint">{T[`${field}Hint` as const]}</span></span>
           </span>
           <input name={field} type="number" inputmode="decimal" step="any" min="0" required />
         </label>
       ))}
+    </div>
     </div>
   <!-- 2026-09-23：按钮初始 disabled，脚本绑定好才启用。没有这一步时，JS 没跑起来
        （被禁用、模块加载失败、绑定前抢先点）按钮仍可点，浏览器按 HTML 默认以 GET 提交，
@@ -45,9 +45,10 @@ const T = {
     <p class="bsc-err" role="alert" hidden></p>
   </form>
   <div class="bsc-out" role="region" aria-label={lang === 'zh' ? '計算結果' : 'Calculation result'} tabindex="-1" hidden></div>
+  {mode === 'men' && <MensLooks lang={lang} guide={guide} />}
 </div>
 <script>
-  import { resultTip } from '../lib/studio/result-tip.js';
+  import { initMensLooks } from '../lib/studio/mens-looks.js';
   import { createToolTracker } from '../lib/analytics.js';
   import { setupMeasurements } from '../lib/measurement-form.js';
   import { mountRecheck } from '../lib/men-recheck';
@@ -109,10 +110,12 @@ const T = {
     }[L];
     const mode = root.dataset.mode, form = root.querySelector('form')!, out = root.querySelector<HTMLElement>('.bsc-out')!, err = root.querySelector<HTMLElement>('.bsc-err')!;
     const funnel = createToolTracker(mode);
+    const looks = mode === 'men' ? initMensLooks(root, L === 'zh') : undefined;
     let submitSource = 'manual';
     const unit = () => form.querySelector<HTMLInputElement>('input[name=unit]:checked')!.value;
     function invalidate() {
       out.hidden = true;
+      looks?.clear();
       out.replaceChildren();
       err.hidden = true;
     }
@@ -133,7 +136,7 @@ const T = {
     const clear = form.querySelector<HTMLButtonElement>('.clear-measurements');
     if (clear) { clear.disabled = false; clear.onclick = clearAll; }
     form.addEventListener('submit', (e) => {
-      e.preventDefault(); err.hidden = true; out.hidden = true;
+      e.preventDefault(); invalidate();
       funnel.submit(submitSource); submitSource = 'manual';
       const waist = read('waist'), hips = read('hips'), chest = read('chest');
       if (waist === null || hips === null || (mode === 'men' && chest === null)) { funnel.invalid('missing_input', waist === null ? 'waist' : hips === null ? 'hips' : 'chest'); err.textContent = S.fillAll; err.hidden = false; invalid(waist === null ? 'waist' : hips === null ? 'hips' : 'chest'); return; }
@@ -151,8 +154,9 @@ const T = {
         const stable = flip ? (flip.cm <= 2 ? S.near(measName, String(flip.cm), dirW, flipName) : S.stable(flipName, String(flip.cm), measName)) : S.rock;
         const defOf = L === 'zh' ? MALE_ZH[shape].def : meta.def;
         const bars: [string, number][] = [[S.chest, chest!], [S.waist, waist], [S.hips, hips]];
-        out.innerHTML = `<div class="card"><span class="eyebrow">${S.eyebrowMen}</span><h3 style="margin-top:6px">${shapeName}</h3>${resultTip(L==='zh', chest!, waist, hips)}<p>${defOf}</p>
+        out.innerHTML = `<div class="card"><span class="eyebrow">${S.eyebrowMen}</span><h3 style="margin-top:6px">${shapeName}</h3><p>${defOf}</p>
           ${flip && flip.cm <= 2 ? `<div class="recheck"><p>${stable}</p><div class="recheck-body"></div></div>` : ''}
+          <div data-men-target></div>
           <div class="rc-visual"><div>${barsSvg(bars, unit())}<p class="rc-schematic">${S.barsNote}</p></div><div>${outlineSvg(chest!, waist, hips, null, { top: S.chest, waist: S.waist, highHip: S.hips, hips: S.hips })}<p class="rc-schematic" style="max-width:220px">${S.outlineNote}</p></div></div>
           <div class="formula"><h4>${S.numbers}</h4><code>${S.chest} − ${S.hips} = ${inch(chest! - hips)} ${S.unitIn} (${precise(chest! - hips)} ${S.unitCm})<br>${S.chest} − ${S.waist} = ${inch(chest! - waist)} ${S.unitIn} (${precise(chest! - waist)} ${S.unitCm})<br>${S.waist} ÷ ${S.hips} = ${whr.toFixed(2)}</code><p class="muted">${S.cutoffs} <a href="${P}/methodology/">${S.methodology}</a>.</p></div>
           <h4>${S.stableHead}</h4>${gaugeSvg(flip)}${!flip || flip.cm > 2 ? `<p>${stable}</p>` : ''}
@@ -166,6 +170,7 @@ const T = {
             <p class="muted">${S.shareNote}</p>
             <div class="rc-share"><button type="button" class="btn plain rc-copy">${S.copy}</button><button type="button" class="btn plain rc-dl">${S.download}</button></div>
           </details></div>`;
+        looks?.show(shape, out.querySelector('[data-men-target]')!);
         const recheck = out.querySelector<HTMLElement>('.recheck-body');
         if (recheck && flip) mountRecheck(recheck, input, flip.measure, unit() === 'in', L, clearAll);
         const privateBtn = out.querySelector<HTMLButtonElement>('.rc-dl-private')!;

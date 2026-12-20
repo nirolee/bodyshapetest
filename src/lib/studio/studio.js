@@ -13,7 +13,7 @@ export function initStudio() {
   const at = (id) => host.querySelector('#bs-' + id);
   const btn = (id, handler) => at(id).addEventListener('click', handler);
   const state = { zh, mens: host.dataset.mode === 'men', piece: 0, aim: 1, fabric: null };
-  const updateLooks = initLookbook(host, state);
+  const updateLooks = initLookbook(document.getElementById('bs-extras') || host, state);
   const camera = at('camera'),
     band = at('band'),
     hem = at('hem'),
@@ -311,6 +311,7 @@ export function initStudio() {
     track('style_compare');
   });
   btn('measure', () => track('style_measure_open'));
+  at('next')?.addEventListener('click', () => track(committed?.sample ? 'style_sample_measure' : 'style_photo_measure'));
   btn('original', () => {
     state.fabric = null;
     usePhotoColor = false;
@@ -334,11 +335,34 @@ export function initStudio() {
     );
   }
   document.addEventListener('click', (e) => {
-    if (!e.target.closest?.('[data-try-look]')) return;
-    track('style_from_result');
-    state.aim = Number(e.target.closest('[data-try-look]').dataset.tryLook) || 0;
+    const link = e.target.closest?.('[data-try-look]');
+    if (!link) return;
+    const { tryLook, tryPiece, tryPhoto } = link.dataset;
+    if (!/^[012]$/.test(tryLook)) return;
+    track(link.closest('[data-from-result="false"]') ? 'mens_look_example' : 'style_from_result');
+    state.aim = Number(tryLook);
+    if (/^[012]$/.test(tryPiece)) state.piece = Number(tryPiece);
     state.mens = host.dataset.mode === 'men';
     draw();
+    if (tryPhoto !== undefined) {
+      // 保留已標記的照片和原始位置，依照這組穿法重畫建議線。
+      open();
+      if (!photo?.sample) track('style_photo_open');
+      track('style_compare_photo');
+    } else if (link.getAttribute('href') === '#lookbook' && tryPiece !== undefined) {
+      e.preventDefault();
+      const preview = document.getElementById('look-preview');
+      if (preview.getAttribute('aria-expanded') !== 'true') preview.click();
+      else document.getElementById('look-details').scrollIntoView({ block: 'start' });
+    }
   });
   at('open').disabled = false;
+  for (const btn of document.querySelectorAll('[data-try-photo]')) btn.hidden = false;
+  const shirt = location.hash.match(/^#shirt=(denim|wide|chinos)\.(waist|back|loose)$/);
+  if (state.mens && shirt) {
+    state.piece = ['denim', 'wide', 'chinos'].indexOf(shirt[1]);
+    state.aim = ['waist', 'back', 'loose'].indexOf(shirt[2]);
+    draw();
+    at('open').focus({ preventScroll: true });
+  }
 }

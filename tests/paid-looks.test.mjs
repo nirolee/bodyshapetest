@@ -343,6 +343,30 @@ test('簽名憑據不完整時停止新購，不洩漏機密或影響舊版已�
   assert.equal(h.calls.length, 1);
   assert.equal(h.db.sqlite.prepare('SELECT count(*) n FROM outfit_checkout').get().n, 1);
 });
+test('正式結帳報表排除測試紀錄，去除重複取件並列出待取件和退款', async () => {
+  const h = harness();
+  const report = h.db.sqlite.prepare(readFileSync(new URL('../scripts/report-style-funnel.sql', import.meta.url), 'utf8'));
+  assert.deepEqual(report.all(), []);
+  await h.api('checkout', buyer);
+  h.db.sqlite.exec("INSERT INTO outfit_checkout (access_hash,mode,store_id,product_id,choices,language,created_at,expires_at) SELECT 'test-row','test',store_id,product_id,choices,language,created_at,expires_at FROM outfit_checkout");
+  assert.equal(report.get().checkouts, 1);
+  assert.equal(report.get().paid_pct, 0);
+  assert.equal(report.get().pickup_pct, null);
+  await h.completed();
+  await h.paid();
+  assert.equal(report.get().awaiting_pickup, 1);
+  assert.equal(report.get().paid_pct, 100);
+  await Promise.all(['zh', 'en'].map(lang => h.api('status', { key, lang })));
+  assert.deepEqual({...report.get()}, {
+    language: 'zh', attempts: 1, checkouts: 1, paid: 1, reversed: 0, net_paid: 1,
+    first_opens: 1, awaiting_pickup: 0, paid_pct: 100, pickup_pct: 100,
+  });
+  await h.reversed();
+  assert.equal(report.get().reversed, 1);
+  assert.equal(report.get().net_paid, 0);
+  assert.equal(report.get().first_opens, 0);
+  assert.equal(report.get().pickup_pct, null);
+});
 for (const first of ['paid', 'completed']) {
   test('付款事件與會話先後送達及重送只交付一次，先到 ' + first, async () => {
     const h = harness();

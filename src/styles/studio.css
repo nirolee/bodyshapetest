@@ -898,3 +898,7 @@ body:has(.bst dialog[open]) {
     display: none;
   }
 }
+
+#studio[data-mode="men"] .bs-nav { flex-wrap: wrap; column-gap: 12px; }
+.bst #bs-next { display: block; width: fit-content; margin: 12px 0 4px; padding: 6px 0; font-weight: 700; color: #174638; }
+#measure + #bs-extras { padding-top: 28px; }

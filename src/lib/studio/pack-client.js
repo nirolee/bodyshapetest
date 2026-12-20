@@ -702,12 +702,15 @@ export function startPack() {
     if (!document.hidden && selected && !delivery.hidden && !currentPack && el('again').hidden === false)
       check(selected);
   });
-  const inherited = locationTag.match(/^#choose=([a-z]+)\.([a-z]+)$/);
-  if (inherited) choices = readChoices({ ...choices, piece: inherited[1], aim: inherited[2] }) || choices;
+  const inherited = locationTag.match(/^#choose=(denim|wide|chinos|skirt)\.(waist|back|loose)(\.shirt)?$/);
+  if (inherited) choices = readChoices({
+    ...choices, piece: inherited[1], aim: inherited[2], ...(inherited[3] ? { top: 'shirt', tone: 'cream' } : {}),
+  }) || choices;
   syncChoices();
   historyButtons();
   if (inherited) {
     sample.open = true;
+    el('carried').hidden = false;
     history.replaceState(null, '', location.pathname + '#sample');
     jump('sample');
   } else if (locationTag === '#wardrobe') {

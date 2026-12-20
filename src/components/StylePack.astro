@@ -82,6 +82,7 @@ const groups=[
 
   <details id="sample" class="sp-sample sp-wrap">
     <summary>{t('免費範例　松綠 T 恤的三種穿法','Free sample · Three outfits with a forest green tee')}</summary>
+    <p class="sp-note" id="sp-carried" hidden>{t('下方是固定範例。剛才選的褲裙和穿法已帶到','These are sample cards. Your selected bottom and styling choice are ready in the ')}<a href="#planner">{t('自選搭配區','outfit planner')}</a>{t('。','.')}</p>
     <div class="pack-sheet" set:html={renderPlan(demo,'sample')}></div>
     <div class="sp-ctas"><a class="sp-btn" href="#planner">{t('改用自己的上衣','Choose my own top')}</a>
       <a href={go('/')+'#lookbook'}>{t('免費用一件下裝配三套','Try the free three looks with one bottom')}</a></div>

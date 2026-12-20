@@ -16,10 +16,10 @@ const root=zh?'/zh/':'/';
     <div class="bs-start">
       <div class="bs-tag">{t('免費 · 照片留在裝置上','FREE · PHOTOS STAY ON THIS DEVICE')}</div>
       <h1 id="bs-title">{title}</h1>
-      <p>{men?t('胸圍量胸部最豐滿處，腰圍量自然腰線，臀圍量臀部最寬處。用三圍看體型，或用照片比較上衣長度。','Enter chest, waist and hips to find your body type, or compare shirt lengths in a photo.')
+      <p>{men?t('照圖量胸圍、腰圍、臀圍，算出體型後看兩種穿法。也可以先拍照標記褲頭和衣襬，照片無法量出三圍。','Measure your chest, waist and hips to compare two outfits for your type. A photo can show where the hem sits. Use a tape for measurements.')
          :t('用三圍看身形，也能直接試試同一件衣服的兩種穿法。','Use your measurements to find your shape, or compare two ways to wear the same shirt.')}</p>
       <div class="bs-actions">
-        <a href="#measure" class="bs-btn bs-quiet" id="bs-measure">{t('量三圍看身形','Measurements')}</a>
+        <a href="#measure" class="bs-btn bs-quiet" id="bs-measure">{men?t('看圖量三圍','Measure with guide'):t('量三圍看身形','Measurements')}</a>
         <button type="button" class="bs-btn" id="bs-open" disabled>
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3.5 6.5h3L8.4 4h7.2l1.9 2.5h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
           <span>{t('用照片看穿法','Try a photo')}</span>
@@ -27,6 +27,7 @@ const root=zh?'/zh/':'/';
       </div>
       <div class="bs-nav">
         <a href={men?root:root+'men/'}>{men?t('女裝體型計算器','Women\'s calculator'):t('男生三圍計算器','Men\'s calculator')}</a>
+        {men && <a href="#men-looks">{t('看五型穿搭對照','Compare five looks')}</a>}
         <button id="bs-demo" type="button" class="bs-link">{t('先用插圖試試','Use a sample')}</button>
       </div>
     </div>
@@ -44,6 +45,7 @@ const root=zh?'/zh/':'/';
     <div class="bs-controls">
       <aside class="bs-answer" id="bs-answer" tabindex="-1" hidden>
         <strong id="bs-answer-title"></strong><p id="bs-verdict" aria-live="polite"></p>
+        {men && <a href="#measure" id="bs-next">{t('接著量三圍，看適合的穿法','Next, measure for a styling suggestion')} →</a>}
         <button class="bs-link" id="bs-edit" type="button">{t('重看參考線','View guides')}</button>
         <button class="bs-link" id="bs-clear" type="button">{t('清除照片','Clear photo')}</button>
       </aside>
@@ -63,11 +65,6 @@ const root=zh?'/zh/':'/';
       <p class="bs-note">{t('插圖只示範穿法。照片可標示下襬位置，實際圍度請用皮尺測量。','Illustrations show styling options. Check hem placement with a photo. Use a tape for actual measurements.')}</p>
     </div>
   </div>
-  <Lookbook lang={lang} />
-  <div class="bs-more-tools">
-      <a href={root+'virtual-try-on/'}><span>{t('換一件上衣看看','Try another top')}</span><strong>{t('線上試穿與衣櫥','Virtual try-on & wardrobe')} →</strong></a>
-      <a href={root+'size-chart/'}><span>{t('網購卡在兩個尺碼？','Between sizes?')}</span><strong>{t('對照商家尺寸表','Compare a size chart')} →</strong></a>
-    </div>
   <dialog id="bs-camera" aria-labelledby="bs-photo-title">
     <div class="bs-sheet">
       <div class="bs-head"><h2 id="bs-photo-title">{t('看看下襬落在哪裡','Check your hemline')}</h2><button type="button" id="bs-close" aria-label={t('關閉','Close')}>×</button></div>
@@ -109,6 +106,14 @@ const root=zh?'/zh/':'/';
   </dialog>
   <noscript>{t('請開啟 JavaScript，再使用本機照片和試算功能。','Enable JavaScript for local photo checks and calculations.')}</noscript>
 </section>
+<slot />
+<div class="bst" id="bs-extras">
+  <Lookbook lang={lang} />
+  <div class="bs-more-tools">
+      <a href={root+'virtual-try-on/'}><span>{t('換一件上衣看看','Try another top')}</span><strong>{t('線上試穿與衣櫥','Virtual try-on & wardrobe')} →</strong></a>
+      <a href={root+'size-chart/'}><span>{t('網購卡在兩個尺碼？','Between sizes?')}</span><strong>{t('對照商家尺寸表','Compare a size chart')} →</strong></a>
+    </div>
+</div>
 <script>
   import { initStudio } from '../lib/studio/studio.js';
   initStudio();

@@ -15,11 +15,10 @@
 .bsc-grid input { box-sizing: border-box; margin-top: auto; min-height: 46px; }
 .bsc-out .formula code { display: block; white-space: pre-wrap; line-height: 1.7; overflow-wrap: anywhere; }
 .bsc [hidden] { display:none !important; }
-.rc[data-mode=men] .bsc-out { scroll-margin-top: min(220px, 30vh); }
+.rc[data-mode=men] .bsc-out { scroll-margin-top:84px; }
 .rc[data-mode=men] :is(button,input,summary) { scroll-margin-top: 116px; scroll-margin-bottom: 24px; }
-.rc .measure-intro { margin: 0 0 14px; font-size: .92rem; }
 .rc .measure-key { display: flex; align-items: center; gap: .55rem; margin-bottom: 4px; }
-.measure-key svg { flex: 0 0 50px; color: var(--ink); }
+
 .measure-key .hint { display: block; margin-top: 3px; line-height: 1.4; }
 .rc .rc-detailed { margin-top: 16px; }
 .rc-detailed summary { cursor: pointer; padding: 10px 0; }
@@ -40,4 +39,22 @@
   .rc[data-mode=men] .bsc-grid label { display:grid; grid-template-columns:minmax(0, 1fr) minmax(94px, 32%); gap:8px; align-items:center; }
   .rc .measure-key { margin:0; gap:6px; }
   .rc[data-mode=men] .bsc-grid input { margin-top:0; }
+}
+
+.mens-grid { display:grid; align-items:center; grid-template-columns:minmax(250px, .9fr) minmax(310px,1.1fr); gap:clamp(18px, 4vw, 46px); }
+.rc .mens-grid .bsc-grid { grid-template-columns:minmax(0,1fr); gap:0; }
+.rc .mens-grid .bsc-grid label { display:grid; grid-template-columns:minmax(0,1fr) minmax(90px,29%); gap:10px; padding:16px 0; align-items:center; border-bottom:1px solid var(--line); cursor:pointer; }
+.rc .mens-grid .bsc-grid label:last-child { border:0; }
+.rc .mens-grid .bsc-grid input { margin-top:0; min-width:0; }
+.rc .mens-grid .measure-key { margin:0; font-size:1rem; }
+.rc .mens-grid .hint { font-size:.9rem; }
+.tape-key { display:grid; place-content:center; width:26px; height:26px; flex:none; border-radius:50%; background:#405a51; color:#fff; font-size:.88rem; }
+.mens-grid label:focus-within .tape-key { background:#ad3c18; }
+@media (max-width: 660px) {
+  .mens-grid { grid-template-columns:minmax(0,1fr); gap:7px; }
+  .rc .mens-grid .bsc-grid label { padding:10px 0; gap:6px; }
+  .rc .mens-grid .hint { font-size:.83rem; }
+  .rc .mens-grid .measure-key { gap:7px; }
+  .rc .mens-grid .tape-key { width:22px; height:22px; }
+  .rc[data-mode=men] .bsc-grid input { scroll-margin-top:clamp(114px,38vh,320px); }
 }

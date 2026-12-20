@@ -15,17 +15,18 @@ const rows = Object.keys(MALE).map((k) => tableRow([MALE_ZH[k].name, MALE_ZH[k].
 const slugs = ['trapezoid', 'inverted-triangle', 'rectangle', 'triangle', 'oval'];
 ---
 <BaseLayout langs={['en', 'zh']} title={c.men_title} description={c.men_desc} jsonLd={jsonLd} lang="zh" bleed>
-  <StyleStudio lang="zh" men title={c.men_h1} />
+  <StyleStudio lang="zh" men title={c.men_h1}>
   <section class="band" id="measure" tabindex="-1">
     <div class="wrap">
       <div class="bs-form-head">
-        <h2>輸入男生三圍</h2>
-        <p>用同一單位輸入胸、腰、臀圍，無需肩圍。<a href="#men-measures">男生臀圍怎麼量？</a></p>
+        <h2>男生三圍怎麼量？看圖試算</h2>
+        <p>點選欄位，圖中的軟尺會標出對應位置。三項請用同一單位，無需肩寬或肩圍。<a href="#men-measures">男生臀圍怎麼量？</a></p>
       </div>
       <RatioCalculator mode="men" lang="zh" />
       <MeasurementHelp men />
     </div>
   </section>
+  </StyleStudio>
   <section class="band warm"><div class="wrap prose">
     <h2>{c.men_h2a}</h2>
     <GuideTable head={c.men_tablehead} cols={tableRow(c.men_tablecols)} rows={rows} />

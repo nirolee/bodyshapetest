@@ -32,7 +32,8 @@ const t = UI[lang];
 const zh=lang==='zh';
 const path=localePath('en',Astro.url.pathname);
 const isComparison=['/shapes/hourglass/','/pear-vs-rectangle/','/hourglass-vs-pear/'].includes(path);
-const modified=isComparison?'2026-12-20':updated;
+const modified=isComparison || tool === 'men' ? '2026-12-20' : updated;
+const mensExample = tool === 'men' ? path.split('/').filter(Boolean).at(-1)?.replace('-', '_') : undefined;
 const isOutfit=path.endsWith('/outfits/');
 const measuring=path==='/how-to-measure/';
 const go=(href:string)=>localePath(lang,href);
@@ -84,12 +85,12 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="band dark" id="guide-calculator">
+  <section class:list={['band', { dark: tool !== 'men' }]} id="guide-calculator">
     <div class="wrap">
       <span class="eyebrow">{zh?'免費 · 量測資料只在本機處理':'Free · Measurements stay on this device'}</span>
       <h2>{ctaHead}</h2>
       <p class="lead" style="margin-top:12px;max-width:62ch">{ctaNote}</p>
-      <div style="margin-top:26px">{tool === 'men' ? <RatioCalculator mode="men" lang={lang} /> : <BodyCalculator compact lang={lang} />}</div>
+      <div style="margin-top:26px">{tool === 'men' ? <RatioCalculator mode="men" lang={lang} guide={mensExample} /> : <BodyCalculator compact lang={lang} />}</div>
     </div>
   </section>
 </BaseLayout>

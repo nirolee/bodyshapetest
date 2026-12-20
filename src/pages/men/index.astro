@@ -20,16 +20,17 @@ const jsonLd = [
 const rows = Object.values(MALE).map((m) => tableRow([m.name, m.def, '']));
 ---
 <BaseLayout langs={['en', 'zh']} title={title} description={description} jsonLd={jsonLd} lang="en" bleed>
-  <StyleStudio lang="en" men title="Male body shape calculator" />
+  <StyleStudio lang="en" men title="Male body shape calculator">
   <section class="band" id="measure" tabindex="-1">
     <div class="wrap">
       <div class="bs-form-head">
         <h2>Enter chest, waist and hips</h2>
-        <p>With arms relaxed, measure around the fullest chest, the natural waist and the fullest part of the seat. Keep the tape level. <a href="/how-to-measure/">See measuring steps</a>.</p>
+        <p>Choose one unit for all three measurements. Focus a field to highlight its tape on the diagram. <a href="/how-to-measure/">Full guide</a>.</p>
       </div>
       <RatioCalculator mode="men" />
     </div>
   </section>
+  </StyleStudio>
   <section class="band warm"><div class="wrap prose">
     <h2>The five types and the rule for each</h2>
     <GuideTable head="Men’s body types (this site’s rules, inches)" cols={['Type', 'Rule', '']} rows={rows} />
