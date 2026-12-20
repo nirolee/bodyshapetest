@@ -8,10 +8,17 @@ import { studioEvent } from '../src/lib/studio/events.js';
 
 test('五種男性體型的兩種語言都只傳穿搭選項，照片與衣物搭配一一對應', () => {
   const presets = new Set();
+  const examples = new Set();
   for (const shape of Object.keys(MALE)) {
     const en = mensLook(shape, false);
     const zh = mensLook(shape, true);
     assert.equal(zh.image, en.image);
+    assert.equal(zh.photo, en.photo);
+    assert.notEqual(en.image, en.photo);
+    const example = readFileSync(new URL('../public' + en.photo, import.meta.url));
+    assert.equal(example.toString('ascii', 8, 12), 'WEBP');
+    assert.ok(example.length < 120000);
+    examples.add(en.photo);
     assert.equal(zh.pack, '/zh' + en.pack);
     assert.equal(zh.studio, '/zh' + en.studio);
     const jpg = readFileSync(new URL('../public' + en.image, import.meta.url));
@@ -26,6 +33,7 @@ test('五種男性體型的兩種語言都只傳穿搭選項，照片與衣物�
     presets.add(en.pack);
   }
   assert.equal(presets.size, 5);
+  assert.equal(examples.size, 5);
   for (const bad of ['constructor', '__proto__', 'unknown']) assert.throws(() => mensLook(bad, true));
 });
 

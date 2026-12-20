@@ -101,6 +101,7 @@ export function mensLook(key, zh) {
         words.captions[aim] +
         ' on the right.',
     image: '/menswear/' + key.replace('_', '-') + '.webp',
+    photo: '/menswear/' + (key === 'trapezoid' ? 'chinos' : key.replace('_', '-')) + '-full.webp',
     studio: (zh ? '/zh' : '') + '/men/#shirt=' + pair + '.' + goal,
     pack: (zh ? '/zh' : '') + '/style-pack/#choose=' + pair + '.' + goal + '.shirt',
   };
@@ -114,8 +115,17 @@ export function initMensLooks(root, zh) {
   const elem = (part) => panel.querySelector('[data-look-' + part + ']');
   const buttons = panel.querySelectorAll('[data-look-type]');
   const image = elem('image');
+  const lineArt = elem('diagram');
+  const detail = elem('detail');
   let result = null;
   let selected = null;
+  // 全身照載入失敗時，保留同一穿法的線稿。
+  function useDiagram() {
+    if (!selected || image.getAttribute('src') === lineArt.getAttribute('src')) return;
+    image.src = lineArt.getAttribute('src');
+    detail.hidden = true;
+  }
+  image.addEventListener('error', useDiagram);
   function select(key) {
     if (!Object.hasOwn(outfits, key)) return;
     selected = key;
@@ -129,10 +139,12 @@ export function initMensLooks(root, zh) {
       look.name +
       (key === result ? (zh ? ' · 你的結果' : ' · Your result') : zh ? ' · 示範' : ' · Example');
     image.alt = look.alt;
-    image.src = look.image;
-    const photo = elem('photo');
-    photo.open = false;
-    photo.hidden = key !== 'trapezoid';
+    lineArt.alt = look.alt;
+    lineArt.src = look.image;
+    detail.open = false;
+    detail.hidden = false;
+    if (image.getAttribute('src') !== look.photo) image.src = look.photo;
+    if (image.complete && !image.naturalWidth) useDiagram();
     if (elem('studio')) elem('studio').href = look.studio;
     elem('pack').href = look.pack;
     for (const action of panel.querySelectorAll('[data-try-look]')) {

@@ -18,9 +18,10 @@ const look = mensLook(initial, zh);
     </div>
     <div class="looks-row">
       <figure>
-        <img data-look-image loading="lazy" decoding="async" width="800" height="800" src={look.image}
+        <img data-look-image loading="lazy" decoding="async" width="900" height="900" src={look.photo}
           alt={look.alt} />
         <figcaption><span>{t('自然放下','Untucked')}</span><span data-look-wear>{look.wear}</span></figcaption>
+        <small>{t('AI 模特兒示範，沒有使用訪客照片。','AI-generated models. No visitor photos were used.')}</small>
       </figure>
       <div class="looks-copy">
         <div aria-live="polite" aria-atomic="true">
@@ -39,12 +40,11 @@ const look = mensLook(initial, zh);
         </div>
       </div>
     </div>
-    <details data-look-photo hidden={initial !== 'trapezoid'}>
-      <summary>{t('看卡其褲全身穿搭示意','See a full-length example with chinos')}</summary>
-      <img loading="lazy" decoding="async" src="/menswear/chinos-full.webp" width="900" height="900" alt={t('AI 模特兒穿米白襯衫與卡其褲，對照自然放下和全紮。','An AI-generated model in an ivory shirt and chinos, untucked and tucked.')} />
-      <small>{t('AI 生成的穿搭示例，沒有使用訪客照片。','AI-generated example. No visitor photos were used.')}</small>
+    <details data-look-detail>
+      <summary>{t('看衣襬和腰線示意圖','See the hem and waistline diagram')}</summary>
+      <img data-look-diagram loading="lazy" decoding="async" src={look.image} width="800" height="800" alt={look.alt} />
     </details>
-    <small>{t('插圖只比較穿法，無法預測實際合身度。切換範例不會改變體型結果。','Illustrations compare styling options. Actual fit varies. Switching examples keeps your result.')}</small>
+    <small>{t('範例只比較穿法，無法預測實際合身度。切換範例不會改變體型結果。','Examples show styling options. Actual fit varies. Switching examples keeps your result.')}</small>
   </section>
 </div>
 <style>
@@ -70,7 +70,8 @@ const look = mensLook(initial, zh);
   .looks-links .btn { white-space:normal; text-align:center; }
   .men-looks small { margin-top:16px; display:block; color:#46594f; font-size:.83rem; }
   .men-looks details { margin-top:16px; }
-  .men-looks summary { cursor:pointer; padding:8px 0; font-weight:600; }
+  .men-looks figure small { margin-top:8px; text-align:center; }
+  .men-looks summary { cursor:pointer; min-height:44px; padding:10px 0; font-weight:600; }
   .men-looks details img { max-width:560px; border-radius:8px; }
   @media (max-width:760px) {
     .looks-row { grid-template-columns:minmax(0,1fr); }
