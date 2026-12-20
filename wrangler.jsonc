@@ -1,0 +1,31 @@
+{
+  "name": "bodyshapetest",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-09-14",
+  "env": {
+    "preview": {
+      "vars": {
+        "BODY_CHECKOUT": "off"
+      },
+      "d1_databases": []
+    },
+    "production": {
+      "vars": {
+        "BODY_STORE_ID": "STO_5wCZkB2hqvXa2o5SybmTmE",
+        "BODY_STORE_SLUG": "bodyshapetest-pasbc7ra",
+        "BODY_PRODUCT_ID": "PROD_7dCUxBbPvmtLnOkH67bsyR",
+        "BODY_ORIGIN": "https://bodyshapetest.org",
+        "BODY_ENVIRONMENT": "prod",
+        "BODY_CHECKOUT": "off"
+      },
+      "d1_databases": [
+        {
+          "binding": "BODY_ORDERS",
+          "database_name": "bodyshapetest-orders",
+          "database_id": "02173727-14f7-4202-88f9-057cd5464f61",
+          "migrations_dir": "migrations"
+        }
+      ]
+    }
+  }
+}
