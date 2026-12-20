@@ -2,13 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
+import { createHash, generateKeyPairSync, verify } from 'node:crypto';
 import { personalPlan } from '../server/personal-plan.js';
 import { parseNotice } from '../server/waffo-notice.js';
-import { styleRequest, applyEvent, money, allowedCashier } from '../server/paid-api.js';
+import { styleRequest, applyEvent, money, allowedCashier, digest } from '../server/paid-api.js';
 import { packOptions, readChoices, samplePack, nearestShade, OFFER } from '../src/lib/studio/pack-options.js';
 import { renderPlan } from '../src/lib/studio/pack-board.js';
 
 const sql = readFileSync(new URL('../migrations/0001_personal_looks.sql', import.meta.url), 'utf8');
+// 每次測試在記憶體建立臨時憑據，網路由本機替身取代。
+const pair = generateKeyPairSync('rsa', { modulusLength: 2048 });
+const temporaryPem = pair.privateKey.export({ type: 'pkcs8', format: 'pem' });
 function makeDb() {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(sql);
@@ -68,6 +72,8 @@ function harness() {
     BODY_ORIGIN: site,
     BODY_CHECKOUT: 'enabled',
     BODY_ORDERS: db,
+    BODY_WAFFO_MERCHANT_ID: 'MER_example01',
+    BODY_WAFFO_PRIVATE_KEY: temporaryPem,
   };
   const calls = [];
   const cashier = 'https://pancake.waffo.ai/store/' + shop.slug + '/checkout/' + session;
@@ -193,23 +199,149 @@ test('僅伺服器決定商品、價格與返回地址，擋掉外域或使用�
   assert.equal(receipt.url, h.cashier);
   const { init, url } = h.calls[0];
   assert.equal(url, 'https://api.waffo.ai/v1/actions/checkout/create-session');
-  assert.equal(init.headers['X-Environment'], 'prod');
+  assert.equal(init.headers['X-Merchant-Id'], h.env.BODY_WAFFO_MERCHANT_ID);
+  assert.equal(init.headers['X-Environment'], undefined);
+  assert.equal(init.headers['X-Store-Slug'], undefined);
+  assert.match(init.headers['X-Idempotency-Key'], /^[a-f0-9]{64}$/);
+  assert.match(init.headers['X-Timestamp'], /^\d{10}$/);
+  const canonical = [
+    'POST',
+    new URL(url).pathname,
+    init.headers['X-Timestamp'],
+    createHash('sha256').update(init.body).digest('base64'),
+  ].join('\n');
+  assert.ok(verify('sha256', Buffer.from(canonical), pair.publicKey, Buffer.from(init.headers['X-Signature'], 'base64')));
   assert.equal(init.redirect, 'manual');
   assert.equal(JSON.stringify(init).includes(key), false);
-  assert.equal(init.headers['X-Store-Slug'], h.shop.slug);
+  assert.equal(JSON.stringify(init).includes('PRIVATE KEY'), false);
+  const reference = JSON.parse(init.body).orderMerchantExternalId;
+  assert.match(reference, /^bst1_[a-f0-9]{64}$/);
   assert.deepEqual(JSON.parse(init.body), {
     productId: h.shop.product,
     currency: 'USD',
     language: 'zh-Hant-TW',
     successUrl: site + '/zh/style-pack/#return=' + key.slice(-12),
     allowPromotionCodes: false,
+    orderMerchantExternalId: reference,
+    metadata: { bodyReference: reference },
   });
   assert.equal((await h.api('checkout', buyer)).url, h.cashier);
   assert.equal((await h.api('resume', probe)).url, h.cashier);
   assert.equal(h.calls.length, 1);
   const data = JSON.stringify(h.db.sqlite.prepare('select * from outfit_checkout').all());
-  assert.ok(!data.includes(key) && !data.includes('192.0.2.19'));
+  assert.ok(!data.includes(key) && !data.includes(reference) && !data.includes('192.0.2.19'));
   assert.equal((await h.api('status', probe)).state, 'pending');
+});
+for (const source of ['external', 'metadata', 'both']) {
+  test('只收到一筆已驗章的付款通知也能取件，商戶編號來源 ' + source, async () => {
+    const h = harness();
+    await h.api('checkout', buyer);
+    const r = JSON.parse(h.calls[0].init.body).orderMerchantExternalId;
+    const data = { ...orderData };
+    if (source !== 'metadata') data.orderMerchantExternalId = r;
+    if (source !== 'external') data.orderMetadata = { bodyReference: r };
+    assert.equal((await h.notice('order.completed', data)).status, 200);
+    const got = await h.api('status', probe);
+    assert.equal(got.state, 'paid');
+    assert.deepEqual(got.plan, personalPlan(samplePack, 'zh'));
+    assert.equal((await h.api('status', { key: r.slice(5), lang: 'zh' })).state, 'missing');
+    assert.equal((await h.notice('order.completed', data)).status, 200);
+    await h.completed();
+    assert.equal(h.db.sqlite.prepare('SELECT count(*) n FROM outfit_session').get().n, 1);
+    assert.equal(h.db.sqlite.prepare('SELECT count(*) n FROM outfit_order').get().n, 1);
+    assert.equal(h.db.sqlite.prepare('SELECT count(*) n FROM outfit_notice').get().n, 2);
+    await h.reversed();
+    await h.notice('order.completed', data, { eventId: 'PAY_repeat' });
+    assert.equal((await h.api('status', probe)).state, 'reversed');
+  });
+}
+
+test('兩筆結帳交錯，錯誤編號、錯誤金額、錯誤商品和代領不能交付', async () => {
+  const h = harness();
+  const b = { ...buyer, key: 'f2'.repeat(32), lang: 'en' };
+  await h.api('checkout', buyer);
+  const one = JSON.parse(h.calls[0].init.body).orderMerchantExternalId;
+  let two;
+  const second = async (_, init) => {
+    two = JSON.parse(init.body).orderMerchantExternalId;
+    return Response.json({ data: { checkoutUrl: h.cashier + '2', sessionId: session + '2' } });
+  };
+  assert.equal((await h.api('checkout', b, second)).state, 'checkout');
+  assert.notEqual(one, two);
+  const data = { ...orderData, orderMerchantExternalId: one };
+  const forged = [
+    { orderMerchantExternalId: key },
+    { orderMerchantExternalId: 'bst1_' + 'aa'.repeat(32) },
+    { orderMetadata: { bodyReference: two } },
+    { productId: 'PROD_different' },
+    { chargedAmount: '4.80' },
+    { currency: 'JPY' },
+  ];
+  for (const bad of forged) assert.notEqual((await h.notice('order.completed', { ...data, ...bad })).status, 200);
+  assert.equal(h.db.sqlite.prepare('SELECT count(*) n FROM outfit_notice').get().n, 0);
+  assert.equal((await h.notice('order.completed', data)).status, 200);
+  assert.equal((await h.notice('order.completed', { ...data, orderMerchantExternalId: two }, { eventId: 'PAY_reuse' })).status, 409);
+  assert.equal((await h.notice('order.completed', { ...data, orderId: 'ORD_wrong' }, { eventId: 'PAY_other' })).status, 409);
+  assert.equal((await h.api('status', probe)).state, 'paid');
+  assert.equal((await h.api('status', { key: b.key, lang: b.lang })).state, 'pending');
+  await h.notice('order.completed', { ...data, orderMerchantExternalId: two, orderId: 'ORD_two' }, { eventId: 'PAY_two' });
+  await h.reversed();
+  assert.equal((await h.api('status', probe)).state, 'reversed');
+  assert.equal((await h.api('status', { key: b.key, lang: b.lang })).state, 'paid');
+});
+
+test('保留取件碼後若建單中斷，重新請求沿用原編號。未綁定會話的成功通知可重試', async () => {
+  const h = harness();
+  let request;
+  assert.equal((await h.api('checkout', buyer, async (_, init) => {
+    request = init;
+    throw Error('interrupted');
+  })).code, 503);
+  const reference = JSON.parse(request.body).orderMerchantExternalId;
+  const data = { ...orderData, orderMerchantExternalId: reference };
+  assert.equal((await h.notice('order.completed', data)).status, 503);
+  assert.equal(h.db.sqlite.prepare('SELECT count(*) n FROM outfit_order').get().n, 0);
+  await h.api('checkout', buyer);
+  assert.equal(request.body, h.calls[0].init.body);
+  assert.equal(request.headers['X-Idempotency-Key'], h.calls[0].init.headers['X-Idempotency-Key']);
+  await h.reversed();
+  assert.equal((await h.notice('order.completed', data)).status, 200);
+  assert.equal((await h.api('status', probe)).state, 'reversed');
+});
+
+test('舊版取件碼不能二次收款，也不能重開舊的匿名收銀頁', async () => {
+  const h = harness();
+  await h.api('checkout', buyer);
+  h.db.sqlite.prepare('UPDATE outfit_checkout SET access_hash=?').run(await digest('pack|prod|' + key));
+  for (const expected of ['pending', 'paid', 'reversed']) {
+    if (expected === 'paid') {
+      await h.completed();
+      await h.paid();
+    } else if (expected === 'reversed') await h.reversed();
+    assert.deepEqual(await h.api('checkout', buyer), { code: 409, state: expected });
+    assert.deepEqual(await h.api('resume', probe), { code: 409, state: expected });
+    assert.equal((await h.api('status', probe)).state, expected);
+  }
+  assert.equal(h.calls.length, 1);
+  assert.equal(h.db.sqlite.prepare('SELECT count(*) n FROM outfit_checkout').get().n, 1);
+});
+
+test('簽名憑據不完整時停止新購，不洩漏機密或影響舊版已付取件', async () => {
+  const h = harness();
+  h.env.BODY_WAFFO_PRIVATE_KEY = temporaryPem.replaceAll('\n', '\\n');
+  assert.equal((await h.api('config')).state, 'ready');
+  await h.api('checkout', buyer);
+  await h.completed();
+  await h.paid();
+  h.db.sqlite.prepare('UPDATE outfit_checkout SET access_hash=?').run(await digest('pack|prod|' + key));
+  for (const value of [undefined, '', 'not-credentials']) {
+    h.env.BODY_WAFFO_PRIVATE_KEY = value;
+    assert.equal((await h.api('config')).state, 'paused');
+    assert.equal((await h.api('checkout', { ...buyer, key: 'bc'.repeat(32) })).code, 503);
+    assert.equal((await h.api('status', probe)).state, 'paid');
+  }
+  assert.equal(h.calls.length, 1);
+  assert.equal(h.db.sqlite.prepare('SELECT count(*) n FROM outfit_checkout').get().n, 1);
 });
 for (const first of ['paid', 'completed']) {
   test('付款事件與會話先後送達及重送只交付一次，先到 ' + first, async () => {

@@ -1,6 +1,7 @@
 import { OFFER, readChoices } from '../src/lib/studio/pack-options.js';
 import { personalPlan } from './personal-plan.js';
 import { parseNotice } from './waffo-notice.js';
+import { checkoutHeaders, checkoutPath, merchantCredentials } from './waffo-checkout.js';
 
 const h = {
   'Content-Type': 'application/json;charset=UTF-8',
@@ -18,6 +19,14 @@ const validId = (id, prefix) =>
 export async function digest(value) {
   const bytes = await crypto.subtle.digest('SHA-256', encoder.encode(value));
   return Array.from(new Uint8Array(bytes), (x) => x.toString(16).padStart(2, '0')).join('');
+}
+
+// 商戶編號不可直接取件，也不同於訂單庫的查找值。同一組取件碼重試時沿用原編號。
+async function referenceFor(shop, key) {
+  return 'bst1_' + await digest(['body-order-v1', shop.mode, shop.store, shop.product, key].join('|'));
+}
+function checkoutHash(shop, reference) {
+  return digest(['body-lookup-v1', shop.mode, shop.store, shop.product, reference].join('|'));
 }
 async function limitedText(req, max) {
   if (!req.body || Number(req.headers.get('Content-Length')) > max) return null;
@@ -73,27 +82,30 @@ export function allowedCashier(url, slug, session) {
   );
 }
 export async function startCashier(shop, site, key, lang, http = fetch) {
-  // 收銀商只收到本機查找用的短尾碼。完整取件碼不放進網址或提供給第三方。
+  // 回跳只攜帶本機查找用的短尾碼。完整取件碼、照片和穿搭選項都不提供給收銀商。
   const suffix = (lang === 'zh' ? '/zh' : '') + '/style-pack/#return=' + key.slice(-12);
-  const data = {
+  const reference = await referenceFor(shop, key);
+  const body = JSON.stringify({
     productId: shop.product,
     currency: OFFER.currency,
     language: lang === 'zh' ? 'zh-Hant-TW' : 'en',
     allowPromotionCodes: false,
     successUrl: site + suffix,
-  };
-  // 價格由在 Waffo 發布的單次數位商品決定。Store Slug 不接受價格、客戶代碼或任意 metadata。
-  const r = await http('https://api.waffo.ai/v1/actions/checkout/create-session', {
+    orderMerchantExternalId: reference,
+    metadata: { bodyReference: reference },
+  });
+  // 公開店名建單會忽略商戶編號。只使用已簽名的精確請求內容，不退回匿名建單。
+  const headers = await checkoutHeaders(shop.credentials, body);
+  const r = await http('https://api.waffo.ai' + checkoutPath, {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
-      'X-Store-Slug': shop.slug,
-      'X-Environment': shop.mode,
-      'X-Idempotency-Key': await digest('body-session|' + shop.mode + '|' + shop.product + '|' + key),
+      ...headers,
+      'X-Idempotency-Key': await digest('body-session-v1|' + reference),
     },
     // Cloudflare 的部分相容日期不支援 redirect: error。保留原回應並用下方 !ok 拒絕重新導向。
     redirect: 'manual',
-    body: JSON.stringify(data),
+    body,
     signal: AbortSignal.timeout(14000),
   });
   if (!r.ok || (r.headers.get('X-Waffo-Environment') && r.headers.get('X-Waffo-Environment') !== shop.mode))
@@ -119,7 +131,7 @@ async function throttle(req, shop, now, action, limit) {
     .run();
   return result.meta.changes === 1;
 }
-const orderQuery = `SELECT c.session_id,c.cashier_brand,c.expires_at,c.choices,c.language,c.opened_at,s.expired,
+const orderQuery = `SELECT c.session_id,c.cashier_brand,c.expires_at,c.choices,c.language,c.opened_at,s.expired,s.order_id,
   o.paid_at,o.reversed_at,o.currency,o.paid_cents,o.product_id AS paid_product
   FROM outfit_checkout c
   LEFT JOIN outfit_session s ON s.mode=c.mode AND s.store_id=c.store_id AND s.session_id=c.session_id
@@ -127,6 +139,9 @@ const orderQuery = `SELECT c.session_id,c.cashier_brand,c.expires_at,c.choices,c
   WHERE c.access_hash=? AND c.mode=? AND c.store_id=? AND c.product_id=?`;
 function getOrder(shop, hash) {
   return shop.db.prepare(orderQuery).bind(hash, shop.mode, shop.store, shop.product).first();
+}
+function legacyHash(shop, key) {
+  return digest('pack|' + shop.mode + '|' + key);
 }
 function stateOf(row, shop, now) {
   if (!row) return 'missing';
@@ -141,8 +156,13 @@ function stateOf(row, shop, now) {
   if (row.expired || row.expires_at < now) return 'expired';
   return 'pending';
 }
-async function status(shop, hash, now, language) {
-  const row = await getOrder(shop, hash);
+async function status(shop, hash, now, language, key) {
+  let row = await getOrder(shop, hash);
+  if (!row) {
+    // 舊版取件碼仍能查到已交付的訂單，舊摘要不作為新訂單的關聯依據。
+    hash = await legacyHash(shop, key);
+    row = await getOrder(shop, hash);
+  }
   const state = stateOf(row, shop, now);
   if (state !== 'paid') return answer(state === 'missing' ? 404 : 200, state);
   const plan = personalPlan(JSON.parse(row.choices), language || row.language);
@@ -166,6 +186,9 @@ async function checkout(shop, input, hash, site, now, http) {
       return answer(409, state);
     if (saved.session_id) return resumeCheckout(saved, shop);
   } else {
+    // 舊版已用過的取件碼只供查詢。不能因摘要格式更新再次收款，或重開未帶編號的會話。
+    const previous = await getOrder(shop, await legacyHash(shop, input.key));
+    if (previous) return answer(409, stateOf(previous, shop, now));
     const created = await shop.db
       .prepare(
         `INSERT OR IGNORE INTO outfit_checkout
@@ -250,21 +273,45 @@ export async function applyEvent(shop, ev, now) {
   const unique =
     ' WHERE NOT EXISTS (SELECT 1 FROM outfit_notice WHERE mode=? AND store_id=? AND event_type=? AND event_id=?) ';
   const add = (insert, values, conflict) => db.prepare(insert + unique + conflict).bind(...values, ...identity);
-  let action;
+  const link = (session, expired) =>
+    add(
+      'INSERT INTO outfit_session(mode,store_id,session_id,order_id,expired) SELECT ?,?,?,?,?',
+      [mode, store, session, expired ? null : order, expired ? 1 : 0],
+      `ON CONFLICT(mode,store_id,session_id) DO UPDATE SET order_id=excluded.order_id,expired=0
+        WHERE outfit_session.order_id IS NULL AND excluded.order_id IS NOT NULL`,
+    );
+  let action, association;
   if (type.startsWith('checkout.')) {
     if (!validId(data.sessionId, 'cs_') || id !== data.sessionId) return answer(400, 'invalid');
     const expired = type === 'checkout.expired';
     if (data.status !== (expired ? 'expired' : 'completed')) return answer(400, 'invalid');
     // 只有這個商店的自家會話能和付款事件配對。無效或過期事件不覆寫已成功的關聯。
-    action = add(
-      'INSERT INTO outfit_session(mode,store_id,session_id,order_id,expired) SELECT ?,?,?,?,?',
-      [mode, store, data.sessionId, expired ? null : order, expired ? 1 : 0],
-      `ON CONFLICT(mode,store_id,session_id) DO UPDATE SET order_id=excluded.order_id,expired=0
-        WHERE outfit_session.order_id IS NULL AND excluded.order_id IS NOT NULL`,
-    );
+    action = link(data.sessionId, expired);
   } else if (type === 'order.completed') {
     const cents = confirmedPrice(data, shop);
     if (!cents) return answer(422, 'review');
+    // Waffo 可能只發送付款通知。已驗章的商戶編號可以直接找到本站建立的會話。
+    const external = data.orderMerchantExternalId;
+    const copied = data.orderMetadata?.bodyReference;
+    const reference = external ?? copied;
+    if (reference != null) {
+      if (
+        typeof reference !== 'string' ||
+        !/^bst1_[0-9a-f]{64}$/.test(reference) ||
+        (copied != null && copied !== reference)
+      )
+        return answer(422, 'review');
+      const row = await getOrder(shop, await checkoutHash(shop, reference));
+      if (!row) return answer(422, 'review');
+      if (!row.session_id) return answer(503, 'pending');
+      if (row.order_id && row.order_id !== order) return answer(409, 'review');
+      const assigned = await db
+        .prepare('SELECT session_id FROM outfit_session WHERE mode=? AND store_id=? AND order_id=?')
+        .bind(mode, store, order)
+        .first();
+      if (assigned && assigned.session_id !== row.session_id) return answer(409, 'review');
+      association = link(row.session_id, false);
+    }
     action = add(
       'INSERT INTO outfit_order(mode,store_id,order_id,product_id,paid_at,paid_cents,currency) SELECT ?,?,?,?,?,?,?',
       [mode, store, order, shop.product, now, cents, OFFER.currency],
@@ -283,7 +330,8 @@ export async function applyEvent(shop, ev, now) {
       'INSERT OR IGNORE INTO outfit_notice(mode,store_id,event_type,event_id,received_at) VALUES(?,?,?,?,?)',
     )
     .bind(...identity, now);
-  await db.batch([action, mark]);
+  // 金額、會話配對與通知去重一起提交。缺少商戶編號的舊單仍需獨立會話通知。
+  await db.batch(association ? [action, association, mark] : [action, mark]);
   return answer(200, 'received');
 }
 
@@ -298,7 +346,7 @@ export async function styleRequest(request, env, http = fetch) {
     ((local && shop.mode === 'test') || (!local && url.origin === env.BODY_ORIGIN && shop.mode === 'prod'));
   if (path === '/api/style/config' && request.method === 'GET') {
     let ready = false;
-    if (active && shop.enabled)
+    if (active && shop.enabled && await merchantCredentials(env))
       try {
         const ok = await shop.db
           .prepare(
@@ -347,12 +395,15 @@ export async function styleRequest(request, env, http = fetch) {
       return answer(400, 'invalid');
     if (!(await throttle(request, shop, now, action, action === 'checkout' ? 12 : 350)))
       return answer(429, 'limited');
-    const hash = await digest('pack|' + shop.mode + '|' + input.key);
-    if (action === 'status') return await status(shop, hash, now, input.lang);
+    const hash = await checkoutHash(shop, await referenceFor(shop, input.key));
+    if (action === 'status') return await status(shop, hash, now, input.lang, input.key);
     if (!shop.enabled) return answer(503, 'unavailable');
+    shop.credentials = await merchantCredentials(env);
+    if (!shop.credentials) return answer(503, 'unavailable');
     if (action === 'resume') {
-      const row = await getOrder(shop, hash),
-        state = stateOf(row, shop, now);
+      const row = await getOrder(shop, hash);
+      if (!row) return answer(409, stateOf(await getOrder(shop, await legacyHash(shop, input.key)), shop, now));
+      const state = stateOf(row, shop, now);
       return state === 'pending' && row.session_id ? resumeCheckout(row, shop) : answer(409, state);
     }
     // 只清理已失效的限流計數。訂單與退款的冪等記錄不因新結帳被刪除。
