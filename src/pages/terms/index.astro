@@ -2,19 +2,24 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SUPPORT_EMAIL } from '../../lib/site-config';
 ---
-<BaseLayout langs={['en', 'zh']} title="Terms" description="Terms of use for bodyshapetest.org." lang="en" noindex>
+<BaseLayout langs={['en', 'zh']} title="Terms of use" description="BodyShapeTest terms for free styling tools, outfit card purchases, delivery, refunds, service limits and responsible use." lang="en" noindex>
   <h1>Terms of use</h1>
-  <p>The calculators and articles on this site are provided free, for styling reference and general interest. A body shape label describes a relationship between circumferences under published rules; it is not medical, nutritional or health advice, and no result here should be used to make health decisions. The waist-to-hip percentile describes where a ratio sits among a measured sample and is not a diagnosis.</p>
-  <p>The rules and figures are reproduced from the sources cited on each page in good faith; errors may exist, and the site may change or withdraw content at any time. Nothing on this site is a warranty of accuracy.</p>
+  <p>BodyShapeTest provides free body shape calculators, articles and outfit previews. You can also buy <a href="/style-pack/">personal outfit cards</a>. No account is required.</p>
   <h2>Personal outfit cards</h2>
   <p>When checkout is open, one digital pack costs US$4.90 plus any tax shown by Waffo before payment. The price covers three illustrated cards for one set of choices. There is no subscription or physical delivery. The suggestions use styling rules and cannot guarantee how clothing will fit.</p>
   <h3>Payment and delivery</h3>
   <p>You can close checkout before confirming payment. There is no renewal to cancel. After payment, return to the same browser to <a href="/style-pack/#recover">retrieve your cards</a>. Download a copy and save your private access code if you want to open the cards on another device.</p>
-  <h3>Missing cards, duplicate charges and refunds</h3>
+  <h3 id="refunds">Missing cards, duplicate charges and refunds</h3>
   <p>If you were charged and the cards have not appeared, check the payment status before trying again. For delivery help, a duplicate charge or a refund request, email us with the Waffo receipt ID. Leave out your card details and access code. We will check the order and help with delivery or a refund. Online retrieval may stop after a refund or during a payment dispute.</p>
-  <h3>Using access codes</h3>
-  <p>No account is required. Keep your code private. Do not try to open someone else’s order or automate repeated requests. The service may temporarily limit checkout or retrieval requests to prevent abuse.</p>
-  <p>Content may be quoted with a link to the source page. Systematic copying is not permitted.</p>
-  <p>Contact us at <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>
+  <h2 id="disclaimer">Disclaimer and limits of liability</h2>
+  <p>Calculations, size estimates, articles, virtual try-ons and outfit cards are for styling reference only. Body shape labels describe proportions, and waist-to-hip percentiles compare a ratio with a sample. These results do not provide a diagnosis or medical, nutritional or other health advice. Do not use them to make health decisions.</p>
+  <p>We use the sources cited on each page and our own styling rules. We may update or remove site content at any time. Results depend on your measurements, photos and selections. We do not guarantee the accuracy or completeness of the content, or that a garment will fit as shown. Check the seller’s measurements before ordering clothes.</p>
+  <p>We cannot guarantee uninterrupted or error-free service. Maintenance, outages or network problems may delay checkout or access to your cards. If a payment went through, do not pay again. Use the <a href="#refunds">delivery and refund process</a> above. Nothing in these terms limits our liability or your consumer rights where the law does not allow such a limit.</p>
+  <h2 id="acceptable-use">User responsibilities and consequences of violations</h2>
+  <p>Keep your private access code safe. Use only your own photos or images you have permission to use. Do not use another person’s photo without their consent. The fitting room overlays a garment on an image in your browser. The outfit cards use preset rules and illustrations.</p>
+  <p>Do not use someone else’s order number or access code, impersonate another buyer, bypass payment or access controls, or disrupt the service with automated or repeated requests. You may quote content with a link to the source page. Systematic copying is prohibited.</p>
+  <p>If you break these rules, we may reject the requests, limit their frequency or temporarily suspend access to checkout or card retrieval to stop the abuse. If you believe a restriction was applied in error, contact support for review. For a paid order, include only the Waffo receipt ID as proof of payment. Never send your card details or private access code.</p>
+  <h2 id="contact">Contact and reporting</h2>
+  <p>For support or to report misuse, email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. See our <a href="/privacy/">privacy policy</a> for how we handle your information.</p>
   <p class="muted">Last updated 2026-12-20.</p>
 </BaseLayout>
