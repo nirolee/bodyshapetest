@@ -502,6 +502,26 @@ test('通知只認相同環境、時效內、內容完全一致的簽章', async
   assert.equal(await check(msg, head + ',v1=invalid'), null);
   assert.equal(await parseNotice(msg, head, 'test', t), null);
 });
+test('回應帶有失效或損壞的期限時，不重開或延長收銀會話', async () => {
+  const h = harness();
+  const cashier = (expiresAt) => async () => Response.json({
+    data: { sessionId: session, checkoutUrl: h.cashier, expiresAt },
+  }, { headers: { 'X-Waffo-Environment': 'prod' } });
+  assert.equal((await h.api('checkout', buyer, cashier('not-a-date'))).state, 'unavailable');
+  assert.equal(h.db.sqlite.prepare('SELECT count(session_id) n FROM outfit_checkout').get().n, 0);
+  const past = Date.now() - 120000;
+  assert.deepEqual(await h.api('checkout', buyer, cashier(new Date(past).toISOString())), {
+    code: 409, state: 'expired',
+  });
+  assert.equal((await h.api('checkout', buyer)).state, 'expired');
+  assert.equal((await h.api('resume', probe)).state, 'expired');
+  assert.equal(h.db.sqlite.prepare('SELECT expires_at FROM outfit_checkout').get().expires_at, past);
+  assert.equal(h.calls.length, 0);
+  await h.completed();
+  await h.paid();
+  assert.equal((await h.api('status', probe)).state, 'paid');
+});
+
 test('收銀回應若要轉往其他站點就停止，所有會話都未綁定', async () => {
   const h = harness();
   const result = await h.api('checkout', buyer, async () => Response.redirect('https://other.example'));

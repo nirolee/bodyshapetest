@@ -153,7 +153,7 @@ function stateOf(row, shop, now) {
     row.paid_cents >= OFFER.cents
   )
     return 'paid';
-  if (row.expired || row.expires_at < now) return 'expired';
+  if (row.expired || row.expires_at <= now) return 'expired';
   return 'pending';
 }
 async function status(shop, hash, now, language, key) {
@@ -205,7 +205,11 @@ async function checkout(shop, input, hash, site, now, http) {
   } catch {
     return answer(503, 'unavailable');
   }
-  const expiry = Date.parse(session.expiresAt);
+  // 重試會收到相同的會話。不能把已失效的連結當成又有 24 小時的全新會話。
+  const expiry = session.expiresAt == null
+    ? (saved?.expires_at ?? now + 86400000)
+    : Date.parse(session.expiresAt);
+  if (!Number.isFinite(expiry)) return answer(503, 'unavailable');
   const recorded = await shop.db
     .prepare(
       `UPDATE outfit_checkout SET session_id=?,cashier_brand=?,expires_at=?
@@ -214,7 +218,7 @@ async function checkout(shop, input, hash, site, now, http) {
     .bind(
       session.sessionId,
       session.checkoutUrl.startsWith('https://pancake.') ? 'pancake' : 'checkout',
-      Number.isFinite(expiry) && expiry > now ? expiry : now + 86400000,
+      expiry,
       hash,
       shop.mode,
       shop.store,
@@ -222,6 +226,7 @@ async function checkout(shop, input, hash, site, now, http) {
     )
     .run();
   if (recorded.meta.changes !== 1) return answer(409, 'pending');
+  if (expiry <= Date.now()) return answer(409, 'expired');
   return answer(200, 'checkout', { url: session.checkoutUrl });
 }
 
