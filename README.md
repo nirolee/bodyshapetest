@@ -97,7 +97,7 @@ that field; changing units clears the old result and requires recalculation.
 - `src/lib/studio/pack-options.js` 集中定义商品、价格和允许的选项。示例在构建时生成，个人搭配只由 `server/personal-plan.js` 在订单通过校验后生成。
 - `functions/api/style/[action].js` 处理 `/api/style/*`。其他路径继续用 Astro 输出的静态文件。普通 `astro preview` 不提供付款接口，页面保留免费体验。
 - 专用 D1 绑定为 `BODY_ORDERS`，数据库名为 `bodyshapetest-orders`。按项目 `migrations/` 顺序迁移。生产连接必须只绑定这一个订单库。预览不绑定正式库。不要复用其他网站的商品、订单库或密钥。
-- 正式变量为 `BODY_ENVIRONMENT=prod`、`BODY_ORIGIN=https://bodyshapetest.org`、`BODY_STORE_ID`、`BODY_STORE_SLUG` 和 `BODY_PRODUCT_ID`。最后三项从商户后台核对。通过公开店铺标识建立托管收银会话，不需要在站点存储商户私钥。商品 metadata 的 sku 须与代码的 OFFER.key 对应。定价为 USD 4.90，关闭优惠码。
+- 正式变量为 `BODY_ENVIRONMENT=prod`、`BODY_ORIGIN=https://bodyshapetest.org`、`BODY_STORE_ID`、`BODY_STORE_SLUG` 和 `BODY_PRODUCT_ID`。最后三项从商户后台核对。正式建单需签名。在 Cloudflare Pages 的 Production 环境中以加密密钥保存本站的 `BODY_WAFFO_MERCHANT_ID` 和 `BODY_WAFFO_PRIVATE_KEY`（PKCS#8）。只供服务端使用，勿写入仓库、构建日志或预览环境。缺少有效凭据时停止新建结账。商品 metadata 的 sku 须与代码的 OFFER.key 对应。定价为 USD 4.90，关闭优惠码。
 - 正式回调为 `https://bodyshapetest.org/api/style/webhook`，测试回调为同域 `/api/style/webhook-test`。使用 HTTP Raw JSON，订阅 `checkout.completed`、`checkout.expired`、`order.completed`、`refund.succeeded` 和 `chargeback.filed`。验签使用各自环境的 Waffo 公开密钥，按原始请求体校验。正式开放前确认店铺通过审核、域名正确、正式价格与商品一致、通知可以到达。
 - 只有 `BODY_CHECKOUT=enabled` 且配置和迁移齐全时才接受新订单。设为 `off` 可暂停新结账，不切断已购取件和退款。暂停收款时保留原有绑定和商品标识。`GET /api/style/config` 只公开状态与标价。
 - 不以浏览器返回或客户端自称成功作为交付依据。会话通知和订单通知通过订单编号配对，同时校验店铺、环境、商品、金额、税额与付款状态。回调可重试和乱序，退款或拒付优先。勿在日志中记录原始通知、取件码、收银链接或顾客资料。

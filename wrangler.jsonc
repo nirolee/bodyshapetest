@@ -16,7 +16,7 @@
         "BODY_PRODUCT_ID": "PROD_7dCUxBbPvmtLnOkH67bsyR",
         "BODY_ORIGIN": "https://bodyshapetest.org",
         "BODY_ENVIRONMENT": "prod",
-        "BODY_CHECKOUT": "off"
+        "BODY_CHECKOUT": "enabled"
       },
       "d1_databases": [
         {
