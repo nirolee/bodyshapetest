@@ -1,4 +1,5 @@
 ---
+import GuideIntro from '../../components/GuideIntro.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RatioCalculator from '../../components/RatioCalculator.astro';
 import References from '../../components/References.astro';
@@ -17,8 +18,9 @@ const jsonLd = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
 const rowsF = [10, 25, 50, 75, 90].map((q) => [`${q}th`, pct.whr.female[q - 1].toFixed(2), pct.whr.male[q - 1].toFixed(2)]);
 ---
 <BaseLayout langs={['en', 'zh']} title={title} description={description} jsonLd={jsonLd} lang="en" bleed>
-  <section class="band dark tight"><div class="wrap prose"><span class="eyebrow">Free · Nothing uploaded</span><h1>Waist-to-hip ratio calculator</h1><p class="lead" style="margin-top:14px">Waist divided by hips, placed against the same ratio for {(pct.n.female + pct.n.male).toLocaleString()} adults measured by trained staff in a US national health survey. You get a percentile, which is a position, not a grade.</p></div></section>
-  <section class="band"><div class="wrap"><RatioCalculator mode="whr" /></div></section>
+  <GuideIntro kind="ratio" lang="en" title="Waist-to-hip ratio calculator" eyebrow="Free · Nothing uploaded" lead={`Divide waist by hips and compare your ratio with ${(pct.n.female + pct.n.male).toLocaleString()} adults in a US survey. Your percentile shows where you fall in the group.`}>
+    <RatioCalculator mode="whr" lang="en" />
+  </GuideIntro>
   <section class="band warm"><div class="wrap prose">
     <h2>What the measured adults look like</h2>
     <table class="gt"><thead><tr><th>Percentile</th><th>Women (n = {pct.n.female.toLocaleString()})</th><th>Men (n = {pct.n.male.toLocaleString()})</th></tr></thead><tbody>{rowsF.map(([p, f, m]) => <tr><td class="k">{p}</td><td>{f}</td><td>{m}</td></tr>)}</tbody></table>

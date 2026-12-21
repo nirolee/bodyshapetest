@@ -8,7 +8,7 @@ export default {
   "layout": {
    "eyebrow": "Shapes",
    "h1": "The body shapes",
-   "lead": "Everyday language has five body shapes; the FFIT rules this site runs have nine. The five are families, and each maps onto one or more of the nine. This page lists them with the rule in numbers and links to the full page for each, plus the three comparison pages for the boundaries people most often sit on.",
+   "lead": "Explore five familiar body shapes and see how each maps to the nine FFIT results. Pick a shape or compare the measurements below.",
    "ctaHead": "Not sure which family you are?",
    "ctaNote": "The calculator gives the FFIT shape, the rule that fired and how close you are to the next one. Nothing is uploaded.",
    "updated": "2026-09-15"
@@ -115,7 +115,7 @@ export default {
   "layout": {
    "eyebrow": "身材",
    "h1": "身材類型",
-   "lead": "日常用語有五種身材；本網站採用的 FFIT 規則則有九種。這五種是家族分類，每一種對應九種中的一種或多種。本頁列出各類的數值規則與各自的完整頁面連結，另附人們最常處於界線上的三個比較頁面。",
+   "lead": "常見的五種身形，對應 FFIT 的九種判定結果。選一種身形看細節，或往下對照三圍差距。",
    "ctaHead": "不確定自己屬於哪個家族？",
    "ctaNote": "計算機會顯示 FFIT 身材、觸發的規則，以及你距離下一種類型有多接近。不會上傳任何資料。",
    "updated": "2026-09-15"

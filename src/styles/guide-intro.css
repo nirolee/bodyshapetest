@@ -1,0 +1,115 @@
+/* 仅针对三个导航入口；沿用首页的画幅、纸色和强调色。 */
+main:has(> .guide-intro) {
+  --ink: #202e29;
+  --ink-2: #42554c;
+  --ink-3: #56665d;
+  --paper-warm: #f5f5ee;
+  --line: #d2d8cc;
+  --accent: #174638;
+  --accent-hi: #10372b;
+  --accent-wash: #eef3ec;
+  --clay: #963a27;
+  accent-color: var(--accent);
+}
+.guide-intro { background:#fcfbf7; }
+.gi-grid {
+  margin: auto;
+  width: min(1120px, calc(100% - 72px));
+  padding: 42px 0 44px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(390px,1fr);
+  grid-template-areas: "art intro" "art tools";
+  grid-template-rows:auto 1fr;
+  gap: 20px clamp(34px,5.2vw,76px);
+}
+.gi-heading {grid-area:intro}
+.gi-tag {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--clay);
+  font:600 12px/1.6 var(--sans);
+  letter-spacing:.07em;
+  text-transform:uppercase;
+}
+.gi-tag::before {content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.gi-heading h1 {
+  font-size:clamp(34px,3.1vw,46px);
+  font-weight:700;
+  line-height:1.22;
+  letter-spacing:-.028em;
+  text-wrap:balance;
+  margin:9px 0 11px;
+}
+.gi-heading p,.gi-example p {margin:0;line-height:1.62;color:var(--ink-3)}
+.gi-art {
+  grid-area:art;
+  align-self:start;
+  overflow:hidden;
+  border-radius:6px;
+  margin:0;
+  color:var(--ink);
+  background:linear-gradient(125deg,#f2eee5,#e5e9df);
+}
+.gi-art svg {display:block;margin:auto}
+.gi-art figcaption {font-size:14px;line-height:1.45;text-align:center;padding:10px 6px 15px}
+.gi-pair {display:grid;grid-template-columns:1fr 1fr}
+.gi-pair figure {position:relative;margin:0;background:#eeece4}
+.gi-pair figure + figure {background:#e5e8de;border-left:2px solid #fcfbf7}
+.gi-pair figure span {position:absolute;left:14px;top:9px;font:italic 22px var(--serif);color:#716959}
+.gi-pair svg {height:clamp(330px,34vw,440px);width:100%;padding-top:8px}
+.gi-measure > svg {width:100%;max-height:430px}
+.gi-measure figcaption {border-top:1px solid #c8cabc;background:#f0ede4;padding:14px;font-weight:600}
+.gi-tools {grid-area:tools;min-width:0}
+.gi-tools nav {margin-top:20px}
+.gi-tools nav,.gi-actions {display:flex;gap:10px;flex-wrap:wrap}
+.gi-tools nav a,.gi-actions a {
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-size:15px;font-weight:600;line-height:1.35;text-decoration:none;
+  padding:9px 17px;min-height:44px;border-radius:24px;border:1px solid var(--line);background:white;
+}
+html:lang(zh) .gi-tools nav a {padding-inline:11px;gap:6px}
+.gi-tools nav span {color:var(--clay)}
+.gi-actions {margin-top:24px}
+.gi-actions a {flex:1;min-height:50px;border-radius:6px;border-color:var(--accent)}
+.gi-tools nav a:hover,.gi-actions a:hover {background:#e5eee5}
+.gi-actions a:first-child,.guide-intro ~ .band .bsc-form button[type=submit],.gi-tools .btn[type=submit] {
+  background:var(--accent);color:white;border-color:var(--accent);border-radius:6px;
+}
+.gi-tools .btn[type=submit] {min-height:50px;padding:10px 22px}
+.gi-actions a:first-child:hover,.gi-tools .btn[type=submit]:hover {background:var(--accent-hi)}
+.gi-tools .btn-row {margin-bottom:0}
+.gi-example {border-left:3px solid var(--clay);padding-left:16px}
+.gi-example strong {font:700 20px/1.4 var(--serif);color:#733827}
+.gi-example p {font-size:15px;margin-top:5px}
+.guide-intro ~ .band {padding-block:clamp(32px,4vw,56px);scroll-margin-top:65px}
+.guide-intro ~ .band .prose {max-width:904px}
+.guide-intro ~ .band h2 {font-weight:700;font-size:clamp(24px,2.35vw,32px);line-height:1.35;text-wrap:balance}
+.guide-intro ~ .band .prose > h2:first-child {margin-top:0}
+.guide-intro ~ .band .eyebrow + h2 {margin-top:0}
+.guide-intro ~ .band .eyebrow {color:var(--clay)}
+.guide-intro ~ .band .gt {width:100%;border-collapse:collapse;margin:16px 0 24px;background:#fff}
+.guide-intro ~ .band .gt :is(th,td) {padding:13px 14px;text-align:left;border:0;border-bottom:1px solid var(--line);line-height:1.65}
+.guide-intro ~ .band .gt th {background:var(--accent);color:white;font-size:14px}
+.guide-intro ~ .band .gt tbody tr:nth-child(even) {background:#f5f6f0}
+.guide-intro ~ .band .gt td:first-child {font-weight:600}
+@media(max-width:860px) {
+  .gi-grid {
+    width:min(600px,calc(100% - 36px));padding:26px 0 32px;
+    grid-template-columns:100%;grid-template-areas:"intro" "art" "tools";gap:18px;
+  }
+  .gi-heading h1 {font-size:clamp(28px,7.7vw,36px)}
+  .gi-heading p {font-size:15px}
+  .gi-pair svg {height:clamp(210px,62vw,320px)}
+  .gi-art figcaption {font-size:13px;padding:7px 5px 11px}
+  .gi-measure > svg {height:clamp(228px,67vw,310px)}
+  .gi-tools nav {margin-top:14px}
+  .gi-tools nav a {padding:8px 12px;font-size:14px}
+  .gi-tools nav a span {display:none}
+  .gi-actions {margin-top:18px}
+  .gi-actions a {padding:9px 10px;font-size:14px}
+  .guide-intro ~ .band .gt :is(th,td) {font-size:13px;padding:10px 8px}
+  .gi-tools .bsc-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .gi-tools .bsc-units {gap:8px 16px}
+}
+@media print { .gi-grid {display:block} .gi-art,.gi-actions,.gi-tools nav {display:none} }

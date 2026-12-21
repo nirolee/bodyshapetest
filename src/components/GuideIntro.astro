@@ -1,0 +1,89 @@
+---
+import { fashion } from '../lib/studio/figure.js';
+import { GROUPS, GROUPS_ZH } from '../lib/shapes.js';
+import { localePath, type Lang } from '../i18n';
+import '../styles/guide-intro.css';
+
+interface Props {
+  lang: Lang;
+  kind: 'shapes' | 'method' | 'ratio';
+  title: string;
+  eyebrow: string;
+  lead: string;
+}
+const { lang, kind, title, eyebrow, lead } = Astro.props;
+const t = (zh: string, en: string) => lang === 'zh' ? zh : en;
+const groups = Object.keys(GROUPS) as (keyof typeof GROUPS)[];
+const marks = [
+  { y: 116, name: t('胸圍','Bust'), value: 92 },
+  { y: 172, name: t('腰圍','Waist'), value: 72 },
+  { y: 215, name: t('臀圍','Hips'), value: 96 },
+].filter(mark => kind === 'method' || mark.y !== 116);
+const outfits = [
+  { piece: 0, how: 'loose', label: t('襯衫自然垂放','Shirt untucked') },
+  { piece: 2, how: 'full', label: t('上衣紮入裙頭','Top tucked into a skirt') },
+];
+---
+<section class="guide-intro" data-view={kind} aria-labelledby="guide-heading">
+  <div class="gi-grid">
+    <div class="gi-heading">
+      <span class="gi-tag">{eyebrow}</span>
+      <h1 id="guide-heading">{title}</h1>
+      <p>{lead}</p>
+    </div>
+    {kind === 'shapes' ? (
+      <div class="gi-art gi-pair">
+        {outfits.map(({piece, how, label}, i) => (
+          <figure>
+            <span aria-hidden="true">{i ? 'B' : 'A'}</span>
+            <div set:html={fashion(piece,how,{id:'compare'+i, top:i?'tee':'shirt', guide:true})} />
+            <figcaption>{label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    ) : (
+      <figure class="gi-art gi-measure">
+        <svg viewBox="0 0 400 340" role="img" aria-label={t('示意量測位置，數字為範例','Measurement locations with example values')}>
+          <g transform="translate(26 0)" set:html={fashion(0,'full',{id:'guide-model',top:'tee'})}/>
+          {marks.map(({y,name,value}) => (
+            <g>
+              <path d={`M69 ${y} H267`} stroke="#fff" stroke-width="4"/>
+              <path d={`M69 ${y} H267`} stroke="#a94329" stroke-dasharray="4 4" stroke-width="1.8"/>
+              <circle cx="69" cy={y} r="3.6" fill="#a94329"/>
+              <circle cx="267" cy={y} r="3.6" fill="#a94329"/>
+              <text x="279" y={y-4} font-size="13" fill="#803e2c" font-weight="600">{name}</text>
+              <text x="279" y={y+15} font-size="16" fill="#174638" font-weight="700">{value} cm</text>
+            </g>
+          ))}
+        </svg>
+        <figcaption>{kind === 'ratio' ? t('範例　72 ÷ 96 = 0.75','Example · 72 ÷ 96 = 0.75') : t('三圍量測示意 · 範例數值','Where to measure · Example values')}</figcaption>
+      </figure>
+    )}
+    <div class="gi-tools">
+      {kind === 'shapes' && (
+        <div class="gi-example">
+          <strong>{t('同一個人，兩種腰線','One figure, two waistlines')}</strong>
+          <p>{t('圖 A 的襯衫蓋住腰頭，圖 B 把上衣紮進裙子。衣襬位置改變了視覺比例，量出的三圍仍然相同。','The shirt covers the waistband in A. Tucking it into the skirt in B brings the waist into view. The measurements stay the same.')}</p>
+        </div>
+      )}
+      {kind === 'shapes' && (
+        <nav aria-label={t('五種身形指南','Five body shape guides')}>
+          {groups.map(key => <a href={localePath(lang, '/shapes/'+key+'/')}>{lang === 'zh' ? GROUPS_ZH[key] : GROUPS[key].name} <span aria-hidden="true">↗</span></a>)}
+        </nav>
+      )}
+      {kind === 'method' && (
+        <div class="gi-example">
+          <strong>{t('先看圍度差','Start with the differences')}</strong>
+          <p>{t('以圖中數字為例，胸腰差為 20 公分，臀腰差為 24 公分。換算成英吋後，就能和下方規則逐一比對。','In this example the bust exceeds the waist by 20 cm and the hips exceed it by 24 cm. Convert each difference to inches to compare with the rules below.')}</p>
+        </div>
+      )}
+      {kind !== 'ratio' && (
+        <div class="gi-actions">
+          <a href="#guide-calculator">{t('用三圍算體型','Find my shape')}</a>
+          <a href="#guide-details">{kind === 'shapes' ? t('看九型對照表','Compare all nine shapes') : t('查看判定規則','See the rules')} ↓</a>
+        </div>
+      )}
+      <slot/>
+    </div>
+  </div>
+</section>

@@ -8,7 +8,7 @@ export default {
   "layout": {
    "eyebrow": "Methodology",
    "h1": "How the classification works",
-   "lead": "Every result the calculator shows can be traced to a rule printed on this page or to a public dataset named on it. This page sets out the rules and the order they are checked in, what the 2020 revision changed, how the stability note is computed and what its numbers mean, and what the percentiles compare against — including the places where this site’s method and the source data do not line up perfectly.",
+   "lead": "Follow a worked example, then check the FFIT rules, their order and how we calculate stability and percentiles.",
    "ctaHead": "Run it on your own numbers",
    "ctaNote": "The calculator shows the rule that fired and how far a single measurement is from changing the result. Measurements are processed in your browser and not sent to this site.",
    "updated": "2026-09-15"
@@ -181,7 +181,7 @@ export default {
   "layout": {
    "eyebrow": "方法論",
    "h1": "身材類型的判定方法",
-   "lead": "計算機顯示的每個結果，都可追溯至本頁列出的規則或其所標示的公開資料集。本頁說明這些規則及其檢查順序、2020 年修訂版的變更、穩定性提示的計算方式與數字含義，以及百分位數比較的基準——包括本網站的方法與來源資料未能完全吻合之處。",
+   "lead": "從一組三圍範例開始，了解 FFIT 規則的判定順序、結果穩定性，以及百分位的比較基準。",
    "ctaHead": "用自己的數據試算",
    "ctaNote": "計算機會顯示觸發的規則，以及單一測量值距離改變結果還差多少。測量值會在您的瀏覽器中處理，不會傳送至本網站。",
    "updated": "2026-09-15"
