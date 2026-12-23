@@ -1,32 +1,8 @@
 // 只在 Astro 的範例頁建置和已確認付款的 Functions 中執行。搭配文字不進入瀏覽器端的選款程式。
 import { labelFor, readChoices, shades } from '../src/lib/studio/pack-options.js';
 
-// 每個色組分別指定簡潔、休閒、晚餐的下身色和小配件色。
-const palettes = {
-  forest: ['stone', 'navy', 'cocoa', 'copper'],
-  sage: ['ink', 'cream', 'cocoa', 'pine'],
-  blue: ['stone', 'cream', 'ink', 'copper'],
-  sky: ['navy', 'stone', 'cocoa', 'ruby'],
-  brick: ['ink', 'navy', 'stone', 'cocoa'],
-  berry: ['navy', 'cream', 'ink', 'ruby'],
-  lilac: ['ink', 'navy', 'cream', 'plum'],
-  gold: ['navy', 'cream', 'cocoa', 'pine'],
-  cream: ['cocoa', 'navy', 'ink', 'ruby'],
-  ink: ['stone', 'navy', 'cream', 'copper'],
-  grey: ['navy', 'cream', 'ink', 'pine'],
-  sand: ['ink', 'cream', 'navy', 'pine'],
-};
-const tones = {
-  cream: ['#efe9d8', '暖白', 'Ivory'],
-  stone: ['#bcad99', '燕麥', 'Oat'],
-  cocoa: ['#664537', '可可棕', 'Cocoa'],
-  navy: ['#30445d', '海軍藍', 'Navy'],
-  ink: ['#34373d', '炭灰', 'Charcoal'],
-  copper: ['#b47951', '古銅', 'Copper'],
-  ruby: ['#7f303d', '酒紅', 'Wine'],
-  plum: ['#6b4b69', '梅紫', 'Plum'],
-  pine: ['#28594e', '深綠', 'Pine'],
-};
+import { palettes, tones } from '../src/lib/studio/work-look.js';
+import { focusNote, focusLabel } from '../src/lib/studio/style-focus.js';
 const cuts = {
   denim: [
     '直筒牛仔褲',
@@ -274,7 +250,8 @@ export function personalPlan(raw, lang) {
                   name('tone').toLowerCase() +
                   ' top.',
               ),
-      steps: [fabricNotes[i], hem[i], at(cut, 2), detail],
+      steps: [fabricNotes[i], hem[i], at(cut, 2),
+        s.focus ? detail + ' ' + focusLabel(s.focus,zh) + ' · ' + focusNote(s.focus,i,zh) : detail],
       swap,
       fit:
         at(fitting[i]) +

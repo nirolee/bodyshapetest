@@ -1,0 +1,19 @@
+.shape-pair {
+  margin: 18px 0 24px; padding: clamp(12px,2vw,22px);
+  display:grid; grid-template-columns:minmax(230px, 0.9fr) minmax(0,1.1fr);
+  gap:22px; align-items:center; background:#fcfaf4; color:#173d31;
+  border:1px solid #deded0; border-radius:12px;
+}
+.shape-pair .shape-figures {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.shape-pair figure {margin:0;background:#eeeae0;border-radius:6px;overflow:hidden;}
+.shape-pair figure:first-child {background:#e3ebe2}
+.shape-pair svg {display:block;width:100%;height:clamp(175px,24vw,260px)}
+.shape-pair figcaption {text-align:center;line-height:1.45;font-size:13px;padding:6px;color:#234b3d}
+.shape-pair h4 {margin:0;font:700 21px/1.4 var(--serif);color:#183d32}
+.shape-pair p {font-size:15px;margin:8px 0;line-height:1.6}
+.shape-pair small {display:block;line-height:1.5;font-size:13px;color:#5d665f}
+.shape-pair a.plan-link {display:block;background:#174638;color:white;text-decoration:none;padding:12px 14px;margin:14px 0 8px;text-align:center;border-radius:6px;font-weight:600;font-size:15px}
+.shape-pair a.plan-link:hover {background:#0b3226}
+.shape-pair .compare-link {display:inline-block;font-size:14px;margin-bottom:9px;color:#174638}
+@media(max-width:720px){.shape-pair{grid-template-columns:100%;gap:14px}.shape-pair svg{height:210px}}
+@media print{.shape-pair {display:none}}

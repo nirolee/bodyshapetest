@@ -512,3 +512,9 @@
     padding: 0;
   }
 }
+
+#sp-preview { border-left:3px solid #a64e34; padding:4px 14px; margin:16px 0; background:#f2f1e9; scroll-margin-top:100px; }
+#sp-preview strong { color:var(--pine); font-size:17px; }
+#sp-preview p { margin:5px 0; font-size:15px; line-height:1.5; }
+.sp-review { display:inline-block; padding:8px 0; text-underline-offset:4px; }
+@media (max-height:960px) { .sp .sp-prep {position:static;} }

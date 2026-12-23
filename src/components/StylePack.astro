@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { localePath, type Lang } from '../i18n';
 import { SUPPORT_EMAIL } from '../lib/site-config';
 import { OFFER, packOptions, samplePack, shades } from '../lib/studio/pack-options.js';
+import { focusOptions } from '../lib/studio/style-focus.js';
 import { personalPlan } from '../../server/personal-plan.js';
 import { flatLay, renderPlan } from '../lib/studio/pack-board.js';
 import '../styles/pack.css';
@@ -36,7 +37,7 @@ const groups=[
       <h1 id="sp-title">{t('一件上衣，','One top.')}<br />{t('從上班穿到聚餐。','Three ways to wear it.')}</h1>
       <p>{t('用你自己的上衣，搭出通勤、週末和聚餐三套造型。每張圖都附配色、穿法、缺件替代和試穿動作。','Build a work outfit, a weekend look and a dinner outfit around your top. Each illustrated card includes a palette, styling steps, swaps and a fit check.')}</p>
       <div class="sp-ctas">
-        <a class="sp-btn" href="#planner">{t('選我的上衣','Choose my top')}</a>
+        <a class="sp-btn" href="#planner">{t('免費試搭通勤裝','Preview my work look free')}</a>
         <a href="#sample" id="sp-open">{t('免費看完整範例','See all sample cards')}</a>
       </div>
       <p class="sp-price"><strong>{price}</strong> {t('一次買下三套，適用稅額另計，不訂閱。','for all three, plus applicable tax. No subscription.')}</p>
@@ -92,7 +93,12 @@ const groups=[
       <h2 id="sp-pick-title">{t('挑一件上衣','Pick a top')}</h2>
       <p>{t('選插圖就能開始。想看到自己的上衣，也可拍一張只有衣服的平鋪照，或從本機衣櫥挑選。','Start with an illustration, take a flat lay of the garment alone, or choose a saved top from this browser.')}</p>
       <div class="sp-easel" id="sp-easel" role="img" aria-label={t('上衣與第一套下裝示意圖','Illustration of your top and first bottom')}></div>
-      <p class="sp-selection" id="sp-picked" aria-live="polite"></p>
+      <p class="sp-selection" id="sp-picked"></p>
+      <div id="sp-preview" aria-live="polite" aria-atomic="true">
+        <strong>{t('免費試搭 · 通勤','Free preview · Work')}</strong>
+        <p id="sp-pieces"></p>
+        <p id="sp-tip"></p>
+      </div>
       <div class="sp-ctas" id="wardrobe">
         <button type="button" class="sp-alt" id="sp-upload">{t('拍照或選圖','Take or choose a photo')}</button>
         <input id="sp-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" hidden />
@@ -101,10 +107,14 @@ const groups=[
       </div>
       <div id="sp-tops" hidden></div>
       <p id="sp-image-note" class="sp-note" role="status"></p>
-      <p class="sp-note">{t('照片留在這個分頁，只用來預覽和估計顏色。搭配依照下方六項選擇產生，顏色可以手動修正。','Your photo stays in this tab for the preview and color estimate. We use your six choices to plan the looks. You can adjust the color.')}</p>
+      <p class="sp-note">{t('照片留在這個分頁，只用來預覽和估計顏色。搭配依照你確認的選項產生，顏色可以手動修正。','Your photo stays in this tab for the preview and color estimate. We use your selected options to plan the looks. You can adjust the color.')}</p>
     </div>
     <div class="sp-settings">
       <div class="sp-options" id="sp-choices">
+        <fieldset class="sp-set">
+          <legend>{t('穿搭重點，可更改','Styling focus · editable')}</legend>
+          {focusOptions.map(([value,cn,en])=><label><input type="radio" name="focus" value={value} checked={value==='auto'}/><span>{t(cn,en)}</span></label>)}
+        </fieldset>
         {groups.map(([group,label])=>
           <fieldset class:list={['sp-set',{'sp-tones':group==='tone'}]}>
             <legend>{label}{group==='tone'&&<span id="sp-tone-name"></span>}</legend>
@@ -118,9 +128,11 @@ const groups=[
       <div id="sp-buy-panel" class="sp-bill">
         <h3>{t('三張個人穿搭卡','Three personal outfit cards')} <strong>{price}</strong></h3>
         <p id="sp-summary"></p>
-        <p>{t('這一次的選擇會做成一組數位穿搭卡，可下載手機總覽圖。Waffo 結帳會列出適用稅額。付款確認後回到本站下載或列印，沒有續費或實體寄送。','Get the three cards and a phone-friendly outfit image. Waffo shows any tax at checkout. Return here to download or print after payment. No renewal or shipping.')}</p>
+        <a class="sp-review" href="#planner">{t('回看我的免費通勤搭配 ↑','Review my free work look ↑')}</a>
+        <p>{t('免費預覽一套。完整套組含通勤、週末、聚餐三張卡，每套都有配色、穿法、缺件替代與試穿檢查。','Preview one look free. Get work, weekend and dinner cards with color palettes, styling steps, swaps and fit checks.')}</p>
+        <p>{t('付款後可下載總覽圖和離線穿搭卡。一次付費，不續訂。適用稅額由 Waffo 另列。','Get the three cards and a phone-friendly outfit image. Waffo shows any tax at checkout. Return here to download or print after payment. No renewal or shipping.')}</p>
         <p id="sp-ready" class="sp-note" role="status">{t('範例與選搭免費。','Samples and outfit selection are free.')}</p>
-        <button type="button" class="sp-btn" id="sp-buy" hidden>{t('到 Waffo 結帳','Continue to Waffo')} · {price}</button>
+        <button type="button" class="sp-btn" id="sp-buy" hidden>{t('到 Waffo 購買三套穿搭','Get all three via Waffo')} · {price}</button>
         <p id="sp-error" role="alert"></p>
         <p class="sp-note"><a href={go('/terms/')}>{t('購買、交付與退款','Payment, delivery and refunds')}</a> · <a href={go('/privacy/')}>{t('隱私說明','Privacy')}</a></p>
       </div>

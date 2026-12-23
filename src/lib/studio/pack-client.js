@@ -1,3 +1,5 @@
+import { workLook } from './work-look.js';
+import { focusLabel } from './style-focus.js';
 import { OFFER, samplePack, readChoices, labelFor, shades, nearestShade } from './pack-options.js';
 import { flatLay, renderPlan, replaceTop } from './pack-board.js';
 import { readLocalImage } from './local-image.js';
@@ -167,15 +169,11 @@ export function startPack() {
   const choicesBox = el('choices');
   function syncChoices() {
     for (const input of choicesBox.querySelectorAll('input'))
-      input.checked = choices[input.name] === input.value;
+      input.checked = (input.name === 'focus' ? choices.focus || 'auto' : choices[input.name]) === input.value;
     const shade = shades.find(([id]) => id === choices.tone)[1];
-    const entry = {
-      kind: choices.piece,
-      casual: choices.shoes === 'sneakers',
-      coat: choices.layer === 'jacket',
-      base: { hex: choices.piece === 'denim' ? '#37526a' : '#aea292' },
-      accent: { hex: '#886a4f' },
-    };
+    const entry = workLook(choices,zh);
+    write('pieces',entry.pieces);
+    write('tip',entry.tips);
     el('easel').innerHTML = flatLay(entry, choices.top, shade, 'tryon');
     replaceTop(el('easel'), topPng);
     const label = (k) => labelFor(k, choices[k], zh);
@@ -189,6 +187,7 @@ export function startPack() {
         label('aim'),
         label('layer'),
         label('shoes'),
+        focusLabel(choices.focus || 'auto',zh),
       ].join(' · '),
     );
     display('clear', Boolean(topPng));
@@ -702,17 +701,19 @@ export function startPack() {
     if (!document.hidden && selected && !delivery.hidden && !currentPack && el('again').hidden === false)
       check(selected);
   });
+  const suggested = locationTag.match(/^#plan=(denim|wide|chinos|skirt)\.(waist|back|loose)\.(room|line|break)$/);
+  if (suggested) choices = readChoices({ ...choices, top:'shirt', tone:'cream',
+    piece:suggested[1], aim:suggested[2], focus:suggested[3] }) || choices;
   const inherited = locationTag.match(/^#choose=(denim|wide|chinos|skirt)\.(waist|back|loose)(\.shirt)?$/);
   if (inherited) choices = readChoices({
     ...choices, piece: inherited[1], aim: inherited[2], ...(inherited[3] ? { top: 'shirt', tone: 'cream' } : {}),
   }) || choices;
   syncChoices();
   historyButtons();
-  if (inherited) {
-    sample.open = true;
+  if (suggested || inherited) {
     el('carried').hidden = false;
-    history.replaceState(null, '', location.pathname + '#sample');
-    jump('sample');
+    history.replaceState(null, '', location.pathname + '#planner');
+    jump('planner');
   } else if (locationTag === '#wardrobe') {
     history.replaceState(null, '', location.pathname + '#planner');
     jump('planner');

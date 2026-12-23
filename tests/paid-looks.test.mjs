@@ -552,3 +552,19 @@ test('收銀回應若要轉往其他站點就停止，所有會話都未綁定',
   assert.equal(result.state, 'unavailable');
   assert.equal(h.db.sqlite.prepare('select count(session_id) n from outfit_checkout').get().n, 0);
 });
+
+test('穿搭重點只用於本站交付，不出現在 Waffo；付款前無法取得完整方案', async () => {
+  const h = harness();
+  const choices = {...samplePack,focus:'room'};
+  const receipt = await h.api('checkout',{...buyer,choices});
+  assert.equal(receipt.state,'checkout');
+  const gateway = JSON.parse(h.calls[0].init.body);
+  assert.doesNotMatch(h.calls[0].init.body, /focus|room|choices|waist|hips/);
+  assert.equal((await h.api('status',probe)).plan,undefined);
+  assert.equal((await h.api('checkout',{...buyer,choices:{...choices,focus:'line'}})).state,'pending');
+  assert.equal(h.calls.length,1);
+  await h.notice('order.completed',{...orderData,orderMerchantExternalId:gateway.orderMerchantExternalId});
+  const result=await h.api('status',probe);
+  assert.equal(result.state,'paid');
+  assert.deepEqual(result.plan,personalPlan(choices,'zh'));
+});

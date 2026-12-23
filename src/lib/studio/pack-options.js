@@ -1,4 +1,5 @@
 // 結帳與搭配只用明確列舉的選項。此處是收銀頁、服務端及預覽共同使用的定價。
+import { focusOptions } from './style-focus.js';
 export const OFFER = Object.freeze({ key: 'body-three-looks-v1', amount: '4.90', cents: 490, currency: 'USD' });
 export const shades = [
   ['forest', '#206254', '松綠', 'Forest'],
@@ -52,12 +53,17 @@ export const samplePack = Object.freeze({
 });
 const keys = Object.keys(packOptions);
 export function readChoices(input) {
-  if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).length !== keys.length)
+  if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).length !== keys.length + Number(Object.hasOwn(input,'focus')))
     return null;
   const out = {};
   for (const k of keys) {
     if (!Object.hasOwn(input, k) || !packOptions[k].some(([name]) => name === input[k])) return null;
     out[k] = input[k];
+  }
+  // Preserve old orders and their exact serialized six-field representation.
+  if (Object.hasOwn(input,'focus')) {
+    if (!focusOptions.some(([value])=>value===input.focus)) return null;
+    if (input.focus !== 'auto') out.focus=input.focus;
   }
   return out;
 }

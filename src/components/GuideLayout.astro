@@ -1,5 +1,6 @@
 ---
 // 指南共用的文章、範例、來源與計算工具。
+import { shapeBridge } from '../lib/studio/shape-bridge.js';
 import GuideIntro from './GuideIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BodyCalculator from './BodyCalculator.astro';
@@ -37,6 +38,7 @@ const isComparison=['/shapes/hourglass/','/pear-vs-rectangle/','/hourglass-vs-pe
 const modified=intro ? '2026-12-21' : isComparison || tool === 'men' ? '2026-12-20' : updated;
 const mensExample = tool === 'men' ? path.split('/').filter(Boolean).at(-1)?.replace('-', '_') : undefined;
 const isOutfit=path.endsWith('/outfits/');
+const outfitGroup = path.match(/^\/shapes\/(rectangle|inverted-triangle)\/outfits\/$/)?.[1];
 const measuring=path==='/how-to-measure/';
 const go=(href:string)=>localePath(lang,href);
 // 參考文獻按路徑查表（去掉 /zh 前綴，兩個語言共用同一份書目），頁面不必逐個傳參
@@ -60,6 +62,7 @@ const jsonLd = [
 
   <section class="band" id={intro ? "guide-details" : undefined}>
     <div class="wrap prose">
+      {outfitGroup && <div data-outfit-example set:html={shapeBridge(outfitGroup,zh,false,true)} />}
       <RuleExample lang={lang} />
       <slot />
       {Astro.url.pathname.endsWith('/how-to-measure/') && <MeasurementWorksheet lang={lang} />}
@@ -98,6 +101,15 @@ const jsonLd = [
     </div>
   </section>
 </BaseLayout>
+<script>
+  import { studioEvent } from '../lib/studio/events.js';
+  import { observeOffer } from '../lib/studio/lookbook.js';
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-outfit-example] a[data-plan-link]')) {
+    if (link.dataset.planLink) link.href = link.dataset.planLink;
+    observeOffer(link,'guide_preview_view');
+    link.addEventListener('click', () => studioEvent('guide_preview_open'));
+  }
+</script>
 <style>
   .guide-next{display:flex;gap:12px 26px;flex-wrap:wrap;margin-top:30px;padding:16px 0;border-top:1px solid var(--line)}
   .guide-next a{font-weight:600;color:#174638;text-decoration:underline;text-underline-offset:5px;font-size:16px;padding:8px 0}

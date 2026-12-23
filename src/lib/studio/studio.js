@@ -329,6 +329,11 @@ export function initStudio() {
     bits(group, (b, i) =>
       b.addEventListener('click', () => {
         state[key] = i;
+        // Remember explicit clothing selections for this page only.
+        if (!state.mens && host.dataset.mode === 'women') {
+          host.dataset[key] = String(i);
+          host.dispatchEvent(new Event('outfit-choice'));
+        }
         draw();
         track(key === 'piece' ? 'style_piece_change' : 'style_compare');
       }),
