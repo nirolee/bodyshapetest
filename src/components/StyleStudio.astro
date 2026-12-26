@@ -4,8 +4,9 @@ import { wardrobeWords, swatches } from '../lib/studio/looks.js';
 import '../styles/studio.css';
 import Lookbook from './Lookbook.astro';
 
-interface Props { lang: 'en'|'zh'; men?:boolean; title:string }
-const { lang,men=false,title } = Astro.props;
+interface Props { lang: 'en'|'zh'; men?:boolean; title:string; secondary?:boolean }
+const { lang,men=false,title,secondary=false } = Astro.props;
+const Heading = secondary ? 'h2' : 'h1';
 const zh=lang==='zh';
 const t=(cn:string,en:string)=>zh?cn:en;
 const words=wardrobeWords(zh,men);
@@ -15,11 +16,11 @@ const root=zh?'/zh/':'/';
   <div class="bs-grid">
     <div class="bs-start">
       <div class="bs-tag">{t('免費 · 照片留在裝置上','FREE · PHOTOS STAY ON THIS DEVICE')}</div>
-      <h1 id="bs-title">{title}</h1>
-      <p>{men?t('照圖量胸圍、腰圍、臀圍，算出體型後看兩種穿法。也可以先拍照標記褲頭和衣襬，照片無法量出三圍。','Measure your chest, waist and hips to compare two outfits for your type. A photo can show where the hem sits. Use a tape for measurements.')
+      <Heading id="bs-title">{title}</Heading>
+      <p>{secondary ? 'Compare a front tuck with an untucked shirt. Use a photo to check where your hem falls.' : men?t('照圖量胸圍、腰圍、臀圍，算出體型後看兩種穿法。也可以先拍照標記褲頭和衣襬，照片無法量出三圍。','Measure your chest, waist and hips to compare two outfits for your type. A photo can show where the hem sits. Use a tape for measurements.')
          :t('用三圍看身形，也能直接試試同一件衣服的兩種穿法。','Use your measurements to find your shape, or compare two ways to wear the same shirt.')}</p>
       <div class="bs-actions">
-        <a href="#measure" class="bs-btn bs-quiet" id="bs-measure">{men?t('看圖量三圍','Measure with guide'):t('量三圍看身形','Measurements')}</a>
+        <a href="#measure" class="bs-btn bs-quiet" id="bs-measure">{secondary ? 'Back to calculator' : men?t('看圖量三圍','Measure with guide'):t('量三圍看身形','Measurements')}</a>
         <button type="button" class="bs-btn" id="bs-open" disabled>
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3.5 6.5h3L8.4 4h7.2l1.9 2.5h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
           <span>{t('用照片看穿法','Try a photo')}</span>

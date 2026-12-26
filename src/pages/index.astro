@@ -3,6 +3,8 @@ import { tableRow } from '../lib/table-row.js';
 import StyleStudio from '../components/StyleStudio.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BodyCalculator from '../components/BodyCalculator.astro';
+import HomeMeasureGuide from '../components/HomeMeasureGuide.astro';
+import '../styles/home-measure.css';
 import GuideTable from '../components/GuideTable.astro';
 import References from '../components/References.astro';
 import { refsFor } from '../lib/references.js';
@@ -33,16 +35,21 @@ const rules = { head: 'The revised FFIT-based rules used on this site, checked i
 ].map(tableRow) };
 ---
 <BaseLayout langs={['en', 'zh']} title={title} description={description} jsonLd={jsonLd} lang="en" bleed>
-  <StyleStudio lang="en" title="Body shape calculator" />
-  <section class="band" id="measure" tabindex="-1">
-    <div class="wrap">
-      <div class="bs-form-head">
-        <h2>Enter bust, waist and hips</h2>
-        <p>Get your FFIT shape, styling tips and distance to the next type. You may need your high hip to distinguish close results.</p>
+  <section class="home-measure" id="measure" tabindex="-1" aria-labelledby="calculator-title">
+    <div class="measure-wrap">
+      <div class="measure-meta">
+        <span>Free · No photo needed</span>
+        <a href="/men/">Men's calculator</a>
       </div>
-      <BodyCalculator />
+      <h1 id="calculator-title">Body shape calculator</h1>
+      <p class="measure-lead">Enter your bust, waist and hips to find your shape and get styling tips.</p>
+      <BodyCalculator>
+        <HomeMeasureGuide slot="guide" />
+      </BodyCalculator>
+      <noscript>Enable JavaScript to calculate your shape on this device.</noscript>
     </div>
   </section>
+  <StyleStudio lang="en" title="One shirt, two ways" secondary />
   <section class="band warm">
     <div class="wrap prose">
       <h2>What the result tells you, and what it does not</h2>

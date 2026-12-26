@@ -2,6 +2,7 @@ import { FEMALE_SHAPES } from './body-shape.js';
 
 // Only these events and parameters may reach GA. Never spread calculator input.
 export const EVENTS = Object.freeze({
+  homeMeasureView: 'home_measure_view', homeMeasureStart: 'home_measure_start',
   findShape: 'find_shape', resultShown: 'result_shown',
   toolSubmit: 'tool_submit', toolResult: 'tool_result', toolValidationError: 'tool_validation_error',
   shareCopy: 'share_copy', shareDownload: 'share_download', needsHighHip: 'needs_high_hip',
@@ -13,6 +14,7 @@ const TOOL_CONTEXT = {
   source: (v) => ['manual', 'shared_link'].includes(v),
 };
 const SCHEMA = {
+  [EVENTS.homeMeasureView]: {}, [EVENTS.homeMeasureStart]: {},
   [EVENTS.toolSubmit]: TOOL_CONTEXT,
   [EVENTS.toolResult]: TOOL_CONTEXT,
   [EVENTS.toolValidationError]: { ...TOOL_CONTEXT, reason: (v) => ['missing_input', 'out_of_range', 'needs_high_hip'].includes(v) },

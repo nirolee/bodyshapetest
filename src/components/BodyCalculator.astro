@@ -8,9 +8,10 @@ import '../styles/shape-pair.css';
  */
 export interface Props { compact?: boolean; lang?: 'en' | 'zh' }
 const { compact = false, lang = 'en' } = Astro.props;
+const guidedHome = Astro.slots.has('guide');
 // 伺服端文案（表單本身）。客戶端那一半在下面 <script> 的 STR 裡，兩邊都要改才完整。
 const T = {
-  en: { bust: 'Bust', bustHint: 'fullest point', waist: 'Waist', waistHint: 'narrowest point',
+  en: { bust: 'Bust', bustHint: 'fullest point', waist: 'Waist', waistHint: guidedHome ? 'narrowest' : 'narrowest point',
         hips: 'Hips', hipsHint: 'fullest point', hh: 'High hip', hhHint: 'about 3 in / 7–8 cm below the waist',
         submit: 'Find my shape', privacy: 'Nothing is uploaded. Where to measure:', howTo: 'how to measure', units: 'Units' },
   zh: { bust: '胸圍', bustHint: '最豐滿處', waist: '腰圍', waistHint: '最細處',
@@ -25,6 +26,7 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
       <label><input type="radio" name="unit" value="cm" checked /> {lang === 'zh' ? '公分（cm）' : 'cm'}</label>
       <label><input type="radio" name="unit" value="in" /> {lang === 'zh' ? '英吋（in）' : 'inches'}</label>
     </div>
+    <slot name="guide" />
     <div class="bsc-grid">
       <label>{T.bust} <span class="muted">{T.bustHint} · <span data-measure-unit>cm</span></span><input name="bust" type="number" inputmode="decimal" step="any" min="0" required /></label>
       <label>{T.waist} <span class="muted">{T.waistHint} · <span data-measure-unit>cm</span></span><input name="waist" type="number" inputmode="decimal" step="any" min="0" required /></label>
@@ -36,7 +38,11 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
        （被禁用、模块加载失败、绑定前抢先点）按钮仍可点，浏览器按 HTML 默认以 GET 提交，
        胸腰臀就进了当前页 URL 上到托管端——和按钮旁边「不會上傳任何資料」直接冲突。
        Kibbe 组件从一开始就是这么写的，这里把两个老计算器补齐。 -->
-    <div class="btn-row"><button class="btn" type="submit" disabled>{T.submit}</button><span class="muted">{T.privacy} <a href={howToHref}>{T.howTo}</a>.</span></div>
+    <div class="btn-row">
+      <button class="btn" type="submit" disabled>{T.submit}{guidedHome && <span aria-hidden="true">→</span>}</button>
+      {guidedHome ? <span class="muted">Your measurements stay on this device.</span> :
+        <span class="muted">{T.privacy} <a href={howToHref}>{T.howTo}</a>.</span>}
+    </div>
     <p class="bsc-err" role="alert" hidden></p>
   </form>
   <div class="bsc-out" role="region" aria-label={lang === 'zh' ? '計算結果' : 'Calculation result'} tabindex="-1" hidden></div>
@@ -167,7 +173,11 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
     const unit = () => (form.querySelector<HTMLInputElement>('input[name=unit]:checked')!.value);
     const setUnit = (u: string) => { const r = form.querySelector<HTMLInputElement>(`input[name=unit][value=${u}]`); if (r) r.checked = true; };
     const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
-    const { read, invalid, syncUnits } = setupMeasurements(form, { lang: L, onEdit: () => { out.hidden = true; err.hidden = true; } });
+    const guided = !!form.closest('.home-measure');
+    const { read, invalid, syncUnits } = setupMeasurements(form, {
+      lang: L, displayDigits: guided ? 2 : undefined,
+      onEdit: () => { out.hidden = true; err.hidden = true; },
+    });
     const write = (name: string, cm: number | null) => { if (cm != null) field(name).value = fmt(unit() === 'in' ? cm * IN : cm); };
 
     // Validate after leaving a field so partial numbers are never flagged while typing.
@@ -224,7 +234,9 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
         track(EVENTS.needsHighHip);
         funnel.invalid('needs_high_hip', 'highHip');
         hh.hidden = false; hhNote.hidden = false;
-        hhNote.textContent = S.needHH;
+        hhNote.textContent = guided
+          ? 'One more measurement will tell Spoon and Bottom Hourglass apart. Measure around your upper hips, then tap Find my shape again.'
+          : S.needHH;
         if (document.getElementById('studio')) {
           const link = document.createElement('a');
           link.href = '#bs-stage';

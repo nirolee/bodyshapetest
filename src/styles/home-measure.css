@@ -1,0 +1,137 @@
+/* 僅英文首頁使用。表單與結果維持同一個節點，其他頁沿用原版。 */
+#measure.home-measure {
+  --pine: #174638;
+  --rust: #963a27;
+  --edge: #cad6cf;
+  padding: clamp(24px, 4vw, 52px) 0 clamp(32px, 4vw, 48px);
+  color: #202e29;
+  background: #fff;
+  border-bottom: 1px solid var(--edge);
+}
+.measure-wrap { width: min(912px, calc(100% - 72px)); margin: auto; }
+.home-measure .measure-meta { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+.measure-meta > span { display: inline-flex; align-items: center; gap: 8px; color: var(--pine); font-size: .91rem; font-weight: 600; }
+.measure-meta > span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--pine); }
+.measure-meta a, .home-measure .measure-help-link {
+  color: var(--pine);
+  font-size: .9rem;
+  font-weight: 550;
+  padding: 10px 0;
+  text-underline-offset: 4px;
+}
+.home-measure h1 { color: #17382e; margin: 5px 0 8px; font: 700 clamp(34px, 4.4vw, 54px)/1.13 var(--serif); letter-spacing: -.037em; }
+.measure-lead { font-size: 1.08rem; line-height: 1.5; margin: 0; color: #42584f; }
+.home-measure .bsc-form {
+  display: grid;
+  grid-template-columns: minmax(230px, 41fr) minmax(0, 59fr);
+  grid-template-areas: 'map top' 'map fields' 'map hint' 'map actions' 'map error';
+  gap: 0 clamp(24px, 5vw, 62px);
+  margin-top: 26px;
+  align-items: center;
+}
+.home-measure .bsc-units {
+  grid-area: top; align-self: center; justify-self: start;
+  background: #edf2ed; border-radius: 8px; padding: 3px; margin: 0; gap: 2px;
+}
+.home-measure .bsc-units label {
+  position: relative; padding: 0 16px; min-height: 38px; display: inline-flex; justify-content: center;
+  border-radius: 6px; font-size: 15px; color: var(--pine); font-weight: 600;
+}
+.home-measure .bsc-units input { accent-color: var(--pine); }
+@supports selector(label:has(input:checked)) {
+  .home-measure .bsc-units input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .home-measure .bsc-units label:has(:checked) { color: white; background: var(--pine); }
+  .home-measure .bsc-units label:has(:focus-visible) { outline: 2px solid var(--rust); outline-offset: 2px; }
+}
+.home-measure .measure-help-link { grid-area: top; justify-self: end; }
+.home-measure .measure-map {
+  grid-area: map; margin: 0; background: #edf3ee; color: var(--pine); border-radius: 16px;
+  display: grid; align-content: center; justify-items: center; height: 100%; padding: 16px;
+}
+.measure-map svg { width: 100%; max-height: 340px; height: auto; }
+.measure-map figcaption { font: 500 14px/1.5 var(--sans); color: #36574b; margin: 4px 0 0; text-align: center; }
+.measure-map .band-highHip { display: none; }
+.home-measure .bsc-form:has(.bsc-hh:not([hidden])) .band-highHip { display: inline; }
+.home-measure .bsc-grid { grid-area: fields; grid-template-columns: 1fr; gap: 0; padding-top: 8px; counter-reset: measurement; }
+.home-measure .bsc-grid label {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(112px, 33%); gap: 1px 14px;
+  align-items: center; line-height: 1.38; font-weight: 650; font-size: 1.04rem;
+  padding: 15px 0 15px 37px; border-bottom: 1px solid #e2e8e3;
+  position: relative; counter-increment: measurement; cursor: text;
+}
+.home-measure .bsc-grid label::before {
+  content: counter(measurement); position: absolute; left: 0; top: 17px;
+  display: grid; place-items: center; font: 600 14px/1 var(--sans); font-variant-numeric: tabular-nums;
+  width: 24px; height: 24px; background: var(--pine); color: #fff; border-radius: 50%;
+}
+.home-measure .bsc-grid label:last-child, .home-measure .bsc-grid label:has(+ [hidden]) { border: none; }
+.home-measure .bsc-grid .muted { color: #50655c; grid-column: 1; font-size: .9rem; }
+.home-measure .bsc-grid input {
+  grid-column: 2; grid-row: 1/3; align-self: center; margin: 0; padding: 8px 10px; min-width: 0;
+  border-color: #96aa9e; background: #fcfdfc; font-size: 18px; min-height: 50px;
+  font-variant-numeric: tabular-nums; scroll-margin-top: 110px;
+}
+.home-measure .bsc-grid [data-measure-unit] { white-space: nowrap; }
+.home-measure .bsc-grid input:focus { outline-color: var(--pine); }
+.home-measure .bsc-grid input[aria-invalid='true'] { border-color: var(--rust); outline-color: var(--rust); }
+.home-measure .bsc-grid label:focus-within::before { background: var(--rust); }
+.home-measure .bsc-form:has([name=bust]:focus) .band-bust,
+.home-measure .bsc-form:has([name=waist]:focus) .band-waist,
+.home-measure .bsc-form:has([name=hips]:focus) .band-hips,
+.home-measure .bsc-form:has([name=highHip]:focus) .band-highHip { color: var(--rust); }
+.home-measure .bsc-grid small { grid-column: 1 / -1; font: 500 .82rem/1.5 var(--sans); padding-top: 4px; }
+.home-measure .bsc-grid small:empty { display:none; }
+.home-measure .bsc-hh-note { grid-area: hint; font-size: 14px; line-height: 1.5; margin: 6px 0; color: #42584f; }
+.home-measure .bsc-hh-note a { color: var(--pine); }
+.home-measure .bsc-err { grid-area: error; }
+.home-measure .bsc-form > .btn-row { grid-area: actions; text-align: center; margin: 12px 0 0; display: grid; gap: 8px; }
+.home-measure .bsc-form [type=submit] {
+  background: var(--pine); border-color: var(--pine); color: white; font-weight: 650;
+  display: flex; gap: 12px; justify-content: center; min-height: 52px; font-size: 17px; border-radius: 8px;
+}
+.home-measure .bsc-form [type=submit]:hover { background: #0b3226; }
+.home-measure .bsc-form [type=submit] span { font-size: 1.28em; line-height: 1; }
+.home-measure .btn-row > .muted { color: #50655c; font-size: 14px; }
+.home-measure + #studio .bs-start h2 { font-size: clamp(27px, 3vw, 40px); margin: 7px 0; }
+@media(max-width: 750px) {
+  #measure.home-measure { padding: 12px 0 24px; }
+  .measure-wrap { width: min(540px, calc(100% - 32px)); }
+  .measure-meta > span, .measure-meta a { font-size: 13px; }
+  .home-measure h1 { font-size: clamp(26px, 7.7vw, 36px); margin: 5px 0 8px; }
+  .measure-lead { font-size: 15px; }
+  .home-measure .bsc-form {
+    margin-top: 12px;
+    grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
+    grid-template-areas:'top top' 'map fields' 'hint hint' 'actions actions' 'error error'; gap: 0 14px;
+  }
+  .home-measure .bsc-units label { padding: 0 15px; }
+  .home-measure .measure-map { padding: 3px; border-radius: 10px; margin-top: 10px; height: auto; align-self: stretch; }
+  .measure-map figcaption { display: none; }
+  .measure-map svg { max-height: 218px; }
+  .home-measure .bsc-grid { padding-top: 10px; }
+  .home-measure .bsc-grid label { padding: 10px 0 10px 26px; gap: 2px 6px; grid-template-columns: minmax(0,1fr) minmax(74px, 39%); font-size: 16px; }
+  .home-measure .bsc-grid label::before { width: 20px; height: 20px; font-size: 12px; top: 12px; }
+  .home-measure .bsc-grid .muted { font-size: 12.5px; }
+  .home-measure .bsc-grid input { min-height: 46px; padding: 5px; font-size: 16px; appearance: textfield; }
+  .home-measure .bsc-grid input::-webkit-inner-spin-button,
+  .home-measure .bsc-grid input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+  .home-measure .bsc-form > .btn-row { margin-top: 17px; }
+  .home-measure .bsc-form [type=submit] { min-height: 50px; }
+  .home-measure .btn-row > .muted { font-size: 13px; }
+}
+@media(max-width: 365px) {
+  .measure-wrap { width: calc(100% - 24px); }
+  .home-measure .bsc-form { gap: 0 10px; grid-template-columns: minmax(0,26fr) minmax(0,74fr); }
+  .home-measure .bsc-grid label { padding-left: 22px; grid-template-columns: minmax(0,1fr) minmax(70px, 37%); }
+  .home-measure .bsc-grid label::before { width: 17px; height: 17px; top: 13px; font-size: 11px; }
+  .home-measure .bsc-grid .muted { font-size: 12px; }
+  .home-measure .bsc-units label { padding: 0 12px; }
+}
+@media(max-width: 750px) and (max-height: 600px) {
+  #measure.home-measure { padding-top: 4px; }
+  .home-measure .bsc-grid label { padding-top: 7px; padding-bottom: 7px; }
+  .home-measure .bsc-form > .btn-row { margin-top: 12px; }
+}
+@media (forced-colors: active) {
+  .home-measure .bsc-units label:has(:checked) { outline: 2px solid Highlight; }
+}

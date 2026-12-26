@@ -1,0 +1,50 @@
+---
+const rings = [
+  { field: 'bust', y: 110, x: 46, width: 104 },
+  { field: 'waist', y: 172, x: 61, width: 74 },
+  { field: 'hips', y: 242, x: 35, width: 126 },
+  { field: 'highHip', y: 205, x: 49, width: 98 },
+];
+---
+<a href="/how-to-measure/" class="measure-help-link">How to measure</a>
+<figure class="measure-map">
+  <svg viewBox="0 0 230 354" width="230" height="354" role="img" aria-label="Wrap a tape around the fullest part of your bust, your natural waist and the widest part of your hips. Keep the tape level.">
+    <defs>
+      <linearGradient id="measure-cloth" x2="1" y2="0">
+        <stop stop-color="#c3a382"/><stop offset=".23" stop-color="#f3dfc7"/><stop offset=".44" stop-color="#faecd8"/>
+        <stop offset=".73" stop-color="#ebd5b8"/><stop offset="1" stop-color="#b49676"/>
+      </linearGradient>
+      <pattern id="home-ticks" width="10" height="12" patternUnits="userSpaceOnUse">
+        <path d="M2 0v7M7 0v4" stroke="#fffdf7" stroke-width="1.3" />
+      </pattern>
+    </defs>
+    <ellipse cx="98" cy="337" rx="58" ry="6" fill="#162d27" opacity=".09"/>
+    <g fill="#385449">
+      <path d="M94 276h8v46l34 10v4H60v-4l34-10z"/>
+      <path d="M89 304h18v7H89zM83 26h30v18H83z"/>
+      <circle cx="98" cy="20" r="11"/>
+      <rect x="77" y="31" width="42" height="7" rx="3"/>
+    </g>
+    <path d="M79 38h38l2 15q6 8 35 14l4 17-14 12q12 25-6 53-8 19-3 34c6 19 26 34 26 68l-3 34q-60 12-120 0l-3-34c0-34 20-49 26-68q5-15-3-34-18-28-6-53L38 84l4-17q29-6 35-14z"
+      fill="url(#measure-cloth)" stroke="#82694e" stroke-width="1.6" stroke-linejoin="round"/>
+    <g fill="none" stroke="#896e52" stroke-width="1.2">
+      <path d="M79 38q19 7 38 0M77 53q21 9 42 0M42 67q20 10 10 29M154 67q-20 10-10 29M39 280q59 12 118 0"/>
+      <path d="M98 40v251M69 58q-5 48 6 91c10 37-20 65-12 140M127 58q5 48-6 91c-10 37 20 65 12 140" stroke-dasharray="4 3"/>
+    </g>
+    {rings.map(({field, y, x, width},i)=>(
+      <g class={'measure-band band-'+field} transform={'translate(0 '+y+')'}>
+        <path d={'M'+(x+width)+' 0H190'} fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x={x-3} y="-7" width={width+6} height="14" rx="3" fill="currentColor"/>
+        <rect x={x} y="0" width={width} height="12" transform="translate(0 -6)" fill="url(#home-ticks)"/>
+        <circle cx="204" r="15" fill="currentColor"/>
+        <text x="204" y="6.5" fill="white" font-family="system-ui,sans-serif" text-anchor="middle" font-size="18" font-weight="650">{i+1}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption>Keep the tape level and snug.</figcaption>
+</figure>
+<script>
+  import { bindHomeMeasure } from '../lib/home-measure.js';
+  const fields = document.querySelector('.home-measure .bsc-grid');
+  if (fields) bindHomeMeasure(fields);
+</script>

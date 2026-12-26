@@ -1,5 +1,5 @@
 /** Shared UI only: classification thresholds remain in body-shape.js. */
-export function setupMeasurements(form, { lang = 'en', onEdit = () => {} } = {}) {
+export function setupMeasurements(form, { lang = 'en', onEdit = () => {}, displayDigits = 6 } = {}) {
   const inputs = [...form.querySelectorAll('input[type=number]')];
   const unit = () => form.querySelector('input[name=unit]:checked').value;
   let previousUnit = unit();
@@ -30,7 +30,7 @@ export function setupMeasurements(form, { lang = 'en', onEdit = () => {} } = {})
       if (el.value.trim() === '' || !Number.isFinite(value) || value <= 0) continue;
       const cached = converted.get(el);
       const cm = cached && cached.text === el.value && cached.unit === previousUnit ? cached.cm : value * (previousUnit === 'in' ? 2.54 : 1);
-      el.value = String(Number((unit() === 'in' ? cm / 2.54 : cm).toFixed(6)));
+      el.value = String(Number((unit() === 'in' ? cm / 2.54 : cm).toFixed(displayDigits)));
       converted.set(el, { text: el.value, unit: unit(), cm });
     }
     previousUnit = unit();
