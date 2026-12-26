@@ -38,20 +38,25 @@ export function offlineBook({ zh, title, summary, cards, checks }) {
     '</body></html>'
   );
 }
-export function observeOffer(offer, eventName = 'pack_offer_view') {
-  if (!('IntersectionObserver' in window)) return;
+export function observeOffer(offer, eventName = 'pack_offer_view', onView = track) {
+  if (typeof window.IntersectionObserver !== 'function') return;
   let visible = false,
     timer = 0,
     done = false;
+  const stop = () => {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    watch.disconnect();
+    offer.ownerDocument.removeEventListener('visibilitychange', refresh);
+  };
   const refresh = () => {
     clearTimeout(timer);
     if (done || !visible || document.hidden) return;
     timer = setTimeout(() => {
-      if (!visible || document.hidden || !offer.getClientRects().length) return;
-      done = true;
-      watch.disconnect();
-      document.removeEventListener('visibilitychange', refresh);
-      track(eventName);
+      if (done || !visible || document.hidden || !offer.getClientRects().length) return;
+      stop();
+      onView(eventName);
     }, 1000);
   };
   const watch = new IntersectionObserver(
@@ -63,7 +68,8 @@ export function observeOffer(offer, eventName = 'pack_offer_view') {
     { threshold: [0, 0.5] },
   );
   watch.observe(offer);
-  document.addEventListener('visibilitychange', refresh);
+  offer.ownerDocument.addEventListener('visibilitychange', refresh);
+  return stop;
 }
 export function initLookbook(host, state) {
   const at = (id) => host.querySelector('#look-' + id);

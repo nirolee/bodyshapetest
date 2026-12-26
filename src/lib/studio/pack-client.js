@@ -151,9 +151,11 @@ export function startPack() {
       for (const fig of host.querySelectorAll('[data-scene]'))
         fig.hidden = fig.dataset.scene !== btn.dataset.occasion;
     });
-  el('open').addEventListener('click', () => {
-    sample.open = true;
-  });
+  for (const link of [el('open'), el('bill-sample')]) {
+    link.addEventListener('click', () => {
+      sample.open = true;
+    });
+  }
   if (locationTag === '#sample') sample.open = true;
   let choices = { ...samplePack },
     topPng = null,

@@ -1,11 +1,17 @@
 ---
 import { mensLook } from '../lib/studio/mens-looks.js';
 import { MALE, MALE_ZH } from '../lib/shapes.js';
+import { OFFER, samplePack } from '../lib/studio/pack-options.js';
+import { flatLay } from '../lib/studio/pack-board.js';
+import { personalPlan } from '../../server/personal-plan.js';
 interface Props { lang: 'zh' | 'en'; guide?: string }
 const zh = Astro.props.lang === 'zh';
 const t = (cn:string, en:string) => zh ? cn : en;
 const initial = Astro.props.guide || 'rectangle';
 const look = mensLook(initial, zh);
+// 公開樣張使用固定的衣物選項，只在建置時繪製。訪客的資料不會進入範例。
+const sample = personalPlan({ ...samplePack, top: 'shirt', tone: 'cream', piece: 'chinos' }, Astro.props.lang);
+type SampleLook = { when: string; bottom: string; shoe: string; steps: string[] };
 ---
 <div data-looks-home={initial}>
   <section class="men-looks" id="men-looks" aria-labelledby="look-compare-title">
@@ -35,7 +41,6 @@ const look = mensLook(initial, zh);
             <button type="button" class="btn" data-try-photo data-try-piece={look.piece} data-try-look={look.aim} hidden>{t('用我的照片對照衣襬','Check the hem on my photo')}</button>
             <a href="#lookbook" data-try-piece={look.piece} data-try-look={look.aim}>{t('用這件褲子免費看三套','Three free looks with these trousers')}</a>
           </>}
-          <a data-look-pack href={zh ? '/zh/style-pack/#planner' : '/style-pack/#planner'}>{t('免費試搭這件襯衫','Preview this shirt for free')}</a>
           <a href={zh?'/zh/size-chart/':'/size-chart/'}>{t('對照尺碼','Compare sizes')}</a>
         </div>
       </div>
@@ -44,6 +49,27 @@ const look = mensLook(initial, zh);
       <summary>{t('看衣襬和腰線示意圖','See the hem and waistline diagram')}</summary>
       <img data-look-diagram loading="lazy" decoding="async" src={look.image} width="800" height="800" alt={look.alt} />
     </details>
+    <div class="shirt-sample">
+      <details data-look-sample>
+        <summary>{t('免費看三張樣卡 · 一件米白襯衫，從上班穿到聚餐','See three free sample cards for one ivory shirt')}</summary>
+        <ol>
+          {sample.plans.map((row: SampleLook, i: number) => (
+            <li>
+              <div data-look-swatch set:html={flatLay(row, sample.choices.top, sample.topHex, 'menscard' + i)}></div>
+              <div>
+                <b>{row.when}</b>
+                <p>{row.bottom} · {row.shoe}</p>
+                <p>{row.steps[0]}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </details>
+      <div class="shirt-next">
+        <a data-look-pack href={zh ? '/zh/style-pack/#planner' : '/style-pack/#planner'}>{t('帶入選好的褲款，免費試搭通勤裝','Preview a free work outfit with these trousers')} <span aria-hidden="true">→</span></a>
+        <small>{t('樣卡是固定範例。自選配色、替代單品和試穿檢查，三套一次 US$', 'The samples are fixed. Three personal cards with colors, swaps and fit checks cost US$')}{OFFER.amount}{t('，不訂閱。',' once.')}</small>
+      </div>
+    </div>
     <small>{t('範例只比較穿法，無法預測實際合身度。切換範例不會改變體型結果。','Examples show styling options. Actual fit varies. Switching examples keeps your result.')}</small>
   </section>
 </div>
@@ -73,7 +99,19 @@ const look = mensLook(initial, zh);
   .men-looks figure small { margin-top:8px; text-align:center; }
   .men-looks summary { cursor:pointer; min-height:44px; padding:10px 0; font-weight:600; }
   .men-looks details img { max-width:560px; border-radius:8px; }
+  .shirt-sample { margin-top:12px; padding:4px clamp(12px,2vw,22px) 14px; background:#fffdf7; border:1px solid #d3dfd3; border-radius:10px; }
+  .shirt-sample details { margin:0; }
+  .shirt-sample summary:focus-visible { outline:3px solid #963a27; outline-offset:2px; }
+  .shirt-sample ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; padding:0; margin:4px 0 16px; gap:16px; }
+  .shirt-sample li { margin:0; padding:0; font-size:.94rem; line-height:1.5; }
+  .shirt-sample :global(svg) { display:block; width:100%; height:auto; border-radius:6px; margin-bottom:10px; }
+  .shirt-sample p { margin:4px 0; }
+  .shirt-next { border-top:1px solid #d3dfd3; }
+  .shirt-next a { display:inline-block; padding:12px 0 8px; font-weight:650; color:#174638; text-underline-offset:4px; }
+  .shirt-next small { margin-top:0; }
   @media (max-width:760px) {
+    .shirt-sample ol { grid-template-columns:1fr; }
+    .shirt-sample li { display:grid; grid-template-columns:minmax(0,32%) minmax(0,1fr); gap:12px; }
     .looks-row { grid-template-columns:minmax(0,1fr); }
     .men-looks figure { max-width:410px; margin:auto; }
     .looks-choice button { padding:7px 11px; }

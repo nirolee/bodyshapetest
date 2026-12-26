@@ -5,6 +5,53 @@ import { mensLook } from '../src/lib/studio/mens-looks.js';
 import { MALE } from '../src/lib/shapes.js';
 import { samplePack, readChoices } from '../src/lib/studio/pack-options.js';
 import { studioEvent } from '../src/lib/studio/events.js';
+import { observeOffer } from '../src/lib/studio/lookbook.js';
+
+test('樣卡至少一半連續可見一秒才算曝光，切換示範或分頁中斷計時', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const doc = Object.assign(new EventTarget(), { hidden: false });
+  const target = { ownerDocument: doc, getClientRects: () => [1] };
+  const events = [];
+  let show;
+  class Observer {
+    constructor(fn) {
+      show = (ratio) => fn([{ isIntersecting: ratio > 0, intersectionRatio: ratio }]);
+    }
+    observe(node) { assert.equal(node, target); }
+    disconnect() {}
+  }
+  globalThis.document = doc;
+  globalThis.IntersectionObserver = Observer;
+  globalThis.window = { IntersectionObserver: Observer };
+  try {
+    const observe = () => observeOffer(target, 'mens_sample_view', (name) => events.push(name));
+    const stop = observe();
+    show(0.49);
+    t.mock.timers.tick(1500);
+    show(0.8);
+    t.mock.timers.tick(900);
+    stop();
+    t.mock.timers.tick(200);
+    observe();
+    show(0.5);
+    t.mock.timers.tick(700);
+    doc.hidden = true;
+    doc.dispatchEvent(new Event('visibilitychange'));
+    t.mock.timers.tick(1400);
+    doc.hidden = false;
+    doc.dispatchEvent(new Event('visibilitychange'));
+    t.mock.timers.tick(999);
+    assert.deepEqual(events, []);
+    t.mock.timers.tick(1);
+    show(1);
+    t.mock.timers.tick(1500);
+    assert.deepEqual(events, ['mens_sample_view']);
+  } finally {
+    delete globalThis.IntersectionObserver;
+    delete globalThis.document;
+    delete globalThis.window;
+  }
+});
 
 test('五種男性體型的兩種語言都只傳穿搭選項，照片與衣物搭配一一對應', () => {
   const presets = new Set();
@@ -49,12 +96,18 @@ test('男裝事件只回報步驟和語言，取件頁保留私密模式', () =>
       'mens_look_switch',
       'mens_pack_preview',
       'mens_pack_view',
+      'mens_sample_open',
+      'mens_sample_view',
+      'mens_sample_continue',
+      'mens_result_sample_open',
+      'mens_result_pack_view',
+      'mens_result_pack_open',
     ]) {
       studioEvent(event, { photo: 'private', chest: 99, shape: 'oval' });
       assert.deepEqual(events.at(-1), ['event', event, { studio_version: 'style_1', language: 'zh' }]);
     }
     studioEvent('purchase');
-    assert.equal(events.length, 6);
+    assert.equal(events.length, 12);
     assert.match(
       readFileSync(new URL('../src/components/StylePack.astro', import.meta.url), 'utf8'),
       /<BaseLayout[^>]+privateDelivery/,

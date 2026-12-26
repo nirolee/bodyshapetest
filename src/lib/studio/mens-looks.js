@@ -119,6 +119,28 @@ export function initMensLooks(root, zh) {
   const detail = elem('detail');
   let result = null;
   let selected = null;
+  const sample = elem('sample');
+  const seen = new Set();
+  function once(action) {
+    if (seen.has(action)) return;
+    seen.add(action);
+    studioEvent(action);
+  }
+  let stopResultView, stopSampleView;
+  // 同一面板先是示範，再移到測量結果。切換到其他示範時不累計結果曝光時間。
+  function watchResult() {
+    stopResultView?.();
+    if (selected === result && !seen.has('mens_result_pack_view'))
+      stopResultView = observeOffer(elem('pack'), 'mens_result_pack_view', once);
+  }
+  sample.addEventListener('toggle', () => {
+    stopSampleView?.();
+    if (!sample.open) return;
+    once('mens_sample_open');
+    if (selected === result) once('mens_result_sample_open');
+    if (!seen.has('mens_sample_view'))
+      stopSampleView = observeOffer(elem('swatch'), 'mens_sample_view', once);
+  });
   // 全身照載入失敗時，保留同一穿法的線稿。
   function useDiagram() {
     if (!selected || image.getAttribute('src') === lineArt.getAttribute('src')) return;
@@ -160,11 +182,16 @@ export function initMensLooks(root, zh) {
       const key = btn.dataset.lookType || result;
       if (key !== selected) {
         select(key);
+        watchResult();
         studioEvent('mens_look_switch');
       }
       if (btn === elem('back')) panel.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
     }
-    if (event.target.closest('[data-look-pack]')) studioEvent('mens_pack_preview');
+    if (event.target.closest('[data-look-pack]')) {
+      studioEvent('mens_pack_preview');
+      if (selected === result) once('mens_result_pack_open');
+      if (sample.open) once('mens_sample_continue');
+    }
   });
   const diagram = root.querySelector('[data-tape-map]');
   root.querySelector('form').addEventListener('focusin', (event) => {
@@ -177,6 +204,7 @@ export function initMensLooks(root, zh) {
       result = key;
       select(key);
       target.append(panel);
+      watchResult();
       studioEvent('mens_look_result');
     },
     clear() {
@@ -184,6 +212,7 @@ export function initMensLooks(root, zh) {
       result = null;
       select(initial);
       holder.append(panel);
+      watchResult();
     },
   };
 }
