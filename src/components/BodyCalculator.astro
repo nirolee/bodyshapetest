@@ -1,6 +1,7 @@
 ---
 import '../styles/measurements.css';
 import '../styles/shape-pair.css';
+import '../styles/result-outfit.css';
 /**
  * 女性體型計算器。規則在 src/lib/body-shape.js（FFIT 2020），視覺/分享在 src/lib/result-card.js。
  * 結果卡三個差異點：公開觸發的規則與差值、標籤穩定性（最小翻型改動）、NHANES 腰臀比百分位。
@@ -56,7 +57,9 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
   import pct from '../data/whr_percentiles.json';
   import { SHAPE_ADVICE, affiliateLinks } from '../lib/shape-advice.js';
   import { SHAPE_AFFILIATES } from '../data/shape-affiliates.js';
-  import { shapeBridge } from '../lib/studio/shape-bridge.js';
+  import { shapeComparison } from '../lib/studio/shape-bridge.js';
+  import { shapeRecipe } from '../lib/studio/outfit-recipes.js';
+  import { createResultSample } from '../lib/studio/result-outfit.js';
   import { studioEvent } from '../lib/studio/events.js';
   import { EVENTS, track, resultParams, createToolTracker } from '../lib/analytics.js';
 
@@ -174,9 +177,14 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
     const setUnit = (u: string) => { const r = form.querySelector<HTMLInputElement>(`input[name=unit][value=${u}]`); if (r) r.checked = true; };
     const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
     const guided = !!form.closest('.home-measure');
+    const sample = createResultSample(L === 'zh', {
+      shape: true,
+      onOffer: () => studioEvent('shape_preview_view'),
+      onOpen: () => studioEvent('shape_preview_open'),
+    });
     const { read, invalid, syncUnits } = setupMeasurements(form, {
       lang: L, displayDigits: guided ? 2 : undefined,
-      onEdit: () => { out.hidden = true; err.hidden = true; },
+      onEdit: () => { sample.clear(); out.hidden = true; err.hidden = true; },
     });
     const write = (name: string, cm: number | null) => { if (cm != null) field(name).value = fmt(unit() === 'in' ? cm * IN : cm); };
 
@@ -199,30 +207,24 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
       });
     }
 
-    let view: IntersectionObserver | undefined;
     const studio = document.getElementById('studio');
-    let currentGroup = '';
+    let currentShape = '';
     function mountPair() {
       const holder=out.querySelector<HTMLElement>('[data-pair-holder]');
-      if (!holder || out.hidden) return;
-      view?.disconnect();
-      holder.innerHTML = shapeBridge(currentGroup,L==='zh',!!studio,false,studio?.dataset);
-      const link = holder.querySelector('[data-plan-link]');
-      if (link) {
-        link.addEventListener('click', () => studioEvent('shape_preview_open'));
-        if ('IntersectionObserver' in window) {
-          view = new IntersectionObserver(([entry],observer) => {
-            if (!entry?.isIntersecting || entry.intersectionRatio < 0.5 || document.hidden) return;
-            studioEvent('shape_preview_view');
-            observer.disconnect();
-          }, {threshold:0.5});
-          view.observe(link);
-        }
-      }
+      const card = out.querySelector<HTMLElement>('[data-outfit-holder]');
+      if (!holder || !card || out.hidden) return;
+      const zh = L === 'zh';
+      const recipe = shapeRecipe(currentShape, zh, studio?.dataset);
+      if (!recipe) return;
+      sample.show(card, recipe, (colors: {shirtColor: string; fabric: string}) => {
+        const compareOpen = holder.querySelector('details')?.open;
+        holder.innerHTML = shapeComparison(SHAPES[currentShape].group, zh, !!studio, studio?.dataset, colors);
+        if (compareOpen) holder.querySelector('details')?.setAttribute('open', '');
+      });
     }
     studio?.addEventListener('outfit-choice',mountPair);
     function run() {
-      view?.disconnect();
+      sample.clear();
       err.hidden = true; out.hidden = true;
       const bust = read('bust'), waist = read('waist'), hips = read('hips'), highHip = hh.hidden ? null : read('highHip');
       if (bust === null || waist === null || hips === null) { funnel.invalid('missing_input', bust === null ? 'bust' : waist === null ? 'waist' : 'hips'); err.textContent = S.fillIn; err.hidden = false; invalid(bust === null ? 'bust' : waist === null ? 'waist' : 'hips'); return; }
@@ -265,6 +267,7 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
         <div class="card">
           <span class="eyebrow">${S.eyebrow}</span>
           <h3 style="margin-top:6px">${shapeName}${groupName !== shapeName ? ` <span class="muted">${S.family(groupName)}</span>` : ''}</h3>
+          <div data-outfit-holder></div>
           <div data-pair-holder></div>
           <section class="rc-stability-hero" aria-label="${S.stableHead}">
             <p class="rc-stability-text">${stableText}</p>
@@ -298,7 +301,7 @@ const howToHref = lang === 'zh' ? '/zh/how-to-measure/' : '/how-to-measure/';
           <div class="rc-share"><button type="button" class="btn plain rc-copy">${S.copy}</button><button type="button" class="btn plain rc-dl">${S.download}</button><span class="muted">${S.shareNote}</span></div>
         </div>`;
       out.hidden = false;
-      currentGroup = meta.group;
+      currentShape = shape;
       mountPair();
       track(EVENTS.resultShown, resultParams(shape, flip, p));
       funnel.result();

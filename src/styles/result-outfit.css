@@ -1,0 +1,117 @@
+/* 按结果容器宽度排版。窄屏一侧是平铺图，另一侧是可以直接更换的衬衫色样。 */
+.outfit-sample {
+  --pine: #174638;
+  --mist: #e6efe7;
+  --cloth: #eee9df;
+  --text: #233b32;
+  margin: 16px 0;
+  color: var(--text);
+  border: 1px solid #cbd8ce;
+  border-radius: 12px;
+  background: #fff;
+  overflow-wrap: anywhere;
+  text-align: left;
+  font: 400 1rem/1.48 var(--sans);
+  container: outfit / inline-size;
+}
+.outfit-sample .os-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  background: var(--cloth);
+  border-radius: 11px 11px 0 0;
+  overflow: hidden;
+}
+.outfit-sample .os-art svg { display: block; width: 100%; height: auto; max-height: 218px; margin: 0; }
+.outfit-sample .os-colors {
+  display: grid;
+  gap: 3px;
+  background: #f9f7f1;
+  align-content: center;
+  padding: 6px;
+  align-self: stretch;
+}
+.outfit-sample .os-colors button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 7px 8px;
+  font: 500 .875rem/1.3 var(--sans);
+  min-height: 44px;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+}
+.outfit-sample .os-colors button:hover { background: var(--mist); }
+.outfit-sample .os-colors button[aria-pressed=true] {
+  background: #fff;
+  border-color: var(--pine);
+  color: var(--pine);
+  font-weight: 700;
+}
+.outfit-sample .os-colors i {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  border: 1px solid #17241b42;
+  background-color: var(--fabric);
+  border-radius: 50%;
+}
+.outfit-sample :is(button,a):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.outfit-sample .os-copy { padding: clamp(12px, 4cqi, 22px); min-width: 0; }
+.outfit-sample .os-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; }
+.outfit-sample .os-heading h4 { margin: 0; color: var(--pine); font: 700 1.24rem/1.35 var(--serif); }
+.outfit-sample .os-heading span {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: .8rem;
+  font-weight: 650;
+  background: var(--mist);
+  color: var(--pine);
+}
+.outfit-sample .os-garments { margin-top: 9px; }
+.outfit-sample .os-garments strong { display: block; font-weight: 650; color: #1b3329; }
+.outfit-sample .os-garments span { display: block; font-size: .91rem; color: #43594e; }
+.outfit-sample p.os-tip { margin: 9px 0 0; color: var(--text); font-size: .96rem; line-height: 1.55; }
+.outfit-sample .os-offer { border-top: 1px dashed #b5c6b9; padding-top: 10px; margin-top: 12px; }
+.outfit-sample .os-offer p { margin: 0 0 9px; color: #425a4d; font-size: .88rem; line-height: 1.46; }
+.outfit-sample .os-offer a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3px 12px;
+  min-height: 47px;
+  padding: 10px 9px;
+  text-align: center;
+  border-radius: 7px;
+  font-size: .96rem;
+  font-weight: 650;
+  line-height: 1.38;
+  background-color: var(--pine);
+  color: #fff;
+  text-decoration: none;
+}
+.outfit-sample .os-offer a:hover { background-color: #092f23; }
+.outfit-sample .os-offer a span { white-space: nowrap; }
+.outfit-sample .os-offer small {
+  display: block; margin-top: 7px; color: #54645c; text-align: center;
+  font-size: .8rem; line-height: 1.45;
+}
+@container outfit (max-width: 258px) {
+  .outfit-sample .os-colors { gap: 0; padding: 5px; }
+  .outfit-sample .os-colors button { gap: 4px; padding: 5px 4px; font-size: .8rem; }
+  .outfit-sample .os-colors i { width: 16px; height: 16px; }
+  .outfit-sample .os-offer a { gap: 2px 7px; font-size: .87rem; padding-inline: 4px; }
+}
+@container outfit (min-width: 540px) {
+  .outfit-sample .os-layout { display: grid; grid-template-columns: minmax(254px, 45%) 1fr; }
+  .outfit-sample .os-board { grid-template-columns: 100%; grid-template-rows: 1fr auto; border-radius: 11px 0 0 11px; }
+  .outfit-sample .os-colors { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .outfit-sample .os-colors button { justify-content: center; padding: 6px 2px; gap: 5px; }
+  .outfit-sample .os-art svg { max-height: 275px; }
+  .outfit-sample .os-heading h4 { font-size: 1.4rem; }
+}
+@media print { .outfit-sample .os-colors, .outfit-sample .os-offer { display:none; } }

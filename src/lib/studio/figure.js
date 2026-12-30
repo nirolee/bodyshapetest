@@ -31,9 +31,10 @@ export function fashion(piece = 0, how = 'loose', options = {}) {
     open = how === 'open',
     full = how === 'full',
     half = how === 'half';
-  const fabric = shirt ? '#eee7db' : tee ? '#faf7ef' : '#944936';
-  const stitch = shirt ? '#9e998f' : tee ? '#bab2a4' : '#5d2219';
-  const cuff = shirt ? '#e4d8c8' : tee ? '#f0ece1' : '#843a2c';
+  const shirtColor = shirt && /^#[0-9a-f]{6}$/i.test(options.shirtColor || '') ? options.shirtColor : null;
+  const fabric = shirtColor || (shirt ? '#eee7db' : tee ? '#faf7ef' : '#944936');
+  const stitch = shirtColor ? tint(shirtColor, -0.36) : shirt ? '#9e998f' : tee ? '#bab2a4' : '#5d2219';
+  const cuff = shirtColor ? tint(shirtColor, -0.09) : shirt ? '#e4d8c8' : tee ? '#f0ece1' : '#843a2c';
   const outside = how === 'loose' || open;
   const line = outside ? 230 : full ? 179 : half ? 182 : 193;
   const mark = open ? 184 : line;

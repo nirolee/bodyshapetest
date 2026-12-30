@@ -38,7 +38,7 @@ export function offlineBook({ zh, title, summary, cards, checks }) {
     '</body></html>'
   );
 }
-export function observeOffer(offer, eventName = 'pack_offer_view', onView = track) {
+export function observeOffer(offer, eventName = 'pack_offer_view', onView = track, topInset = 0) {
   if (typeof window.IntersectionObserver !== 'function') return;
   let visible = false,
     timer = 0,
@@ -65,7 +65,7 @@ export function observeOffer(offer, eventName = 'pack_offer_view', onView = trac
       visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
       refresh();
     },
-    { threshold: [0, 0.5] },
+    { threshold: [0, 0.5], rootMargin: '-' + Math.ceil(topInset) + 'px 0px 0px 0px' },
   );
   watch.observe(offer);
   offer.ownerDocument.addEventListener('visibilitychange', refresh);

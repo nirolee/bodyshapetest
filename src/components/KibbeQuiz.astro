@@ -1,4 +1,5 @@
 ---
+import '../styles/result-outfit.css';
 import { DIMENSIONS, QUESTIONS, OPTIONS, KIBBE, PROFILES } from '../lib/kibbe.js';
 export interface Props { lang?: 'en' | 'zh' }
 const { lang = 'en' } = Astro.props;
@@ -60,6 +61,8 @@ const T = {
 </div>
 <script>
   import { createToolTracker } from '../lib/analytics.js';
+  import { createResultSample } from '../lib/studio/result-outfit.js';
+  import { quizRecipe } from '../lib/studio/outfit-recipes.js';
   import { scoreQuiz, QUESTIONS, OPTIONS, DIMENSIONS, KIBBE, KIBBE_ZH, RULES } from '../lib/kibbe.js';
   const STR = {
     en: {
@@ -113,8 +116,9 @@ const T = {
     form.reset();
     form.querySelector<HTMLButtonElement>('button[type=submit]')!.disabled = false;
     const funnel = createToolTracker('kibbe');
+    const sample = createResultSample(L === 'zh');
     const nameOf = (key: string) => KIBBE[key].name;
-    const clearResult = () => { out.hidden = true; out.replaceChildren(); err.hidden = true; };
+    const clearResult = () => { sample.clear(); out.hidden = true; out.replaceChildren(); err.hidden = true; };
     form.addEventListener('change', clearResult);
     form.addEventListener('reset', clearResult);
     form.addEventListener('submit', (event) => {
@@ -133,6 +137,7 @@ const T = {
       const flipTable = (flips: typeof result.flips) => `<div class="kq-table" tabindex="0" role="region" aria-label="${S.changes}"><table><thead><tr><th>${S.q}</th><th>${S.from}</th><th>${S.to}</th><th>${S.result}</th></tr></thead><tbody>${flips.map((f) => `<tr><th scope="row">${f.question + 1}. ${QUESTIONS[f.question][L]}</th><td>${OPTIONS[f.from].letter} · ${QUESTIONS[f.question].options[L][f.from]}</td><td>${OPTIONS[f.to].letter} · ${QUESTIONS[f.question].options[L][f.to]}</td><td>${nameOf(f.key)} ${f.tied ? S.tied : ''}</td></tr>`).join('')}</tbody></table></div>`;
       out.innerHTML = `<div class="card">
         <span class="eyebrow">${S.heading}</span><h3>${nameOf(winner.key)}</h3><p>${meta.def}</p>
+        <div data-outfit-holder></div>
         <p><strong>${S.mix}:</strong> ${meta.composition}</p><p><strong>${S.adjacent}:</strong> ${meta.adjacent}</p>
         <p class="notice">${S.caveat}</p>
         ${result.ties.length > 1 ? `<p class="notice"><strong>${S.tie}:</strong> ${result.ties.map(nameOf).join(' · ')}</p>` : ''}
@@ -148,7 +153,10 @@ const T = {
         ${!result.flips.length ? `<p>${S.none}</p>` : ''}
         <details><summary>${S.ranking}</summary><ol>${result.ranking.map((r) => `<li>${nameOf(r.key)}: ${fmt(r.distance)} / ${RULES.scale}</li>`).join('')}</ol></details>
       </div>`;
-      out.hidden = false; funnel.result(); out.focus({ preventScroll: true });
+      out.hidden = false;
+      const recipe = quizRecipe(winner.key, L === 'zh');
+      if (recipe) sample.show(out.querySelector('[data-outfit-holder]')!, recipe);
+      funnel.result(); out.focus({ preventScroll: true });
       out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     });
   }

@@ -1,4 +1,5 @@
 import { workLook } from './work-look.js';
+import { choicesFromEntry } from './pack-entry.js';
 import { focusLabel } from './style-focus.js';
 import { OFFER, samplePack, readChoices, labelFor, shades, nearestShade } from './pack-options.js';
 import { flatLay, renderPlan, replaceTop } from './pack-board.js';
@@ -703,16 +704,11 @@ export function startPack() {
     if (!document.hidden && selected && !delivery.hidden && !currentPack && el('again').hidden === false)
       check(selected);
   });
-  const suggested = locationTag.match(/^#plan=(denim|wide|chinos|skirt)\.(waist|back|loose)\.(room|line|break)$/);
-  if (suggested) choices = readChoices({ ...choices, top:'shirt', tone:'cream',
-    piece:suggested[1], aim:suggested[2], focus:suggested[3] }) || choices;
-  const inherited = locationTag.match(/^#choose=(denim|wide|chinos|skirt)\.(waist|back|loose)(\.shirt)?$/);
-  if (inherited) choices = readChoices({
-    ...choices, piece: inherited[1], aim: inherited[2], ...(inherited[3] ? { top: 'shirt', tone: 'cream' } : {}),
-  }) || choices;
+  const inherited = choicesFromEntry(locationTag);
+  if (inherited) choices = inherited;
   syncChoices();
   historyButtons();
-  if (suggested || inherited) {
+  if (inherited) {
     el('carried').hidden = false;
     history.replaceState(null, '', location.pathname + '#planner');
     jump('planner');
